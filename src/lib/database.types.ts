@@ -1034,6 +1034,7 @@ export type Database = {
           ativo: boolean
           atualizado_em: string
           carga_horaria_horas: number
+          certificado_gratuito: boolean
           certificado_por_etapas: boolean
           profissionalizante: boolean
           tempo_min_aula_pct: number | null
@@ -1071,6 +1072,7 @@ export type Database = {
           ativo?: boolean
           atualizado_em?: string
           carga_horaria_horas?: number
+          certificado_gratuito?: boolean
           certificado_por_etapas?: boolean
           profissionalizante?: boolean
           tempo_min_aula_pct?: number | null

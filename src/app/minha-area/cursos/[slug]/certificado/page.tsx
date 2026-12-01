@@ -42,7 +42,7 @@ export default async function CertificadoAreaPage({
 
   const { data: curso } = await supabase
     .from("cursos")
-    .select("id, nome, nota_minima, carga_horaria_horas, permite_isencao_cadunico, certificado_por_etapas, profissionalizante, dias_minimos_prova")
+    .select("id, nome, nota_minima, carga_horaria_horas, permite_isencao_cadunico, certificado_por_etapas, profissionalizante, dias_minimos_prova, certificado_gratuito")
     .eq("slug", slug)
     .maybeSingle();
   if (!curso) notFound();
@@ -128,7 +128,8 @@ export default async function CertificadoAreaPage({
   const pagoImpresso = (acessos ?? []).some((a) => a.produtos.slug === `certificado-impresso-${slug}`);
   const pagoOnline = (acessos ?? []).some((a) => a.produtos.slug.startsWith(`certificado-${slug}`));
   const pago = pagoOnline || pagoImpresso;
-  const elegivel = cadunicoAprovado || pago;
+  // curso com certificado gratuito (missão social, 01/12/2026): emite sem pagamento, como a isenção
+  const elegivel = cadunicoAprovado || pago || curso.certificado_gratuito;
   // pesquisa de satisfação: aparece ao terminar o curso, mas é opcional (não trava o certificado)
   const pesquisaRespondida = Boolean(pesquisa);
   // por etapas: cada carga libera com a fração proporcional das aulas; a carga completa exige também a prova
