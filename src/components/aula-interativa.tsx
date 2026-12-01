@@ -128,6 +128,8 @@ export type Bloco =
       tipo: "leis";
       titulo?: string;
       intro?: string;
+      /** rótulo do campo "portaria" (aplicação prática); padrão "Na portaria" */
+      rotuloPratica?: string;
       itens: { lei: string; artigo: string; nome: string; texto: string; pena?: string; portaria: string; url: string }[];
     }
   // calendário de escala: o aluno marca os dias de plantão do mês e confere; inicio = dia da semana do dia 1 (0 = domingo)
@@ -1390,7 +1392,7 @@ function Leis({ b, id }: { b: Extract<Bloco, { tipo: "leis" }>; id: string }) {
                   </p>
                 )}
                 <p className="mt-2 text-[16px] leading-relaxed text-[#14213A]">
-                  <strong>Na portaria:</strong> {l.portaria}
+                  <strong>{b.rotuloPratica ?? "Na portaria"}:</strong> {l.portaria}
                 </p>
                 <a href={l.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[15px] font-semibold text-brand underline underline-offset-4">
                   Ler a lei completa no site do Planalto ↗
