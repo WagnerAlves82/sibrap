@@ -227,6 +227,12 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  neuropedagogia: {
+    src: "/cursos/neuropedagogia/hero.webp",
+    alt: "Professora segurando um modelo de cérebro diante de alunos com as mãos levantadas numa sala de aula",
+    largura: 1211,
+    altura: 676,
+  },
 };
 
 async function carregarCurso(slug: string) {

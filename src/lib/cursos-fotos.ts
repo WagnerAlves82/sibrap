@@ -37,4 +37,5 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "treinador-de-futsal-criancas-e-adolescentes": "/cursos/ef-futsal/card.webp",
   "treinador-de-basquetebol-criancas-e-adolescentes": "/cursos/ef-basquete/card.webp",
   "treinador-de-atletismo-criancas-e-adolescentes": "/cursos/ef-atletismo/card.webp",
+  neuropedagogia: "/cursos/neuropedagogia/card.webp",
 };
