@@ -7,7 +7,7 @@
 // simultâneas (webhook + polling) não geram e-mail duplicado.
 
 import { criarClienteSupabaseAdmin } from "@/lib/supabase-admin";
-import { emailDoAdmin, enviarAvisoVenda, enviarAvisoVendaCenapro, enviarEntregaApostila } from "@/lib/resend";
+import { emailDoAdmin, enviarAvisoVenda, enviarAvisoVendaCenapro, enviarComprovanteCompra, enviarEntregaApostila } from "@/lib/resend";
 import { EMAIL_AVISO_SENAPRO } from "@/lib/conta-pagamento";
 import { descreverOrigem, type OrigemVenda } from "@/lib/origem";
 
@@ -16,7 +16,7 @@ export async function entregarPedido(pedidoId: string): Promise<void> {
 
   const { data: pedido } = await admin
     .from("pedidos")
-    .select("id, user_id, produto_id, valor_centavos, status, entrega_enviada_em, origem, gateway_conta")
+    .select("id, user_id, produto_id, valor_centavos, status, entrega_enviada_em, origem, gateway_conta, gateway_charge_id, atualizado_em")
     .eq("id", pedidoId)
     .maybeSingle();
   if (!pedido || pedido.status !== "aprovado" || pedido.entrega_enviada_em) return;
@@ -53,6 +53,19 @@ export async function entregarPedido(pedidoId: string): Promise<void> {
         })
       : ({ ok: false, erro: "usuário sem e-mail" } as const);
 
+  // comprovante de compra para tudo que não é apostila (a apostila já recebeu o e-mail de entrega acima)
+  if (!apostila && email && pedido.valor_centavos > 0) {
+    await enviarComprovanteCompra({
+      email,
+      nome,
+      item: produto?.nome ?? "Serviço educacional",
+      valorCentavos: pedido.valor_centavos,
+      pedidoId: pedido.id,
+      formaPagamento: formaDePagamento(pedido.gateway_charge_id),
+      pagoEm: new Date(pedido.atualizado_em ?? Date.now()),
+    }).catch((e) => console.error("Comprovante não enviado:", e));
+  }
+
   // venda cobrada na conta do Cenapro: aviso com o logo do Cenapro para o filho do Wagner, com cópia para o Wagner
   if (pedido.gateway_conta === "senapro") {
     await enviarAvisoVendaCenapro({
@@ -83,4 +96,10 @@ export async function entregarPedido(pedidoId: string): Promise<void> {
     await admin.from("pedidos").update({ entrega_enviada_em: null }).eq("id", pedido.id);
     console.error("E-mail de entrega não enviado:", "erro" in resultado ? resultado.erro : "");
   }
+}
+
+export function formaDePagamento(chargeId: string | null | undefined): string {
+  if (chargeId?.startsWith("card_")) return "Cartão de crédito";
+  if (chargeId?.startsWith("pix_")) return "PIX";
+  return "PIX ou cartão";
 }

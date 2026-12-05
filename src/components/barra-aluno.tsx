@@ -13,6 +13,7 @@ export async function BarraAluno() {
     { rotulo: "Meus cursos", href: "/minha-area" },
     { rotulo: "Certificados", href: "/minha-area/certificados" },
     ...(d?.temRedacao ? [{ rotulo: "Redação", href: "/minha-area/redacao" }] : []),
+    { rotulo: "Meus pedidos", href: "/minha-area/pedidos" },
     { rotulo: "Meus dados", href: "/minha-area/meus-dados" },
   ];
   const inicial = (d?.nome || "A")[0];

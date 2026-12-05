@@ -73,6 +73,9 @@ export default async function AdminPage() {
           <Link href="/admin/solicitacoes" className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">
             Solicitações
           </Link>
+          <Link href="/admin/notas" className="border border-zinc-300 bg-white px-3 py-1.5 font-medium text-zinc-700 hover:bg-zinc-100">
+            Notas fiscais
+          </Link>
         </nav>
 
         {error && (

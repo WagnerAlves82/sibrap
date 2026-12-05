@@ -468,3 +468,83 @@ export async function enviarAlertaAdmin({
     html: moldura({ saudacao: "Segurança do painel SIBRAP", titulo, corpo: corpoHtml, botao }),
   });
 }
+
+// Comprovante de compra (05/12/2026): sai em toda venda que não é apostila
+// (a apostila já tem o e-mail de entrega). Mostra pedido, item, valor e forma
+// de pagamento; a NFS-e chega depois, por e-mail próprio, quando for emitida.
+export async function enviarComprovanteCompra({
+  email,
+  nome,
+  item,
+  valorCentavos,
+  pedidoId,
+  formaPagamento,
+  pagoEm,
+}: {
+  email: string;
+  nome?: string | null;
+  item: string;
+  valorCentavos: number;
+  pedidoId: string;
+  formaPagamento: string;
+  pagoEm: Date;
+}): Promise<Resultado> {
+  const primeiroNome = nome?.split(" ")[0];
+  const saudacao = primeiroNome ? `Olá, ${esc(primeiroNome)}!` : "Olá!";
+  const valor = (valorCentavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const quando = pagoEm.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
+  const linha = (a: string, b: string, forte = false) =>
+    `<tr><td style="padding:7px 0;border-bottom:1px dashed #D7DEE6;color:#516278;">${a}</td><td align="right" style="padding:7px 0;border-bottom:1px dashed #D7DEE6;color:#14213A;${forte ? "font-weight:800;font-size:17px;" : ""}">${b}</td></tr>`;
+  return enviarEmail({
+    para: email,
+    assunto: `Comprovante de compra – pedido ${pedidoId.slice(0, 8).toUpperCase()}`,
+    html: moldura({
+      saudacao,
+      titulo: "Pagamento confirmado ✅",
+      corpo: `<p style="margin:0 0 14px 0;">Obrigado pela compra! Guarde este comprovante.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'Courier New',monospace;font-size:14px;margin:0 0 14px 0;">
+${linha("Pedido", esc(pedidoId.slice(0, 8).toUpperCase()))}
+${linha("Item", esc(item))}
+${linha("Forma de pagamento", esc(formaPagamento))}
+${linha("Pago em", esc(quando))}
+${linha("Total", valor, true)}
+</table>
+<p style="margin:0;font-size:13px;color:#7A889A;">A nota fiscal de serviço (NFS-e) deste pedido é enviada em seguida, assim que for emitida. Você também encontra este comprovante em Minha área → Meus pedidos.</p>`,
+      botao: { texto: "Ver meu comprovante &rarr;", url: `${SITE_URL()}/minha-area/pedidos/${pedidoId}` },
+    }),
+  });
+}
+
+// NFS-e emitida (05/12/2026): número e link do PDF oficial.
+export async function enviarNotaEmitida({
+  email,
+  nome,
+  numero,
+  pdfUrl,
+  item,
+  valorCentavos,
+  pedidoId,
+}: {
+  email: string;
+  nome?: string | null;
+  numero: string;
+  pdfUrl?: string | null;
+  item: string;
+  valorCentavos: number;
+  pedidoId: string;
+}): Promise<Resultado> {
+  const primeiroNome = nome?.split(" ")[0];
+  const valor = (valorCentavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  return enviarEmail({
+    para: email,
+    assunto: `Sua nota fiscal (NFS-e nº ${numero}) – SIBRAP`,
+    html: moldura({
+      saudacao: primeiroNome ? `Olá, ${esc(primeiroNome)}!` : "Olá!",
+      titulo: "Sua nota fiscal está pronta",
+      corpo: `<p style="margin:0 0 12px 0;">A nota fiscal de serviço do seu pedido <strong>${esc(pedidoId.slice(0, 8).toUpperCase())}</strong> foi emitida.</p>
+<p style="margin:0 0 12px 0;"><strong>NFS-e nº ${esc(numero)}</strong><br>${esc(item)} · ${valor}</p>
+<p style="margin:0;font-size:13px;color:#7A889A;">Ela também fica disponível em Minha área → Meus pedidos.</p>`,
+      botao: pdfUrl ? { texto: "Baixar nota fiscal (PDF) &rarr;", url: pdfUrl } : { texto: "Ver meus pedidos &rarr;", url: `${SITE_URL()}/minha-area/pedidos/${pedidoId}` },
+    }),
+  });
+}
