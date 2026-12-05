@@ -228,10 +228,22 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     altura: 768,
   },
   neuropedagogia: {
-    src: "/cursos/neuropedagogia/hero.webp",
+    src: "/cursos/neuropedagogia/hero.avif",
     alt: "Professora segurando um modelo de cérebro diante de alunos com as mãos levantadas numa sala de aula",
-    largura: 1211,
-    altura: 676,
+    largura: 1376,
+    altura: 768,
+  },
+  "alfabetizacao-e-letramento": {
+    src: "/cursos/alfabetizacao-e-letramento/hero.avif",
+    alt: "Professora lendo um livro para crianças sentadas no tapete do cantinho de leitura",
+    largura: 1293,
+    altura: 722,
+  },
+  "educacao-inclusiva": {
+    src: "/cursos/educacao-inclusiva/hero.avif",
+    alt: "Sala de aula inclusiva com aluno em cadeira de rodas, crianças em grupos e professoras circulando",
+    largura: 1376,
+    altura: 768,
   },
 };
 
