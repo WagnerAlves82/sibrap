@@ -509,6 +509,30 @@ export default async function CursoPublicoPage({ params }: Props) {
         </section>
       )}
 
+      {pagina?.objetivo && (
+        <section className="border-b border-[#D7DEE6] bg-white py-16">
+          <div className="mx-auto grid max-w-[1180px] gap-12 px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <Reveal>
+              <h2 className="font-display text-3xl font-extrabold text-[#14213A]">Objetivo do curso</h2>
+              <p className="mt-5 border-l-4 border-accent pl-5 text-[17px] leading-relaxed text-[#14213A]">{pagina.objetivo}</p>
+            </Reveal>
+            {pagina.paraQueServe && (
+              <Reveal delay={120}>
+                <h2 className="font-display text-3xl font-extrabold text-[#14213A]">Para que serve</h2>
+                <ul className="mt-6 flex flex-col gap-3">
+                  {pagina.paraQueServe.map((p) => (
+                    <li key={p} className="flex items-start gap-3 border border-[#D7DEE6] bg-surface-2 px-4 py-3 text-[15.5px] leading-relaxed text-[#14213A]">
+                      <span aria-hidden className="mt-0.5 text-accent-2">→</span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      )}
+
       {pagina && (
         <section className="py-16">
           <div className="mx-auto grid max-w-[1180px] gap-12 px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

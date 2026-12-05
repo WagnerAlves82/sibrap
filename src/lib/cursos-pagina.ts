@@ -3,6 +3,10 @@
 
 export type PaginaCurso = {
   paraQuem: string[];
+  /** Objetivo do curso em uma frase curta (até 3 linhas), exibido antes de "Para quem é" */
+  objetivo?: string;
+  /** "Para que serve": o que a pessoa passa a saber fazer na prática */
+  paraQueServe?: string[];
   ganhos: { titulo: string; texto: string }[];
   ondeTrabalhar?: string[];
   /** Faixa salarial inicial (cursos profissionalizantes), sempre com a fonte */
@@ -425,6 +429,70 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Cultura surda", texto: "Como a comunidade surda se comunica e o que evitar ao conversar." },
       { titulo: "Sinais em vídeo", texto: "Cada sinal com link para ver o movimento no dicionário em vídeo." },
       { titulo: "Certificado com QR Code", texto: "Um diferencial no currículo de quem atende o público." },
+    ],
+  },
+  // Formação continuada (05/12/2026): cursos práticos para licenciandos e professores sem experiência em sala
+  neuropedagogia: {
+    objetivo: "Ensinar, na prática, como o cérebro aprende e como transformar isso em aulas que funcionam no dia a dia: rotinas, gamificação, jogos e avaliação que ajuda a aprender.",
+    paraQueServe: [
+      "Planejar aulas curtas e ativas, respeitando atenção, memória e emoção",
+      "Usar gamificação, jogos e desafios com objetivo claro, não só para distrair",
+      "Lidar com turma agitada, dificuldades de aprendizagem e alunos desmotivados",
+      "Comprovar formação continuada com certificado de até 120 h",
+    ],
+    paraQuem: [
+      "Estudantes de licenciatura que vão entrar em sala de aula",
+      "Professores recém-formados que ainda têm pouca experiência",
+      "Pedagogos, monitores e auxiliares que querem aulas mais práticas",
+      "Quem vai prestar concurso ou prova de títulos na Educação",
+    ],
+    ganhos: [
+      { titulo: "Ciência aplicada", texto: "Atenção, memória, emoção e sono explicados com exemplos reais de sala." },
+      { titulo: "Metodologias ativas", texto: "Gamificação, jogos, aprendizagem por desafios e trabalho em grupo." },
+      { titulo: "Pronto para usar", texto: "Roteiros de aula, rotinas e modelos para aplicar já na próxima semana." },
+      { titulo: "Certificado com QR Code", texto: "60 h ou 120 h, com conferência online pela escola ou banca." },
+    ],
+  },
+  "alfabetizacao-e-letramento": {
+    objetivo: "Mostrar, passo a passo, como ensinar a ler e escrever de verdade: diagnosticar a turma, planejar a rotina e usar jogos, contação de histórias e sequências didáticas.",
+    paraQueServe: [
+      "Fazer a sondagem e saber em que fase de escrita cada criança está",
+      "Montar rotina de alfabetização com leitura, escrita e consciência fonológica",
+      "Usar contação de histórias, jogos de palavras e projetos de leitura",
+      "Comprovar formação continuada com certificado de até 120 h",
+    ],
+    paraQuem: [
+      "Estudantes de licenciatura, principalmente de Pedagogia e Letras",
+      "Professores recém-formados que vão assumir turma de 1º ou 2º ano",
+      "Auxiliares e monitores que apoiam crianças em alfabetização",
+      "Quem vai prestar concurso ou prova de títulos na Educação",
+    ],
+    ganhos: [
+      { titulo: "Do diagnóstico à aula", texto: "Sondagem, hipóteses de escrita e como agrupar a turma por necessidade." },
+      { titulo: "Métodos na prática", texto: "Fônico, global e misto, com quando usar cada um, sem disputa de teoria." },
+      { titulo: "Histórias e jogos", texto: "Contação de histórias, bingo de letras, rimas e sequências didáticas." },
+      { titulo: "Certificado com QR Code", texto: "60 h ou 120 h, com conferência online pela escola ou banca." },
+    ],
+  },
+  "educacao-inclusiva": {
+    objetivo: "Preparar você para incluir de verdade, todos os dias: adaptar a aula, usar o DUA e a tecnologia assistiva e trabalhar junto com o AEE e a família.",
+    paraQueServe: [
+      "Adaptar atividades e avaliações sem empobrecer o conteúdo",
+      "Planejar com o DUA para que a aula funcione para a turma inteira",
+      "Usar jogos, histórias sociais, comunicação alternativa e tecnologia assistiva",
+      "Comprovar formação continuada com certificado de até 120 h",
+    ],
+    paraQuem: [
+      "Estudantes de licenciatura que vão receber alunos com deficiência",
+      "Professores recém-formados que se sentem inseguros com a inclusão",
+      "Auxiliares, mediadores e profissionais de apoio escolar",
+      "Quem vai prestar concurso ou prova de títulos na Educação",
+    ],
+    ganhos: [
+      { titulo: "Lei sem complicação", texto: "LBI, PNEEPEI e o papel do AEE explicados com o que muda na sua sala." },
+      { titulo: "TEA, TDAH e mais", texto: "Estratégias práticas para cada necessidade, com casos reais de sala." },
+      { titulo: "Aula para todos", texto: "DUA, adaptações, histórias sociais e comunicação alternativa na prática." },
+      { titulo: "Certificado com QR Code", texto: "60 h ou 120 h, com conferência online pela escola ou banca." },
     ],
   },
 };
