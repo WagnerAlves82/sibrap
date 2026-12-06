@@ -51,6 +51,6 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "extensao-de-cilios": "/cursos/extensao-de-cilios/card.webp",
   "auxiliar-de-creche": "/cursos/auxiliar-de-creche/card.avif",
   "monitor-escolar": "/cursos/monitor-escolar/card.avif",
-  "teologia-para-capelania-crista": "/cursos/teologia-para-capelania-crista/card.webp",
+  "teologia-para-capelania-crista": "/cursos/teologia-para-capelania-crista/card-vitrine.webp",
 
 };
