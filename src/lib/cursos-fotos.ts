@@ -45,5 +45,6 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "saude-mental-no-ambiente-de-trabalho": "/cursos/saude-mental-no-ambiente-de-trabalho/card.avif",
   "inspetor-da-qualidade": "/cursos/inspetor-da-qualidade/card.avif",
   "planejamento-e-controle-da-producao-pcp": "/cursos/planejamento-e-controle-da-producao-pcp/card.avif",
+  "ecologia-e-sustentabilidade-na-industria": "/cursos/ecologia-e-sustentabilidade-na-industria/card.avif",
 
 };

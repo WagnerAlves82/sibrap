@@ -275,6 +275,12 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "ecologia-e-sustentabilidade-na-industria": {
+    src: "/cursos/ecologia-e-sustentabilidade-na-industria/hero.avif",
+    alt: "Vista aérea de uma fábrica com painéis solares e estação de tratamento, cercada por mata nativa e um rio",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
