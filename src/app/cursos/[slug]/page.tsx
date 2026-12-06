@@ -325,6 +325,22 @@ async function carregarCurso(slug: string) {
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sibrap.tec.br";
 
+// Cursos abertos a todos os países de língua portuguesa (06/12/2026): hreflang, região da oferta e FAQ próprios.
+// O certificado aceita CPF no Brasil e documento oficial nos demais países.
+const CURSOS_LUSOFONOS = new Set(["teologia-para-capelania-crista"]);
+const PAISES_LUSOFONOS = [
+  ["BR", "Brasil", "pt-BR", "pt_BR"],
+  ["PT", "Portugal", "pt-PT", "pt_PT"],
+  ["AO", "Angola", "pt-AO", "pt_AO"],
+  ["MZ", "Moçambique", "pt-MZ", "pt_MZ"],
+  ["CV", "Cabo Verde", "pt-CV", "pt_CV"],
+  ["GW", "Guiné-Bissau", "pt-GW", "pt_GW"],
+  ["ST", "São Tomé e Príncipe", "pt-ST", "pt_ST"],
+  ["TL", "Timor-Leste", "pt-TL", "pt_TL"],
+  ["GQ", "Guiné Equatorial", "pt-GQ", "pt_GQ"],
+  ["MO", "Macau", "pt-MO", "pt_MO"],
+] as const;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { supabase, curso } = await carregarCurso(slug);
@@ -343,14 +359,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ).trim();
   const foto = `${SITE}${(FOTOS_HERO_POR_CURSO[slug] ?? FOTO_HERO_PADRAO).src}`;
   const nome = curso.nome.toLowerCase();
+  const lusofono = CURSOS_LUSOFONOS.has(slug);
+  const urlAbs = `${SITE}/cursos/${slug}`;
   return {
     title: titulo,
     description: descricao.length > 300 ? `${descricao.slice(0, 297)}...` : descricao,
     keywords: pago
       ? [`curso de ${nome}`, `curso de ${nome} online`, `curso de ${nome} com certificado`, "curso online com certificado", "curso livre"]
       : [`curso de ${nome}`, `curso de ${nome} gratuito`, `curso de ${nome} com certificado`, "curso online gratuito com certificado", "curso livre"],
-    alternates: { canonical: `/cursos/${slug}` },
-    openGraph: { title: titulo, description: descricao, url: `${SITE}/cursos/${slug}`, type: "website", locale: "pt_BR", images: [{ url: foto, alt: curso.nome }] },
+    ...(lusofono
+      ? {
+          keywords: [
+            `curso de ${nome}`, `curso de ${nome} gratuito`, `curso de ${nome} com certificado`, "curso de capelania online grátis",
+            ...PAISES_LUSOFONOS.slice(1, 6).map(([, pais]) => `curso de capelania ${pais}`), "curso livre",
+          ],
+        }
+      : {}),
+    alternates: lusofono
+      ? {
+          canonical: `/cursos/${slug}`,
+          languages: Object.fromEntries([
+            ...PAISES_LUSOFONOS.map(([, , lang]) => [lang, urlAbs]),
+            ["pt", urlAbs],
+            ["x-default", urlAbs],
+          ]),
+        }
+      : { canonical: `/cursos/${slug}` },
+    openGraph: {
+      title: titulo, description: descricao, url: urlAbs, type: "website", locale: "pt_BR", images: [{ url: foto, alt: curso.nome }],
+      ...(lusofono ? { alternateLocale: PAISES_LUSOFONOS.slice(1).map(([, , , og]) => og) } : {}),
+    },
     twitter: { card: "summary_large_image", title: titulo, description: descricao, images: [foto] },
   };
 }
@@ -430,6 +468,12 @@ export default async function CursoPublicoPage({ params }: Props) {
   const nomesModulos = (modulos ?? []).map((m) => m.titulo);
   const cargas = faixas.length > 1 ? faixas.map((f) => f.certificado_horas!) : [curso.carga_horaria_horas];
   const faq = perguntasFrequentes(curso, preco, nomesModulos, precoCurso, cargas);
+  if (CURSOS_LUSOFONOS.has(curso.slug)) {
+    faq.push([
+      "Posso fazer o curso e emitir o certificado morando fora do Brasil?",
+      "Sim. O curso é aberto a todos os países de língua portuguesa: Portugal, Angola, Moçambique, Cabo Verde, Guiné-Bissau, São Tomé e Príncipe, Timor-Leste e outros. Na emissão, escolha o seu país e informe um documento oficial (Bilhete de Identidade, Cartão de Cidadão, NIF, NUIT ou passaporte). No Brasil, usa-se o CPF.",
+    ]);
+  }
   const pagina = PAGINA_CURSO[curso.slug];
   const textoCarga = cargas.length > 1 ? `de ${cargas[0]} a ${cargas[cargas.length - 1]}h (você escolhe)` : `de ${curso.carga_horaria_horas}h`;
   const urlCurso = `${SITE}/cursos/${curso.slug}`;
@@ -440,7 +484,7 @@ export default async function CursoPublicoPage({ params }: Props) {
       "@type": "Course",
       name: curso.nome,
       description: curso.descricao,
-      inLanguage: "pt-BR",
+      inLanguage: CURSOS_LUSOFONOS.has(curso.slug) ? "pt" : "pt-BR",
       isAccessibleForFree: !pago,
       url: urlCurso,
       image: `${SITE}${(FOTOS_HERO_POR_CURSO[curso.slug] ?? FOTO_HERO_PADRAO).src}`,
@@ -450,7 +494,12 @@ export default async function CursoPublicoPage({ params }: Props) {
       educationalCredentialAwarded: "Certificado de conclusão com QR Code de validação",
       offers: pago
         ? { "@type": "Offer", price: (pago.preco_centavos / 100).toFixed(2), priceCurrency: "BRL", category: "Paid", availability: "https://schema.org/InStock", url: urlCurso }
-        : { "@type": "Offer", price: "0", priceCurrency: "BRL", category: "Free", availability: "https://schema.org/InStock", url: urlCurso },
+        : {
+            "@type": "Offer", price: "0", priceCurrency: "BRL", category: "Free", availability: "https://schema.org/InStock", url: urlCurso,
+            ...(CURSOS_LUSOFONOS.has(curso.slug)
+              ? { eligibleRegion: PAISES_LUSOFONOS.map(([codigo, pais]) => ({ "@type": "Country", name: pais, identifier: codigo })) }
+              : {}),
+          },
       provider: { "@type": "Organization", name: EMISSOR.nome, url: SITE },
       syllabusSections: (modulos ?? []).map((m) => ({
         "@type": "Syllabus",

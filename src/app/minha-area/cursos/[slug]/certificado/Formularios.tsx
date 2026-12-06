@@ -8,6 +8,7 @@ import { EscolherPagamento } from "@/components/escolher-pagamento";
 import type { DadosCartaoCompra } from "@/components/cartao-transparente";
 import { CLASSE_INPUT } from "@/components/auth-shell";
 import { formatarCpf } from "@/lib/cpf";
+import { PAISES_CERTIFICADO, TIPOS_DOCUMENTO } from "@/lib/documentos-pais";
 import {
   conferirCupomCertificadoAction,
   cupomPessoalCertificadoAction,
@@ -275,6 +276,8 @@ export function FormEmitir({
   );
   const [cpf, setCpf] = useState("");
   const [cep, setCep] = useState("");
+  const [pais, setPais] = useState("BR");
+  const brasil = pais === "BR";
 
   return (
     <form action={action} className="flex flex-col gap-3">
@@ -296,23 +299,70 @@ export function FormEmitir({
         autoComplete="name"
         className={CLASSE_INPUT}
       />
-      <label htmlFor="cpf" className="text-[13.5px] font-semibold text-[#14213A]">
-        Seu CPF
+      <label htmlFor="pais" className="text-[13.5px] font-semibold text-[#14213A]">
+        País onde você mora
       </label>
-      <input
-        id="cpf"
-        name="cpf"
-        type="text"
-        inputMode="numeric"
-        value={cpf}
-        onChange={(e) => setCpf(formatarCpf(e.target.value))}
-        placeholder="000.000.000-00"
-        required
-        minLength={14}
-        maxLength={14}
-        autoComplete="off"
+      <select
+        id="pais"
+        name="pais"
+        value={pais}
+        onChange={(e) => setPais(e.target.value)}
         className={CLASSE_INPUT}
-      />
+      >
+        {PAISES_CERTIFICADO.map((p) => (
+          <option key={p.codigo} value={p.codigo}>
+            {p.nome}
+          </option>
+        ))}
+      </select>
+      {brasil ? (
+        <>
+          <label htmlFor="cpf" className="text-[13.5px] font-semibold text-[#14213A]">
+            Seu CPF
+          </label>
+          <input
+            id="cpf"
+            name="cpf"
+            type="text"
+            inputMode="numeric"
+            value={cpf}
+            onChange={(e) => setCpf(formatarCpf(e.target.value))}
+            placeholder="000.000.000-00"
+            required
+            minLength={14}
+            maxLength={14}
+            autoComplete="off"
+            className={CLASSE_INPUT}
+          />
+        </>
+      ) : (
+        <>
+          <label htmlFor="doc_tipo" className="text-[13.5px] font-semibold text-[#14213A]">
+            Documento oficial
+          </label>
+          <select id="doc_tipo" name="doc_tipo" required defaultValue="" className={CLASSE_INPUT}>
+            <option value="" disabled>
+              Escolha o tipo de documento
+            </option>
+            {TIPOS_DOCUMENTO.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+          <input
+            id="doc_numero"
+            name="doc_numero"
+            type="text"
+            placeholder="Número do documento"
+            required
+            minLength={4}
+            maxLength={24}
+            autoComplete="off"
+            className={CLASSE_INPUT}
+          />
+        </>
+      )}
 
       {formato === "impresso" && (
         <>
@@ -348,7 +398,8 @@ export function FormEmitir({
       )}
 
       <p className="text-[12px] text-[#93A0AF]">
-        Usamos o CPF só para identificação no certificado — ele aparece parcialmente oculto na versão pública.
+        Usamos o {brasil ? "CPF" : "documento"} só para identificação no certificado — ele aparece parcialmente oculto na
+        versão pública.
         Confira com atenção: depois de emitido, o certificado não pode ser alterado.
       </p>
       <label className="flex items-start gap-3 border border-[#D7DEE6] bg-[#F7F9FC] p-3 text-[13.5px] leading-snug text-[#14213A]">

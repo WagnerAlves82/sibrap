@@ -595,6 +595,9 @@ export type Database = {
           carga_horaria_horas: number
           codigo: string
           cpf: string | null
+          doc_numero: string | null
+          doc_tipo: string | null
+          pais: string
           curso_id: string
           emitido_em: string
           forma: string
@@ -611,6 +614,9 @@ export type Database = {
           carga_horaria_horas: number
           codigo: string
           cpf?: string | null
+          doc_numero?: string | null
+          doc_tipo?: string | null
+          pais?: string
           curso_id: string
           emitido_em?: string
           forma: string
@@ -627,6 +633,9 @@ export type Database = {
           carga_horaria_horas?: number
           codigo?: string
           cpf?: string | null
+          doc_numero?: string | null
+          doc_tipo?: string | null
+          pais?: string
           curso_id?: string
           emitido_em?: string
           forma?: string
@@ -2192,7 +2201,14 @@ export type Database = {
       emitir_certificado:
         | { Args: { p_curso_id: string; p_nome: string }; Returns: string }
         | {
-            Args: { p_cpf: string; p_curso_id: string; p_nome: string }
+            Args: {
+              p_cpf?: string
+              p_curso_id: string
+              p_doc_numero?: string
+              p_doc_tipo?: string
+              p_nome: string
+              p_pais?: string
+            }
             Returns: string
           }
       minhas_etapas_curso: {
@@ -2372,11 +2388,14 @@ export type Database = {
           data_inicio: string | null
           data_conclusao: string | null
           carga_horaria_horas: number
-          cpf_mascarado: string
+          cpf_mascarado: string | null
           curso_nome: string
           curso_slug: string
+          doc_mascarado: string | null
+          doc_tipo: string | null
           emitido_em: string
           nome_completo: string
+          pais: string
         }[]
       }
     }

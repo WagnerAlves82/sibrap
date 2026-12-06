@@ -62,7 +62,8 @@ const linhaQr = {
 export type DadosCertificadoPdf = {
   codigo: string;
   nome: string;
-  cpfMascarado: string | null;
+  /** "CPF 123.***.***-45" ou "Passaporte ****1234 (Angola)" */
+  documento: string | null;
   curso: string;
   horas: number;
   emitidoEm: string;
@@ -226,7 +227,7 @@ function BlocoAssinaturas({
         <Text style={linhaAssin}>
           <Text style={{ fontFamily: "Helvetica-Bold", color: OURO }}>• </Text>
           <Text style={{ fontFamily: "Helvetica-Bold" }}>{d.nome}</Text>
-          {d.cpfMascarado ? ` · CPF ${d.cpfMascarado}` : ""} ·{" "}
+          {d.documento ? ` · ${d.documento}` : ""} ·{" "}
           {dataHora(d.assinadoAlunoEm)}
         </Text>
         <Text style={linhaAssin}>
@@ -340,7 +341,7 @@ function Frente({
               {d.nome}
             </Text>
           </View>
-          {d.cpfMascarado ? (
+          {d.documento ? (
             <Text
               style={{
                 marginTop: cq(0.6),
@@ -349,7 +350,7 @@ function Frente({
                 color: CINZA,
               }}
             >
-              CPF {d.cpfMascarado}
+              {d.documento}
             </Text>
           ) : null}
           <Text

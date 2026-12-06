@@ -729,4 +729,26 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ],
   },
 
+
+  "teologia-para-capelania-crista": {
+    objetivo: "Preparar você para levar consolo, escuta e a Palavra de Deus a quem sofre em hospitais, presídios, escolas e empresas.",
+    paraQueServe: [
+      "Atuar como capelão voluntário com base na lei",
+      "Aconselhar com a Bíblia, com 1 ou 2 versículos certos",
+      "Acolher na doença, no luto, nos vícios e na desilusão",
+      "Explicar perdão, arrependimento e salvação em Cristo",
+    ],
+    paraQuem: [
+      "Membros de igreja que visitam hospitais e presídios",
+      "Líderes, pastores e obreiros",
+      "Voluntários de capelania em todo o mundo lusófono",
+      "Quem quer servir pessoas em crise",
+    ],
+    ganhos: [
+      { titulo: "Leis da capelania", texto: "Constituição, Lei 9.982/2000, LEP, ECA e leis de Portugal." },
+      { titulo: "Doutrina de Jesus", texto: "Pecado, cruz, arrependimento, fé, perdão e esperança." },
+      { titulo: "Crises pessoais", texto: "Doença, luto, vícios, desilusão e risco de suicídio." },
+      { titulo: "Certificação gratuita", texto: "Certificado de 20 h grátis, com documento de qualquer país." },
+    ],
+  },
 };

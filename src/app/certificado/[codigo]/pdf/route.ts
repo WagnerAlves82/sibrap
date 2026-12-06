@@ -4,6 +4,7 @@
 // Não depende do navegador: no celular, o "Imprimir / salvar em PDF" saía em retrato e cortado.
 // O certificado não muda depois de emitido, então a resposta fica no cache da CDN por 7 dias.
 
+import { rotuloDocumento } from "@/lib/documentos-pais";
 import { criarClienteSupabasePublico } from "@/lib/supabase-publico";
 import { responsavelTecnico } from "@/lib/emissor";
 import { gerarPdfCertificado } from "@/lib/certificado-pdf";
@@ -33,7 +34,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ codigo:
   const pdf = await gerarPdfCertificado({
     codigo: cod,
     nome: cert.nome_completo,
-    cpfMascarado: cert.cpf_mascarado,
+    documento: rotuloDocumento(cert),
     curso: cert.curso_nome,
     horas: cert.carga_horaria_horas,
     emitidoEm: cert.emitido_em,

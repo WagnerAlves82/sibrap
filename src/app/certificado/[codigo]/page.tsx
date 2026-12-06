@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { rotuloDocumento } from "@/lib/documentos-pais";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -134,7 +135,7 @@ export default async function CertificadoPage({
         <div>
           <span style={{ color: OURO, fontWeight: 900 }}>✓</span>{" "}
           <strong>{cert.nome_completo}</strong>
-          {cert.cpf_mascarado ? ` · CPF ${cert.cpf_mascarado}` : ""} ·{" "}
+          {rotuloDocumento(cert) ? ` · ${rotuloDocumento(cert)}` : ""} ·{" "}
           <span style={{ whiteSpace: "nowrap" }}>
             {formatarDataHora(cert.assinado_aluno_em)}
           </span>
@@ -351,7 +352,7 @@ export default async function CertificadoPage({
                 {cert.nome_completo}
               </div>
 
-              {cert.cpf_mascarado && (
+              {rotuloDocumento(cert) && (
                 <div
                   style={{
                     marginTop: cq(0.6),
@@ -361,7 +362,7 @@ export default async function CertificadoPage({
                     fontFamily: "var(--font-plex-mono), monospace",
                   }}
                 >
-                  CPF {cert.cpf_mascarado}
+                  {rotuloDocumento(cert)}
                 </div>
               )}
 

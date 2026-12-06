@@ -1,5 +1,6 @@
 "use server";
 
+import { PAISES_CERTIFICADO, TIPOS_DOCUMENTO, normalizarDocumento } from "@/lib/documentos-pais";
 import { nomeProprio } from "@/lib/nome-proprio";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -191,10 +192,19 @@ export async function emitirCertificadoAction(
   const cursoId = String(formData.get("curso_id") ?? "");
   // maiúsculas ajustadas sozinhas ("tiago francisco dos santos" → "Tiago Francisco dos Santos")
   const nome = nomeProprio(String(formData.get("nome") ?? ""));
+  const pais = String(formData.get("pais") ?? "BR").toUpperCase();
   const cpf = normalizarCpf(String(formData.get("cpf") ?? ""));
+  const docTipo = String(formData.get("doc_tipo") ?? "").trim();
+  const docNumero = normalizarDocumento(String(formData.get("doc_numero") ?? ""));
 
-  if (!cpfValido(cpf)) {
-    return { erro: "Digite um CPF válido." };
+  if (pais === "BR") {
+    if (!cpfValido(cpf)) return { erro: "Digite um CPF válido." };
+  } else {
+    if (!PAISES_CERTIFICADO.some((p) => p.codigo === pais)) return { erro: "Escolha o seu país." };
+    if (!(TIPOS_DOCUMENTO as readonly string[]).includes(docTipo)) return { erro: "Escolha o tipo de documento." };
+    if (docNumero.length < 4 || docNumero.length > 20) {
+      return { erro: "Digite o número do documento (4 a 20 letras ou números)." };
+    }
   }
   if (formData.get("aceite") !== "on") {
     return { erro: "Marque a caixa de assinatura eletrônica para emitir o certificado." };
@@ -236,7 +246,10 @@ export async function emitirCertificadoAction(
   const { data: codigo, error } = await supabase.rpc("emitir_certificado", {
     p_curso_id: cursoId,
     p_nome: nome,
-    p_cpf: cpf,
+    p_cpf: pais === "BR" ? cpf : undefined,
+    p_pais: pais,
+    p_doc_tipo: pais === "BR" ? undefined : docTipo,
+    p_doc_numero: pais === "BR" ? undefined : docNumero,
   });
   if (error || !codigo) {
     return { erro: error?.message ?? "Não foi possível emitir o certificado agora." };
