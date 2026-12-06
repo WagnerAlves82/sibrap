@@ -311,6 +311,12 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "teologia-para-capelania-crista": {
+    src: "/cursos/teologia-para-capelania-crista/hero.webp",
+    alt: "Capelã conversando com um jovem numa capela de hospital",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
