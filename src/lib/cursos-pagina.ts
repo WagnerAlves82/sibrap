@@ -686,25 +686,47 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Certificado incluso", texto: "Certificado de 40 h com QR Code, sem custo extra." },
     ],
   },
-  "auxiliar-de-creche-e-monitor-escolar": {
-    objetivo: "Preparar você para cuidar e educar crianças na creche e acompanhar alunos como monitor(a), com segurança e de acordo com a lei.",
+  "auxiliar-de-creche": {
+    objetivo: "Preparar você para cuidar e educar bebês e crianças pequenas ao lado do professor, com segurança e de acordo com a lei.",
     paraQueServe: [
-      "Conduzir rotina, higiene, alimentação e sono seguro",
+      "Conduzir rotina, troca de fraldas, banheiro e sono seguro",
+      "Cuidar do berçário e apoiar as atividades do professor",
       "Agir em engasgo, quedas e outras emergências",
-      "Lidar com birras, mordidas, bullying e inclusão",
       "Estudar ECA, LDB e BNCC para concursos",
     ],
     paraQuem: [
-      "Candidatos a auxiliar de creche e monitor escolar",
-      "Quem quer trabalhar em creches e escolas",
-      "Monitores de transporte escolar",
-      "Pais, babás e cuidadores de crianças",
+      "Candidatos a auxiliar de creche e berçarista",
+      "Quem quer trabalhar em creches e pré-escolas",
+      "Babás e cuidadores de crianças pequenas",
+      "Mães, pais e avós que querem cuidar melhor",
     ],
     ganhos: [
       { titulo: "Cuidado no dia a dia", texto: "Troca, alimentação, sono e adaptação passo a passo." },
+      { titulo: "Berçário", texto: "Mamadeira, vínculo, registro e segurança dos bebês." },
       { titulo: "Primeiros socorros", texto: "Engasgo, convulsão, queimaduras e a Lei Lucas." },
-      { titulo: "Leis do cargo", texto: "ECA, LDB, BNCC, LBI, bullying e LGPD." },
       { titulo: "Certificado opcional", texto: "Estude grátis e emita o certificado de 20 h ou 40 h." },
     ],
   },
+  "monitor-escolar": {
+    objetivo: "Preparar você para acompanhar alunos com segurança no transporte, no portão, no recreio, no refeitório e nos passeios.",
+    paraQueServe: [
+      "Conduzir embarque, trajeto e desembarque do ônibus escolar",
+      "Organizar entrada, saída, recreio e refeitório",
+      "Mediar conflitos, prevenir bullying e incluir",
+      "Agir em emergências e evacuações",
+    ],
+    paraQuem: [
+      "Candidatos a monitor escolar e de transporte",
+      "Inspetores e agentes de apoio escolar",
+      "Cuidadores e profissionais de apoio à inclusão",
+      "Quem quer trabalhar em escolas",
+    ],
+    ganhos: [
+      { titulo: "Transporte escolar", texto: "Regras do CTB, cinto, calçada e conferência do veículo." },
+      { titulo: "Rotina da escola", texto: "Portão, corredores, recreio, refeitório e passeios." },
+      { titulo: "Convivência", texto: "Mediação de conflitos, bullying, inclusão e adolescentes." },
+      { titulo: "Certificado opcional", texto: "Estude grátis e emita o certificado de 20 h ou 40 h." },
+    ],
+  },
+
 };
