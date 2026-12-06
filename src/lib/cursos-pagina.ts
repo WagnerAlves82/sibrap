@@ -643,6 +643,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ],
   },
   "alongamento-de-unhas": {
+    video: "Cgmu_kXIqzo",
     objetivo: "Ensinar você, do zero, a fazer alongamento de unhas bonito, resistente e seguro, e a transformar a técnica em renda.",
     paraQueServe: [
       "Dominar fibra de vidro, gel moldado, tips e polygel",
@@ -664,6 +665,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ],
   },
   "extensao-de-cilios": {
+    video: "39r8KAMm-0A",
     objetivo: "Ensinar você, do zero, a aplicar extensão de cílios com técnica e segurança para os olhos, e a fazer disso a sua profissão.",
     paraQueServe: [
       "Aplicar fio a fio, volume brasileiro, russo e híbrido",
