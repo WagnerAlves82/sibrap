@@ -650,6 +650,20 @@ export default async function CursoPublicoPage({ params }: Props) {
             <Reveal>
               <h2 className="font-display text-3xl font-extrabold text-[#14213A]">Objetivo do curso</h2>
               <p className="mt-5 border-l-4 border-accent pl-5 text-[17px] leading-relaxed text-[#14213A]">{pagina.objetivo}</p>
+              {pagina.perfilEgresso && (
+                <>
+                  <h3 className="mt-10 font-display text-2xl font-extrabold text-[#14213A]">Perfil do egresso</h3>
+                  <p className="mt-2 text-[14.5px] text-[#516278]">Ao concluir, você:</p>
+                  <ul className="mt-4 flex flex-col gap-2.5">
+                    {pagina.perfilEgresso.map((p) => (
+                      <li key={p} className="flex items-start gap-3 text-[15.5px] leading-relaxed text-[#14213A]">
+                        <span aria-hidden className="mt-0.5 text-accent-2">✓</span>
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </Reveal>
             {pagina.paraQueServe && (
               <Reveal delay={120}>

@@ -7,6 +7,8 @@ export type PaginaCurso = {
   objetivo?: string;
   /** "Para que serve": o que a pessoa passa a saber fazer na prática */
   paraQueServe?: string[];
+  /** Perfil do egresso: o profissional que o curso forma (até 6 itens curtos), exibido abaixo do objetivo */
+  perfilEgresso?: string[];
   ganhos: { titulo: string; texto: string }[];
   ondeTrabalhar?: string[];
   /** Faixa salarial inicial (cursos profissionalizantes), sempre com a fonte */
@@ -642,48 +644,74 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Certificação gratuita", texto: "Passou na prova final, o certificado de 10 h sai sem custo." },
     ],
   },
+  // Projeto pedagógico (06/12/2026): producao-apostilas/cursos/alongamento-unhas/PROJETO-PEDAGOGICO.md
   "alongamento-de-unhas": {
     video: "Cgmu_kXIqzo",
-    objetivo: "Ensinar você, do zero, a fazer alongamento de unhas bonito, resistente e seguro, e a transformar a técnica em renda.",
+    objetivo: "Curso preparatório com os fundamentos da profissão: fazer alongamento de unhas bonito, resistente e seguro, seguindo as normas sanitárias, com prática guiada por fotos e explicações passo a passo.",
     paraQueServe: [
       "Dominar fibra de vidro, gel moldado, tips e polygel",
       "Evitar descolamento, quebra e alergia",
       "Fazer manutenção e remoção sem danificar a unha",
       "Calcular o preço e conquistar clientes fiéis",
     ],
+    perfilEgresso: [
+      "Avalia a unha com anamnese e sabe quando não atender",
+      "Trabalha com instrumentos esterilizados, EPI e produtos regularizados",
+      "Aplica as quatro técnicas com preparação e arquitetura corretas",
+      "Faz manutenção e remoção sem lesionar a unha natural",
+      "Pode atuar como assistente ou nail designer em estúdios de beleza e estética, ou por conta própria como MEI",
+    ],
     paraQuem: [
-      "Quem quer começar na área da beleza",
+      "Quem nunca trabalhou com beleza e quer começar uma profissão",
+      "Manicures e nail designers que querem certificado de treinamento válido em todo o Brasil",
       "Manicures que querem oferecer alongamento",
-      "Quem busca renda extra trabalhando em casa",
-      "Profissionais que querem formalizar como MEI",
+      "Quem busca renda extra com agenda própria",
     ],
     ganhos: [
       { titulo: "Técnica passo a passo", texto: "Preparação, arquitetura da unha, ápice e acabamento." },
       { titulo: "Biossegurança", texto: "Esterilização, anamnese e quando não atender." },
       { titulo: "Negócio", texto: "Preço, agenda, fotos que vendem e formalização." },
-      { titulo: "Certificado incluso", texto: "Certificado de 40 h com QR Code, sem custo extra." },
+      { titulo: "Certificado incluso", texto: "Curso livre de qualificação profissional, 40 h, com QR Code." },
+    ],
+    faq: [
+      ["O curso é profissionalizante?", "É um curso preparatório com os fundamentos da profissão e prática guiada por fotos, explicações e exercícios. Ele prepara para atuar como assistente ou nail designer, mas não substitui curso técnico nem a prática supervisionada em estúdio."],
+      ["O certificado vale em todo o Brasil?", "Sim. É certificado de curso livre de qualificação profissional (Lei 9.394/1996 e Decreto 5.154/2004), com QR Code. Não é diploma técnico e não gera registro em conselho, pois a atividade não tem conselho profissional."],
+      ["Já sou manicure. O curso serve para mim?", "Serve para aprender as técnicas de alongamento, revisar biossegurança, normas sanitárias, CDC e LGPD e comprovar o treinamento com certificado."],
     ],
   },
+  // Projeto pedagógico (06/12/2026): producao-apostilas/cursos/extensao-cilios/PROJETO-PEDAGOGICO.md
   "extensao-de-cilios": {
     video: "39r8KAMm-0A",
-    objetivo: "Ensinar você, do zero, a aplicar extensão de cílios com técnica e segurança para os olhos, e a fazer disso a sua profissão.",
+    objetivo: "Curso preparatório com os fundamentos da profissão: aplicar, manter e remover extensão de cílios com técnica, segurança ocular e normas sanitárias, com prática guiada por fotos e explicações passo a passo.",
     paraQueServe: [
       "Aplicar fio a fio, volume brasileiro, russo e híbrido",
       "Escolher fios e fazer o mapping de cada olhar",
       "Prevenir reações e cuidar da segurança ocular",
       "Cobrar certo e fidelizar com a manutenção",
     ],
+    perfilEgresso: [
+      "Avalia a cliente com anamnese e teste de sensibilidade e sabe quando não aplicar",
+      "Trabalha com pinças esterilizadas, descartáveis novos e produtos regularizados",
+      "Aplica as quatro técnicas com isolamento e peso certos para o fio natural",
+      "Faz manutenção e remoção sem danificar os cílios naturais",
+      "Pode atuar como assistente ou lash designer em estúdios de beleza e estética, ou por conta própria como MEI",
+    ],
     paraQuem: [
-      "Quem quer começar na área da beleza",
-      "Maquiadoras e designers de sobrancelha",
+      "Quem nunca trabalhou com beleza e quer começar uma profissão",
+      "Lash designers que já atuam e querem certificado de treinamento válido em todo o Brasil",
+      "Maquiadoras, designers de sobrancelha e esteticistas",
       "Quem busca renda extra com agenda própria",
-      "Profissionais que querem formalizar como MEI",
     ],
     ganhos: [
       { titulo: "Técnicas completas", texto: "Isolamento, colagem, leques e efeitos boneca, gatinho e esquilo." },
       { titulo: "Segurança da cliente", texto: "Anamnese, teste de sensibilidade, adesivo e remoção." },
       { titulo: "Negócio", texto: "Tabela por técnica, política de atendimento e fotos." },
-      { titulo: "Certificado incluso", texto: "Certificado de 40 h com QR Code, sem custo extra." },
+      { titulo: "Certificado incluso", texto: "Curso livre de qualificação profissional, 40 h, com QR Code." },
+    ],
+    faq: [
+      ["O certificado vale em todo o Brasil?", "Sim. É certificado de curso livre de qualificação profissional (Lei 9.394/1996 e Decreto 5.154/2004), com QR Code. Não é diploma técnico e não gera registro em conselho, pois a atividade não tem conselho profissional."],
+      ["O curso é profissionalizante?", "É um curso preparatório com os fundamentos da profissão e prática guiada por fotos, explicações e exercícios. Ele prepara para atuar como assistente ou lash designer, mas não substitui curso técnico nem a prática supervisionada em estúdio."],
+      ["Já trabalho com cílios. O curso serve para mim?", "Serve para padronizar a técnica, revisar biossegurança, normas sanitárias, CDC e LGPD e comprovar o treinamento com certificado."],
     ],
   },
   "auxiliar-de-creche": {
