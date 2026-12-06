@@ -37,7 +37,7 @@ export default async function CursosPage() {
   const supabase = criarClienteSupabasePublico();
 
   const [{ data: cursos }, { data: pagos }, { data: avaliacoes }] = await Promise.all([
-    supabase.from("cursos").select("id, slug, nome, descricao, carga_horaria_horas, categoria").eq("ativo", true).order("criado_em"),
+    supabase.from("cursos").select("id, slug, nome, descricao, carga_horaria_horas, categoria, certificado_gratuito").eq("ativo", true).order("criado_em"),
     // cursos pagos têm produto ativo 'curso-<slug>'; os demais são gratuitos (só o certificado é pago)
     supabase.from("produtos").select("slug, preco_centavos").like("slug", "curso-%").eq("ativo", true),
     // média real da pesquisa de satisfação (só cursos com 3+ respostas)
@@ -60,6 +60,7 @@ export default async function CursosPage() {
     carga_horaria_horas: c.carga_horaria_horas,
     categoria: c.categoria,
     preco: precoDoCurso.get(c.slug) ?? null,
+    certificadoGratuito: c.certificado_gratuito,
     avaliacao: notaDoCurso.get(c.id) ?? null,
   }));
 

@@ -293,7 +293,7 @@ async function carregarCurso(slug: string) {
   const supabase = criarClienteSupabasePublico();
   const { data: curso } = await supabase
     .from("cursos")
-    .select("id, slug, nome, subtitulo, descricao, carga_horaria_horas, nota_minima, permite_isencao_cadunico")
+    .select("id, slug, nome, subtitulo, descricao, carga_horaria_horas, nota_minima, permite_isencao_cadunico, certificado_gratuito")
     .eq("slug", slug)
     .maybeSingle();
   return { supabase, curso };
@@ -308,10 +308,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pago = await produtoDoCursoPago(supabase, slug);
   const titulo = pago
     ? `Curso de ${curso.nome} online com certificado (${curso.carga_horaria_horas}h)`
-    : `Curso de ${curso.nome} grátis com certificado (${curso.carga_horaria_horas}h)`;
+    : curso.certificado_gratuito
+      ? `Curso de ${curso.nome} grátis com certificação gratuita (${curso.carga_horaria_horas}h)`
+      : `Curso de ${curso.nome} grátis com certificado (${curso.carga_horaria_horas}h)`;
   const descricao = (pago
     ? `Curso online de ${curso.nome}, ${curso.carga_horaria_horas} horas, por ${formatarReais(pago.preco_centavos)} no PIX, com certificado incluso. ${curso.subtitulo ?? ""}`
-    : `Curso online gratuito de ${curso.nome}, ${curso.carga_horaria_horas} horas, com certificado validável por QR Code. ${curso.subtitulo ?? ""}`
+    : curso.certificado_gratuito
+      ? `Curso online gratuito de ${curso.nome}, ${curso.carga_horaria_horas} horas, com certificação gratuita: certificado com QR Code sem custo. ${curso.subtitulo ?? ""}`
+      : `Curso online gratuito de ${curso.nome}, ${curso.carga_horaria_horas} horas, com certificado validável por QR Code. ${curso.subtitulo ?? ""}`
   ).trim();
   const foto = `${SITE}${(FOTOS_HERO_POR_CURSO[slug] ?? FOTO_HERO_PADRAO).src}`;
   const nome = curso.nome.toLowerCase();
@@ -329,7 +333,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // Perguntas frequentes da página do curso (visíveis na página e marcadas como FAQPage para buscadores e IAs)
 function perguntasFrequentes(
-  curso: { slug: string; nome: string; carga_horaria_horas: number; nota_minima: number },
+  curso: { slug: string; nome: string; carga_horaria_horas: number; nota_minima: number; certificado_gratuito: boolean },
   preco: string | null,
   modulos: string[],
   precoCurso: string | null,
@@ -337,10 +341,12 @@ function perguntasFrequentes(
 ) {
   const horasCertificado = cargas.length > 1 ? `${cargas.slice(0, -1).join(", ")} ou ${cargas[cargas.length - 1]} horas (você escolhe)` : `${curso.carga_horaria_horas} horas`;
   return [
-    precoCurso
+    curso.certificado_gratuito
+      ? [`O curso de ${curso.nome} é gratuito?`, `Sim, totalmente. As aulas são gratuitas e a certificação também é gratuita: depois de passar na prova final, você emite o certificado sem pagar nada.`]
+      : precoCurso
       ? [`Quanto custa o curso de ${curso.nome}?`, `O curso custa ${precoCurso}, pagamento único no PIX ou em até 3x, sem mensalidade. O valor dá acesso a todas as aulas, 100% online, e já inclui o certificado.`]
       : [`O curso de ${curso.nome} é gratuito?`, `Sim. Todas as aulas do curso de ${curso.nome} são gratuitas e 100% online. Só o certificado é opcional e pago, e você escolhe se quer emiti-lo ao terminar o curso.`],
-    [`O curso de ${curso.nome} tem certificado?`, `Sim. Depois de concluir as aulas e ser aprovado na prova final (nota mínima de ${curso.nota_minima}%), você pode emitir o certificado de ${horasCertificado}${precoCurso ? ", com QR Code para qualquer pessoa conferir a autenticidade. O certificado online já está incluso no valor do curso" : ". O sistema cobra uma pequena taxa pela emissão, e a autenticidade pode ser conferida no site pelo QR Code"}.`],
+    [`O curso de ${curso.nome} tem certificado?`, `Sim. Depois de concluir as aulas e ser aprovado na prova final (nota mínima de ${curso.nota_minima}%), você pode emitir o certificado de ${horasCertificado}${curso.certificado_gratuito ? ", sem nenhum custo (certificação gratuita), com QR Code para qualquer pessoa conferir a autenticidade" : precoCurso ? ", com QR Code para qualquer pessoa conferir a autenticidade. O certificado online já está incluso no valor do curso" : ". O sistema cobra uma pequena taxa pela emissão, e a autenticidade pode ser conferida no site pelo QR Code"}.`],
     [`Qual é a carga horária do curso de ${curso.nome}?`, `O curso tem ${curso.carga_horaria_horas} horas, divididas em ${modulos.length} módulos. Você estuda no seu ritmo, pelo celular ou pelo computador, e o progresso fica salvo.`],
     [`O que se aprende no curso de ${curso.nome}?`, `Os módulos são: ${modulos.join("; ")}.`],
     ["Preciso de experiência ou de algum curso antes?", "Não. O curso é livre e não tem pré-requisito: basta saber ler e ter acesso à internet."],
@@ -465,7 +471,7 @@ export default async function CursoPublicoPage({ params }: Props) {
           <div className="entrar entrar-cima order-1">
             <span className="inline-flex items-center gap-2 border border-[#D7DEE6] bg-white px-3 py-1.5 font-data text-xs font-semibold text-brand">
               <span className="h-1.5 w-1.5 bg-accent-2" />
-              Curso livre · 100% online · {precoCurso ?? "Gratuito"}
+              Curso livre · 100% online · {precoCurso ?? (curso.certificado_gratuito ? "Certificação gratuita" : "Gratuito")}
             </span>
             {mostrarVisitas && (
               <span className="ml-2 inline-flex items-center gap-1.5 border border-[#D7DEE6] bg-white px-3 py-1.5 font-data text-xs font-semibold text-[#516278]">
@@ -489,13 +495,15 @@ export default async function CursoPublicoPage({ params }: Props) {
               <span className="text-[13px] text-[#516278]">
                 {precoCurso && pago
                   ? `${precoCurso} ou ${textoParcela(pago.preco_centavos)}. Certificado incluso.`
-                  : "Sem mensalidade. Estude no seu ritmo."}
+                  : curso.certificado_gratuito
+                    ? "Curso e certificação gratuitos. Sem mensalidade."
+                    : "Sem mensalidade. Estude no seu ritmo."}
               </span>
             </div>
             <CompartilharWhatsApp
               className="mt-4"
               url={`${process.env.NEXT_PUBLIC_SITE_URL ?? "https://sibrap.tec.br"}/cursos/${curso.slug}`}
-              texto={precoCurso ? `🎓 Curso de ${curso.nome}, online e com certificado:` : `🎓 Curso gratuito de ${curso.nome}, com certificado:`}
+              texto={precoCurso ? `🎓 Curso de ${curso.nome}, online e com certificado:` : curso.certificado_gratuito ? `🎓 Curso gratuito de ${curso.nome}, com certificação gratuita:` : `🎓 Curso gratuito de ${curso.nome}, com certificado:`}
             />
           </div>
 
@@ -505,7 +513,7 @@ export default async function CursoPublicoPage({ params }: Props) {
                 [`${curso.carga_horaria_horas}h`, "carga horária"],
                 [String(modulos?.length ?? 0), "módulos"],
                 [String(totalAulas), temVideo ? "aulas em vídeo" : "aulas"],
-                ["QR Code", "certificado validável"],
+                curso.certificado_gratuito ? ["Grátis", "certificação gratuita"] : ["QR Code", "certificado validável"],
               ].map(([valor, rotulo]) => (
                 <div key={rotulo} className="bg-white px-5 py-4">
                   <dt className="font-data text-xl font-semibold text-[#14213A]">{valor}</dt>
@@ -621,7 +629,9 @@ export default async function CursoPublicoPage({ params }: Props) {
                 ? ["Assista às aulas", "Vídeo-aulas curtas e práticas, no celular ou no computador. Seu progresso fica salvo."]
                 : ["Estude as aulas", `Aulas curtas e práticas, com exemplos e atividades${aulasComVideo > 0 ? " e vídeos de apoio" : ""}, no celular ou no computador. Seu progresso fica salvo.`],
               ["Faça a prova final", `Prova com questões de múltipla escolha. Nota mínima: ${curso.nota_minima}%. Pode refazer.`],
-              ["Receba o certificado", `Certificado ${textoCarga} com QR Code que qualquer pessoa pode conferir.`],
+              curso.certificado_gratuito
+                ? ["Receba a certificação gratuita", `Certificado ${textoCarga} com QR Code, sem custo nenhum.`]
+                : ["Receba o certificado", `Certificado ${textoCarga} com QR Code que qualquer pessoa pode conferir.`],
             ].map(([titulo, texto], i) => (
               <Reveal key={titulo} delay={i * 120}>
                 <li className="h-full border border-[#D7DEE6] bg-white p-6">
@@ -751,11 +761,22 @@ export default async function CursoPublicoPage({ params }: Props) {
               Sobre o certificado
             </h2>
             <p className="mt-3 max-w-[62ch] text-[15.5px] leading-relaxed text-[#516278]">
-              {precoCurso ? "O certificado online já está incluso no valor do curso." : "As aulas são gratuitas para todos."} O
+              {precoCurso ? "O certificado online já está incluso no valor do curso." : curso.certificado_gratuito ? "As aulas e a certificação são gratuitas para todos." : "As aulas são gratuitas para todos."} O
               certificado (com nome, carga horária e QR Code de validação) é emitido depois da
               conclusão das aulas e da aprovação na prova final.
             </p>
           </Reveal>
+          {curso.certificado_gratuito && !precoCurso && (
+            <Reveal>
+              <div className="mt-8 max-w-sm border-2 border-accent bg-white p-6">
+                <p className="font-data text-xs font-semibold uppercase tracking-wide text-accent">Certificação gratuita</p>
+                <p className="mt-2 font-data text-3xl font-semibold text-[#14213A]">R$ 0</p>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-[#516278]">
+                  Passou na prova final? O certificado com QR Code sai na hora, sem pagar nada.
+                </p>
+              </div>
+            </Reveal>
+          )}
           {precoCurso && (
           <div className={`mt-8 grid max-w-3xl grid-cols-1 gap-6 ${curso.permite_isencao_cadunico ? "md:grid-cols-2" : ""}`}>
             {curso.permite_isencao_cadunico && (
@@ -846,7 +867,7 @@ export default async function CursoPublicoPage({ params }: Props) {
 
       <BarraCompraFixa
         preco={precoCurso ?? "Grátis"}
-        detalhe={precoCurso && pago ? `ou ${textoParcela(pago.preco_centavos)} · certificado incluso` : "Curso online · certificado opcional"}
+        detalhe={precoCurso && pago ? `ou ${textoParcela(pago.preco_centavos)} · certificado incluso` : curso.certificado_gratuito ? "Curso online · certificação gratuita" : "Curso online · certificado opcional"}
         href={ctaHref}
         rotulo={precoCurso ? "Quero fazer o curso →" : "Quero me inscrever →"}
       />

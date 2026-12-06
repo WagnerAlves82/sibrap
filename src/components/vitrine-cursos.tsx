@@ -12,6 +12,7 @@ export type CursoVitrine = {
   carga_horaria_horas: number;
   categoria: string | null;
   preco: { valor: string; parcela: string } | null; // null = gratuito (só o certificado é pago)
+  certificadoGratuito?: boolean; // curso e certificado grátis ("Certificação gratuita")
   avaliacao: { media: number; total: number } | null; // média real da pesquisa de satisfação
 };
 
@@ -97,7 +98,7 @@ function CardCurso({ curso }: { curso: CursoVitrine }) {
       </div>
       <div className="flex flex-1 flex-col p-5">
         <span className="font-data text-xs font-semibold text-accent-2">
-          {curso.carga_horaria_horas}h · {curso.preco ? "Curso completo com certificado" : "Grátis"}
+          {curso.carga_horaria_horas}h · {curso.preco ? "Curso completo com certificado" : curso.certificadoGratuito ? "Grátis · certificação gratuita" : "Grátis"}
         </span>
         <h3 className="mt-2 font-display text-[1.3rem] font-extrabold leading-snug text-[#14213A]">{curso.nome}</h3>
         <div className="flex-1">
