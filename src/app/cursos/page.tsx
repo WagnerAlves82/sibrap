@@ -1,4 +1,5 @@
 import { textoParcela } from "@/lib/apostilas";
+import { PAGINA_CURSO } from "@/lib/cursos-pagina";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,13 +45,18 @@ export default async function CursosPage() {
     supabase.rpc("avaliacoes_cursos"),
   ]);
   const precoDoCurso = new Map(
-    (pagos ?? []).map((p) => [
+    (pagos ?? []).map((p) => {
+      const promo = PAGINA_CURSO[p.slug.slice("curso-".length)]?.promocao;
+      const brl = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      return [
       p.slug.slice("curso-".length),
       {
+        ...(promo && promo.deCentavos > p.preco_centavos ? { de: brl(promo.deCentavos), selo: "Black Friday" } : {}),
         valor: (p.preco_centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
         parcela: textoParcela(p.preco_centavos),
       },
-    ])
+    ] as const;
+    })
   );
   const notaDoCurso = new Map((avaliacoes ?? []).map((a) => [a.curso_id, { media: Number(a.media), total: Number(a.total) }]));
   const vitrine: CursoVitrine[] = (cursos ?? []).map((c) => ({

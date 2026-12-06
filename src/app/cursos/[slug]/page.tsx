@@ -454,6 +454,10 @@ export default async function CursoPublicoPage({ params }: Props) {
     supabase.rpc("depoimentos_curso", { p_curso_id: curso.id }),
   ]);
   const precoCurso = pago ? formatarReais(pago.preco_centavos) : null;
+  // promoção (de/por) definida em cursos-pagina.ts, só vale se o "de" for maior que o preço atual
+  const promo = pago && PAGINA_CURSO[curso.slug]?.promocao && PAGINA_CURSO[curso.slug]!.promocao!.deCentavos > pago.preco_centavos ? PAGINA_CURSO[curso.slug]!.promocao! : null;
+  const promoDe = promo ? formatarReais(promo.deCentavos) : null;
+  const promoPct = promo && pago ? Math.round((1 - pago.preco_centavos / promo.deCentavos) * 100) : 0;
   // com várias cargas horárias, mostra o menor preço ("a partir de") e as opções
   const faixas = (certificados ?? []).filter((c) => c.certificado_horas).sort((a, b) => a.certificado_horas! - b.certificado_horas!);
   const produto =
@@ -558,6 +562,11 @@ export default async function CursoPublicoPage({ params }: Props) {
               <span className="h-1.5 w-1.5 bg-accent-2" />
               Curso livre · 100% online · {precoCurso ?? (curso.certificado_gratuito ? "Certificação gratuita" : "Gratuito")}
             </span>
+            {promo && (
+              <span className="ml-2 inline-flex items-center bg-[#14213A] px-3 py-1.5 font-data text-xs font-bold uppercase tracking-wide text-accent">
+                {promo.selo} · {promoPct}% off
+              </span>
+            )}
             {mostrarVisitas && (
               <span className="ml-2 inline-flex items-center gap-1.5 border border-[#D7DEE6] bg-white px-3 py-1.5 font-data text-xs font-semibold text-[#516278]">
                 <span aria-hidden>👁</span>
@@ -578,7 +587,9 @@ export default async function CursoPublicoPage({ params }: Props) {
                 {logado ? "Ir para o curso" : precoCurso ? "Quero fazer o curso" : "Quero me inscrever grátis"} <span aria-hidden>→</span>
               </Link>
               <span className="text-[13px] text-[#516278]">
-                {precoCurso && pago
+                {precoCurso && pago && promoDe
+                  ? <>De <s>{promoDe}</s> por <strong className="text-[#14213A]">{precoCurso}</strong> ou {textoParcela(pago.preco_centavos)}. Certificado incluso.</>
+                  : precoCurso && pago
                   ? `${precoCurso} ou ${textoParcela(pago.preco_centavos)}. Certificado incluso.`
                   : curso.certificado_gratuito
                     ? "Curso e certificação gratuitos. Sem mensalidade."
@@ -897,10 +908,16 @@ export default async function CursoPublicoPage({ params }: Props) {
                 <p className="font-data text-xs font-semibold uppercase tracking-wide text-[#516278]">
                   {precoCurso ? "Curso + certificado online" : curso.permite_isencao_cadunico ? "Demais participantes" : "Certificado"}
                 </p>
+                {promo && promoDe && (
+                  <p className="mt-3 inline-block bg-[#14213A] px-2.5 py-1 font-data text-[11.5px] font-bold uppercase tracking-wide text-accent">
+                    {promo.selo} · {promoPct}% off
+                  </p>
+                )}
+                {promoDe && <p className="mt-2 font-data text-[15px] text-[#8B97A8] line-through">de {promoDe}</p>}
                 {!precoCurso && faixas.length > 1 && (
                   <p className="mt-2 text-[13.5px] font-semibold text-[#516278]">a partir de</p>
                 )}
-                <p className={`${!precoCurso && faixas.length > 1 ? "" : "mt-2 "}font-data text-3xl font-semibold text-[#14213A]`}>
+                <p className={`${(!precoCurso && faixas.length > 1) || promoDe ? "" : "mt-2 "}font-data text-3xl font-semibold text-[#14213A]`}>
                   {precoCurso ?? preco ?? "—"}
                 </p>
                 {(pago ?? produto) && (

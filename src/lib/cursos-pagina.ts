@@ -15,6 +15,8 @@ export type PaginaCurso = {
   salario?: { faixa: string; fonte: string };
   destaques?: string[];
   faq?: [string, string][];
+  /** Preço promocional: valor "de" (centavos, riscado) e selo da campanha. O preço "por" é o do produto curso-<slug>. */
+  promocao?: { deCentavos: number; selo: string };
   /** ID do vídeo de apresentação no YouTube (até 90 s), exibido logo abaixo do topo da página */
   video?: string;
 };
@@ -647,6 +649,8 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
   // Projeto pedagógico (06/12/2026): producao-apostilas/cursos/alongamento-unhas/PROJETO-PEDAGOGICO.md
   "alongamento-de-unhas": {
     video: "Cgmu_kXIqzo",
+    // 06/12/2026 (Wagner): Unhas segue no preço de Black Friday (R$ 89,60); "de" = preço cheio do Cílios
+    promocao: { deCentavos: 13460, selo: "Preço de Black Friday" },
     objetivo: "Curso preparatório com os fundamentos da profissão: fazer alongamento de unhas bonito, resistente e seguro, seguindo as normas sanitárias, com prática guiada por fotos e explicações passo a passo.",
     paraQueServe: [
       "Dominar fibra de vidro, gel moldado, tips e polygel",
