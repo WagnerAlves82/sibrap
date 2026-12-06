@@ -48,5 +48,6 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "ecologia-e-sustentabilidade-na-industria": "/cursos/ecologia-e-sustentabilidade-na-industria/card.avif",
   "reciclagem-na-industria": "/cursos/reciclagem-na-industria/card.webp",
   "alongamento-de-unhas": "/cursos/alongamento-de-unhas/card.avif",
+  "extensao-de-cilios": "/cursos/extensao-de-cilios/card.webp",
 
 };

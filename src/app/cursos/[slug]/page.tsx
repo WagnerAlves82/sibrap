@@ -293,6 +293,12 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "extensao-de-cilios": {
+    src: "/cursos/extensao-de-cilios/hero.avif",
+    alt: "Lash designer aplicando extensão de cílios na cliente deitada na maca, em estúdio claro com ring light",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
