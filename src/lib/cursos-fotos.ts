@@ -46,5 +46,6 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "inspetor-da-qualidade": "/cursos/inspetor-da-qualidade/card.avif",
   "planejamento-e-controle-da-producao-pcp": "/cursos/planejamento-e-controle-da-producao-pcp/card.avif",
   "ecologia-e-sustentabilidade-na-industria": "/cursos/ecologia-e-sustentabilidade-na-industria/card.avif",
+  "reciclagem-na-industria": "/cursos/reciclagem-na-industria/card.webp",
 
 };

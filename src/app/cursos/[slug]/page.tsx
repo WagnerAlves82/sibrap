@@ -281,6 +281,12 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "reciclagem-na-industria": {
+    src: "/cursos/reciclagem-na-industria/hero.avif",
+    alt: "Ilustração de uma área de reciclagem industrial com esteira de triagem, coletores, prensa, empilhadeira e caminhão",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
