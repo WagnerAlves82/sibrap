@@ -642,4 +642,67 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Certificação gratuita", texto: "Passou na prova final, o certificado de 10 h sai sem custo." },
     ],
   },
+  "alongamento-de-unhas": {
+    objetivo: "Ensinar você, do zero, a fazer alongamento de unhas bonito, resistente e seguro, e a transformar a técnica em renda.",
+    paraQueServe: [
+      "Dominar fibra de vidro, gel moldado, tips e polygel",
+      "Evitar descolamento, quebra e alergia",
+      "Fazer manutenção e remoção sem danificar a unha",
+      "Calcular o preço e conquistar clientes fiéis",
+    ],
+    paraQuem: [
+      "Quem quer começar na área da beleza",
+      "Manicures que querem oferecer alongamento",
+      "Quem busca renda extra trabalhando em casa",
+      "Profissionais que querem formalizar como MEI",
+    ],
+    ganhos: [
+      { titulo: "Técnica passo a passo", texto: "Preparação, arquitetura da unha, ápice e acabamento." },
+      { titulo: "Biossegurança", texto: "Esterilização, anamnese e quando não atender." },
+      { titulo: "Negócio", texto: "Preço, agenda, fotos que vendem e formalização." },
+      { titulo: "Certificado incluso", texto: "Certificado de 40 h com QR Code, sem custo extra." },
+    ],
+  },
+  "extensao-de-cilios": {
+    objetivo: "Ensinar você, do zero, a aplicar extensão de cílios com técnica e segurança para os olhos, e a fazer disso a sua profissão.",
+    paraQueServe: [
+      "Aplicar fio a fio, volume brasileiro, russo e híbrido",
+      "Escolher fios e fazer o mapping de cada olhar",
+      "Prevenir reações e cuidar da segurança ocular",
+      "Cobrar certo e fidelizar com a manutenção",
+    ],
+    paraQuem: [
+      "Quem quer começar na área da beleza",
+      "Maquiadoras e designers de sobrancelha",
+      "Quem busca renda extra com agenda própria",
+      "Profissionais que querem formalizar como MEI",
+    ],
+    ganhos: [
+      { titulo: "Técnicas completas", texto: "Isolamento, colagem, leques e efeitos boneca, gatinho e esquilo." },
+      { titulo: "Segurança da cliente", texto: "Anamnese, teste de sensibilidade, adesivo e remoção." },
+      { titulo: "Negócio", texto: "Tabela por técnica, política de atendimento e fotos." },
+      { titulo: "Certificado incluso", texto: "Certificado de 40 h com QR Code, sem custo extra." },
+    ],
+  },
+  "auxiliar-de-creche-e-monitor-escolar": {
+    objetivo: "Preparar você para cuidar e educar crianças na creche e acompanhar alunos como monitor(a), com segurança e de acordo com a lei.",
+    paraQueServe: [
+      "Conduzir rotina, higiene, alimentação e sono seguro",
+      "Agir em engasgo, quedas e outras emergências",
+      "Lidar com birras, mordidas, bullying e inclusão",
+      "Estudar ECA, LDB e BNCC para concursos",
+    ],
+    paraQuem: [
+      "Candidatos a auxiliar de creche e monitor escolar",
+      "Quem quer trabalhar em creches e escolas",
+      "Monitores de transporte escolar",
+      "Pais, babás e cuidadores de crianças",
+    ],
+    ganhos: [
+      { titulo: "Cuidado no dia a dia", texto: "Troca, alimentação, sono e adaptação passo a passo." },
+      { titulo: "Primeiros socorros", texto: "Engasgo, convulsão, queimaduras e a Lei Lucas." },
+      { titulo: "Leis do cargo", texto: "ECA, LDB, BNCC, LBI, bullying e LGPD." },
+      { titulo: "Certificado opcional", texto: "Estude grátis e emita o certificado de 20 h ou 40 h." },
+    ],
+  },
 };
