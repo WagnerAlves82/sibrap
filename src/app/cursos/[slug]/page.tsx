@@ -299,6 +299,18 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "auxiliar-de-creche": {
+    src: "/cursos/auxiliar-de-creche/hero.avif",
+    alt: "Sala de creche iluminada com crianças brincando no tapete junto da auxiliar e o pátio da escola ao fundo",
+    largura: 1376,
+    altura: 768,
+  },
+  "monitor-escolar": {
+    src: "/cursos/monitor-escolar/hero.avif",
+    alt: "Monitora escolar de colete conduzindo alunos do ônibus escolar até o portão da escola pela calçada",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
