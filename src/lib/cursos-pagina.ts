@@ -495,4 +495,151 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Certificado com QR Code", texto: "60 h ou 120 h, com conferência online pela escola ou banca." },
     ],
   },
+  "leitura-interpretacao-desenho-tecnico": {
+    objetivo: "Ensinar você a ler e interpretar desenhos técnicos mecânicos para fabricar, montar e inspecionar peças sem depender de ninguém.",
+    paraQueServe: [
+      "Entender vistas, cortes, cotas, escalas e tipos de linha",
+      "Conferir medidas, tolerâncias e acabamento antes de produzir",
+      "Ler desenhos de conjunto e listas de materiais",
+      "Comprovar qualificação com certificado de 20 h",
+    ],
+    paraQuem: [
+      "Operadores de máquina, torneiros, fresadores e montadores",
+      "Quem quer entrar na indústria metalmecânica",
+      "Auxiliares de qualidade, PCP e compras técnicas",
+      "Estudantes de cursos técnicos e de engenharia",
+    ],
+    ganhos: [
+      { titulo: "Normas ABNT na prática", texto: "Folhas, legendas, linhas, vistas e cotagem como a fábrica usa." },
+      { titulo: "Do desenho à peça", texto: "Exercícios com peças reais, cortes, seções e tolerâncias." },
+      { titulo: "Leitura de conjunto", texto: "Montagens, lista de materiais e notas de acabamento." },
+      { titulo: "Certificado com QR Code", texto: "20 h, com conferência online pela empresa." },
+    ],
+  },
+  "programa-5s-na-industria": {
+    objetivo: "Mostrar como implantar e manter o 5S no posto de trabalho para ganhar organização, segurança e produtividade.",
+    paraQueServe: [
+      "Separar, organizar e limpar o posto com método",
+      "Criar padrões visuais, quadro de sombra e plano de limpeza",
+      "Fazer auditorias 5S e planos de ação com PDCA",
+      "Ganhar certificação gratuita de 20 h",
+    ],
+    paraQuem: [
+      "Operadores, auxiliares de produção e almoxarifes",
+      "Líderes e supervisores que vão implantar o 5S",
+      "Membros de comitês de qualidade e da CIPA",
+      "Quem busca o primeiro emprego na indústria",
+    ],
+    ganhos: [
+      { titulo: "Os 5 sensos na prática", texto: "Etiqueta vermelha, gestão visual e posto padrão." },
+      { titulo: "Segurança junto", texto: "Ligação do 5S com as NR-12, 17, 23 e 26." },
+      { titulo: "Auditoria e PDCA", texto: "Checklist, pontuação, indicadores e plano de ação." },
+      { titulo: "Certificação gratuita", texto: "Passou na prova final, o certificado de 20 h sai sem custo." },
+    ],
+  },
+  "saude-mental-no-ambiente-de-trabalho": {
+    objetivo: "Ajudar você a reconhecer riscos psicossociais, cuidar de si e da equipe e saber quando e onde buscar apoio.",
+    paraQueServe: [
+      "Identificar sinais de estresse, ansiedade, depressão e burnout",
+      "Entender os riscos psicossociais da NR-1 e o combate ao assédio",
+      "Acolher um colega e encaminhar à rede de apoio",
+      "Comprovar formação com certificado de 20 h",
+    ],
+    paraQuem: [
+      "Trabalhadores da indústria, do comércio e de serviços",
+      "Líderes e supervisores de equipe",
+      "Membros da CIPA, do SESMT e do RH",
+      "Quem quer cuidar melhor da própria saúde mental",
+    ],
+    ganhos: [
+      { titulo: "NR-1 sem complicação", texto: "O que a empresa deve fazer com os riscos psicossociais." },
+      { titulo: "Autocuidado real", texto: "Sono, turnos, pausas, limites e finanças no dia a dia." },
+      { titulo: "Cuidar da equipe", texto: "Como abordar um colega e primeiros cuidados psicológicos." },
+      { titulo: "Certificado com QR Code", texto: "20 h, com conferência online pela empresa." },
+    ],
+  },
+  "inspetor-da-qualidade": {
+    objetivo: "Preparar você para atuar como inspetor da qualidade: medir, inspecionar, registrar e tratar não conformidades com segurança.",
+    paraQueServe: [
+      "Usar paquímetro, micrômetro, relógio comparador e calibradores",
+      "Aplicar planos de inspeção, amostragem por NQA e CEP",
+      "Registrar RNC e usar 8D, MASP e ferramentas da qualidade",
+      "Comprovar qualificação com certificado de 60 h",
+    ],
+    paraQuem: [
+      "Quem quer trabalhar como inspetor ou auxiliar de qualidade",
+      "Operadores que fazem autocontrole na máquina",
+      "Profissionais de almoxarifado e recebimento de materiais",
+      "Estudantes de cursos técnicos em mecânica e produção",
+    ],
+    ganhos: [
+      { titulo: "Metrologia na mão", texto: "Leitura de instrumentos, calibração e erros de medição." },
+      { titulo: "Inspeção e amostragem", texto: "Primeira peça, recebimento, NQA e cartas de controle." },
+      { titulo: "Solução de problemas", texto: "RNC, Ishikawa, Pareto, 8D, MASP e ISO 9001." },
+      { titulo: "Certificado com QR Code", texto: "60 h, com conferência online pela empresa." },
+    ],
+  },
+  "planejamento-e-controle-da-producao-pcp": {
+    objetivo: "Ensinar você a planejar e controlar a produção: prever a demanda, programar a fábrica, controlar estoques e medir resultados.",
+    paraQueServe: [
+      "Fazer previsão de demanda, plano mestre e MRP",
+      "Calcular capacidade, achar gargalos e sequenciar ordens",
+      "Controlar estoques com curva ABC, ponto de pedido e giro",
+      "Comprovar qualificação com certificado de 60 h",
+    ],
+    paraQuem: [
+      "Quem quer trabalhar como auxiliar ou analista de PCP",
+      "Líderes de produção e supervisores",
+      "Profissionais de almoxarifado, compras e logística",
+      "Estudantes de administração, logística e engenharia",
+    ],
+    ganhos: [
+      { titulo: "Cálculos com exemplos", texto: "Média móvel, MRP, capacidade, OEE e takt time, passo a passo." },
+      { titulo: "Programação da fábrica", texto: "Gantt, regras de prioridade e regra de Johnson." },
+      { titulo: "Lean na prática", texto: "Kanban, puxar a produção e troca rápida (SMED)." },
+      { titulo: "Certificado com QR Code", texto: "60 h, com conferência online pela empresa." },
+    ],
+  },
+  "ecologia-e-sustentabilidade-na-industria": {
+    objetivo: "Mostrar como a indústria afeta e depende da natureza e o que fazer no dia a dia para produzir poluindo e gastando menos.",
+    paraQueServe: [
+      "Calcular pegada de carbono e economia de energia e de água",
+      "Classificar, armazenar e destinar resíduos conforme a lei",
+      "Agir certo em vazamentos e emergências ambientais",
+      "Ganhar certificação gratuita de 20 h",
+    ],
+    paraQuem: [
+      "Trabalhadores da indústria de qualquer setor",
+      "Membros da CIPA, do SESMT e de comitês ambientais",
+      "Quem quer trabalhar com meio ambiente ou ESG",
+      "Estudantes de cursos técnicos em meio ambiente e segurança",
+    ],
+    ganhos: [
+      { titulo: "Ecologia aplicada", texto: "Ecossistemas, ciclos e clima ligados à rotina da fábrica." },
+      { titulo: "Lei e licenças", texto: "PNRS, crimes ambientais, licenciamento e ISO 14001." },
+      { titulo: "Contas que convencem", texto: "Energia, água, carbono e reciclagem com cálculos simples." },
+      { titulo: "Certificação gratuita", texto: "Passou na prova final, o certificado de 20 h sai sem custo." },
+    ],
+  },
+  "reciclagem-na-industria": {
+    objetivo: "Ensinar você a separar, armazenar e vender recicláveis e a montar um programa de reciclagem que dá resultado na fábrica.",
+    paraQueServe: [
+      "Identificar plásticos, metais, papéis e vidros",
+      "Evitar contaminação e destinar resíduos especiais",
+      "Operar a prensa com segurança e controlar a venda",
+      "Ganhar certificação gratuita de 10 h",
+    ],
+    paraQuem: [
+      "Auxiliares de produção, limpeza e almoxarifado",
+      "Operadores de centrais de resíduos e cooperativas",
+      "Líderes e membros de comitês ambientais e da CIPA",
+      "Quem quer começar a trabalhar com reciclagem",
+    ],
+    ganhos: [
+      { titulo: "Separação certa", texto: "Símbolos dos plásticos, teste do ímã e cores da coleta." },
+      { titulo: "Resíduo que vira receita", texto: "Contas de aterro × venda e controle dos fardos." },
+      { titulo: "Logística reversa", texto: "Óleo, pilhas, pneus, lâmpadas e eletrônicos no destino certo." },
+      { titulo: "Certificação gratuita", texto: "Passou na prova final, o certificado de 10 h sai sem custo." },
+    ],
+  },
 };
