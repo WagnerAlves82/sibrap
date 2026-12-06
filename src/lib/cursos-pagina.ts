@@ -751,4 +751,26 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Certificação gratuita", texto: "Certificado de 20 h grátis, com documento de qualquer país." },
     ],
   },
+
+  "instalador-de-drywall": {
+    objetivo: "Preparar você para montar paredes, forros e acabamentos em drywall com técnica, segurança e cara de profissional.",
+    paraQueServe: [
+      "Montar paredes e divisórias no prumo",
+      "Instalar forros nivelados com iluminação embutida",
+      "Tratar juntas para pintura sem fissura",
+      "Calcular material e orçar o serviço",
+    ],
+    paraQuem: [
+      "Quem quer entrar na construção civil",
+      "Pedreiros, pintores e ajudantes de obra",
+      "Gesseiros que querem dominar o drywall",
+      "Quem faz reformas por conta própria",
+    ],
+    ganhos: [
+      { titulo: "Paredes e forros", texto: "Guias, montantes, pendurais, chapas ST, RU e RF." },
+      { titulo: "Acabamento", texto: "Fitas, massas, lixamento e preparo para pintura." },
+      { titulo: "Detalhes que valorizam", texto: "Sancas, nichos, quinas e reforços para cargas." },
+      { titulo: "Certificado opcional", texto: "Estude grátis e emita o certificado de 40 h." },
+    ],
+  },
 };

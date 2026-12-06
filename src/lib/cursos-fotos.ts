@@ -52,5 +52,6 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "auxiliar-de-creche": "/cursos/auxiliar-de-creche/card.avif",
   "monitor-escolar": "/cursos/monitor-escolar/card.avif",
   "teologia-para-capelania-crista": "/cursos/teologia-para-capelania-crista/card-vitrine.webp",
+  "instalador-de-drywall": "/cursos/instalador-de-drywall/card.webp",
 
 };

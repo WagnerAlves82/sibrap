@@ -317,6 +317,12 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "instalador-de-drywall": {
+    src: "/cursos/instalador-de-drywall/hero.webp",
+    alt: "Dois instaladores de drywall fixando chapa de gesso na estrutura metálica de uma parede, num apartamento claro em reforma",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
