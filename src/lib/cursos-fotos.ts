@@ -40,5 +40,10 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "educacao-inclusiva": "/cursos/educacao-inclusiva/card.avif",
   "alfabetizacao-e-letramento": "/cursos/alfabetizacao-e-letramento/card.webp",
   neuropedagogia: "/cursos/neuropedagogia/card.webp",
+  "leitura-interpretacao-desenho-tecnico": "/cursos/leitura-interpretacao-desenho-tecnico/card.avif",
+  "programa-5s-na-industria": "/cursos/programa-5s-na-industria/card.webp",
+  "saude-mental-no-ambiente-de-trabalho": "/cursos/saude-mental-no-ambiente-de-trabalho/card.avif",
+  "inspetor-da-qualidade": "/cursos/inspetor-da-qualidade/card.avif",
+  "planejamento-e-controle-da-producao-pcp": "/cursos/planejamento-e-controle-da-producao-pcp/card.avif",
 
 };

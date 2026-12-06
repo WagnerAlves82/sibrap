@@ -245,6 +245,36 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "leitura-interpretacao-desenho-tecnico": {
+    src: "/cursos/leitura-interpretacao-desenho-tecnico/hero.avif",
+    alt: "Dois profissionais conferindo um desenho técnico sobre a mesa de uma oficina de usinagem",
+    largura: 1376,
+    altura: 768,
+  },
+  "programa-5s-na-industria": {
+    src: "/cursos/programa-5s-na-industria/hero.avif",
+    alt: "Equipe de capacete fazendo auditoria 5S em um corredor demarcado de fábrica",
+    largura: 1376,
+    altura: 768,
+  },
+  "saude-mental-no-ambiente-de-trabalho": {
+    src: "/cursos/saude-mental-no-ambiente-de-trabalho/hero.avif",
+    alt: "Roda de conversa com trabalhadores da indústria e uma psicóloga em sala clara com plantas",
+    largura: 1376,
+    altura: 768,
+  },
+  "inspetor-da-qualidade": {
+    src: "/cursos/inspetor-da-qualidade/hero.avif",
+    alt: "Laboratório de metrologia com máquina de medição por coordenadas e inspetores nas mesas de granito",
+    largura: 1376,
+    altura: 768,
+  },
+  "planejamento-e-controle-da-producao-pcp": {
+    src: "/cursos/planejamento-e-controle-da-producao-pcp/hero.avif",
+    alt: "Supervisores e planejador diante do quadro de gestão visual da produção",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
