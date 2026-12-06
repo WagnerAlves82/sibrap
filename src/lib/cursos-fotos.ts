@@ -47,5 +47,6 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "planejamento-e-controle-da-producao-pcp": "/cursos/planejamento-e-controle-da-producao-pcp/card.avif",
   "ecologia-e-sustentabilidade-na-industria": "/cursos/ecologia-e-sustentabilidade-na-industria/card.avif",
   "reciclagem-na-industria": "/cursos/reciclagem-na-industria/card.webp",
+  "alongamento-de-unhas": "/cursos/alongamento-de-unhas/card.avif",
 
 };

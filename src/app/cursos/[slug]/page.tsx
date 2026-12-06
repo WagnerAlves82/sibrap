@@ -287,6 +287,12 @@ const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; largura?:
     largura: 1376,
     altura: 768,
   },
+  "alongamento-de-unhas": {
+    src: "/cursos/alongamento-de-unhas/hero.webp",
+    alt: "Nail designer de luvas segurando a cabine de LED enquanto a mão da cliente faz a cura do gel",
+    largura: 1376,
+    altura: 768,
+  },
 };
 
 async function carregarCurso(slug: string) {
