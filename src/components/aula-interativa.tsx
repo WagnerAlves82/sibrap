@@ -118,8 +118,9 @@ export type Bloco =
       tipo: "comparar";
       titulo?: string;
       intro?: string;
-      errado: { titulo: string; itens?: string[]; texto?: string };
-      certo: { titulo: string; itens?: string[]; texto?: string };
+      // texto simples também é aceito: vira { titulo: "Evite" | "Prefira", texto }
+      errado: { titulo: string; itens?: string[]; texto?: string } | string;
+      certo: { titulo: string; itens?: string[]; texto?: string } | string;
     }
   // caça ao erro: o aluno toca nos trechos problemáticos de um texto; cada erro tem a explicação
   | { tipo: "caca"; titulo?: string; intro?: string; trechos: { t: string; erro?: string }[] }
@@ -1286,7 +1287,9 @@ function Tabela({ b }: { b: Extract<Bloco, { tipo: "tabela" }> }) {
 }
 
 function Comparar({ b }: { b: Extract<Bloco, { tipo: "comparar" }> }) {
-  const lado = (l: { titulo: string; itens?: string[]; texto?: string }, certo: boolean) => (
+  const lado = (bruto: { titulo: string; itens?: string[]; texto?: string } | string, certo: boolean) => {
+    const l = typeof bruto === "string" ? { titulo: certo ? "Prefira" : "Evite", texto: bruto } : bruto;
+    return (
     <div className={`border-2 bg-white ${certo ? "border-accent-2" : "border-[#C0392B]"}`}>
       <p className={`px-4 py-2 text-[15.5px] font-bold text-white ${certo ? "bg-accent-2" : "bg-[#C0392B]"}`}>
         {certo ? "✓ " : "✕ "}
@@ -1306,7 +1309,8 @@ function Comparar({ b }: { b: Extract<Bloco, { tipo: "comparar" }> }) {
         </ul>
       )}
     </div>
-  );
+    );
+  };
   return (
     <Caixa titulo={b.titulo ?? "Certo × errado"} intro={b.intro}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
