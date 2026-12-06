@@ -22,8 +22,10 @@ export const ORDEM_CATEGORIAS = [
   "Tecnologia",
   "Atendimento e comunicação",
   "Serviços e hotelaria",
+  "Beleza e estética",
   "Indústria e logística",
   "Construção e manutenção",
+  "Educação",
   "Educação: formação continuada",
 ];
 const OUTROS = "Outros cursos";
