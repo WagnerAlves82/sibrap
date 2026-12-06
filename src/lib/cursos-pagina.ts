@@ -747,7 +747,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ganhos: [
       { titulo: "Leis da capelania", texto: "Constituição, Lei 9.982/2000, LEP, ECA e leis de Portugal." },
       { titulo: "Doutrina de Jesus", texto: "Pecado, cruz, arrependimento, fé, perdão e esperança." },
-      { titulo: "Crises pessoais", texto: "Doença, luto, vícios, desilusão e risco de suicídio." },
+      { titulo: "Crises pessoais", texto: "Doença, luto, vícios, desilusão e falta de ânimo." },
       { titulo: "Certificação gratuita", texto: "Certificado de 20 h grátis, com documento de qualquer país." },
     ],
   },
