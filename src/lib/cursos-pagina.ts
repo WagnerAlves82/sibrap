@@ -272,6 +272,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ondeTrabalhar: ["Supermercados e atacados", "Centros de distribuição", "Indústrias", "E-commerce", "Lojas de varejo", "Farmácias"],
   },
   "informatica-basica-ia": {
+    video: "0403QSWWpj0",
     paraQuem: [
       "Quem quer perder o medo do computador",
       "Quem precisa de informática básica no currículo",
