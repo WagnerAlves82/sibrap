@@ -651,7 +651,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     video: "Cgmu_kXIqzo",
     // 06/12/2026 (Wagner): Unhas segue no preço de Black Friday (R$ 89,60); "de" = preço cheio do Cílios
     promocao: { deCentavos: 13460, selo: "Preço de Black Friday" },
-    objetivo: "Curso preparatório com os fundamentos da profissão: fazer alongamento de unhas bonito, resistente e seguro, seguindo as normas sanitárias, com prática guiada por fotos e explicações passo a passo.",
+    objetivo: "Curso preparatório com os fundamentos da profissão: fazer alongamento de unhas bonito, resistente e seguro, seguindo as normas sanitárias, com prática guiada e explicações passo a passo.",
     paraQueServe: [
       "Dominar fibra de vidro, gel moldado, tips e polygel",
       "Evitar descolamento, quebra e alergia",
@@ -689,7 +689,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     video: "39r8KAMm-0A",
     // 06/12/2026 (Wagner): Promoção de Natal só no PIX (R$ 89,60); cartão R$ 134,60 (produto curso-extensao-de-cilios-cartao)
     promocao: { deCentavos: 13460, selo: "Promoção de Natal" },
-    objetivo: "Curso preparatório com os fundamentos da profissão: aplicar, manter e remover extensão de cílios com técnica, segurança ocular e normas sanitárias, com prática guiada por fotos e explicações passo a passo.",
+    objetivo: "Curso preparatório com os fundamentos da profissão: aplicar, manter e remover extensão de cílios com técnica, segurança ocular e normas sanitárias, com prática guiada e explicações passo a passo.",
     paraQueServe: [
       "Aplicar fio a fio, volume brasileiro, russo e híbrido",
       "Escolher fios e fazer o mapping de cada olhar",
