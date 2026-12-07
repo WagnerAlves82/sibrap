@@ -659,7 +659,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Calcular o preço e conquistar clientes fiéis",
     ],
     perfilEgresso: [
-      "Avalia a unha com anamnese e sabe quando não atender",
+      "Avalia a cliente com a ficha de saúde (anamnese) e sabe quando não atender",
       "Trabalha com instrumentos esterilizados, EPI e produtos regularizados",
       "Aplica as quatro técnicas com preparação e arquitetura corretas",
       "Faz manutenção e remoção sem lesionar a unha natural",
@@ -673,7 +673,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ],
     ganhos: [
       { titulo: "Técnica passo a passo", texto: "Preparação, arquitetura da unha, ápice e acabamento." },
-      { titulo: "Biossegurança", texto: "Esterilização, anamnese e quando não atender." },
+      { titulo: "Biossegurança", texto: "Esterilização, ficha de saúde da cliente (anamnese) e quando não atender." },
       { titulo: "Negócio", texto: "Preço, agenda, fotos que vendem e formalização." },
       { titulo: "E-book + certificado", texto: "E-book ilustrado de 42 páginas para a bancada e certificado de 40 h com QR Code." },
     ],
@@ -697,7 +697,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Cobrar certo e fidelizar com a manutenção",
     ],
     perfilEgresso: [
-      "Avalia a cliente com anamnese e teste de sensibilidade e sabe quando não aplicar",
+      "Avalia a cliente com a ficha de saúde (anamnese) e o teste de alergia e sabe quando não aplicar",
       "Trabalha com pinças esterilizadas, descartáveis novos e produtos regularizados",
       "Aplica as quatro técnicas com isolamento e peso certos para o fio natural",
       "Faz manutenção e remoção sem danificar os cílios naturais",
@@ -711,7 +711,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ],
     ganhos: [
       { titulo: "Técnicas completas", texto: "Isolamento, colagem, leques e efeitos boneca, gatinho e esquilo." },
-      { titulo: "Segurança da cliente", texto: "Anamnese, teste de sensibilidade, adesivo e remoção." },
+      { titulo: "Segurança da cliente", texto: "Ficha de saúde (anamnese), teste de alergia, adesivo e remoção." },
       { titulo: "Negócio", texto: "Tabela por técnica, política de atendimento e fotos." },
       { titulo: "E-book + certificado", texto: "E-book ilustrado de 41 páginas para a bancada e certificado de 40 h com QR Code." },
     ],
