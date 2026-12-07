@@ -11,7 +11,7 @@ export type CursoVitrine = {
   descricao: string | null;
   carga_horaria_horas: number;
   categoria: string | null;
-  preco: { valor: string; parcela: string; de?: string; selo?: string } | null; // null = gratuito (só o certificado é pago)
+  preco: { valor: string; sufixo?: string; parcela: string; de?: string; selo?: string } | null; // null = gratuito (só o certificado é pago)
   certificadoGratuito?: boolean; // curso e certificado grátis ("Certificação gratuita")
   avaliacao: { media: number; total: number } | null; // média real da pesquisa de satisfação
 };
@@ -121,7 +121,10 @@ function CardCurso({ curso }: { curso: CursoVitrine }) {
                     <span className="font-data text-[12.5px] text-[#8B97A8] line-through">{curso.preco.de}</span>
                   </span>
                 )}
-                <span className="font-display text-[1.45rem] font-extrabold text-[#14213A]">{curso.preco.valor}</span>
+                <span className="whitespace-nowrap font-display text-[1.45rem] font-extrabold text-[#14213A]">
+                  {curso.preco.valor}
+                  {curso.preco.sufixo && <span className="ml-1 font-data text-[11px] font-bold uppercase text-[#516278]">{curso.preco.sufixo}</span>}
+                </span>
                 <span className="mt-1 font-data text-[11.5px] font-semibold text-[#516278]">ou {curso.preco.parcela}</span>
               </span>
               <span className="shrink-0 bg-brand px-4 py-2 text-[13.5px] font-bold text-white transition-[filter] group-hover:brightness-125">

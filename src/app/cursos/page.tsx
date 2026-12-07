@@ -54,7 +54,8 @@ export default async function CursosPage() {
       p.slug.slice("curso-".length),
       {
         ...(promo && promo.deCentavos > p.preco_centavos ? { de: brl(promo.deCentavos), selo: promo.selo.replace(/^Preço de /, "") } : {}),
-        valor: (p.preco_centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + (cartaoDoCurso.has(p.slug.slice("curso-".length)) ? " no PIX" : ""),
+        valor: (p.preco_centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+        ...(cartaoDoCurso.has(p.slug.slice("curso-".length)) ? { sufixo: "no PIX" } : {}),
         parcela: cartaoDoCurso.has(p.slug.slice("curso-".length))
           ? `${brl(cartaoDoCurso.get(p.slug.slice("curso-".length))!)} no cartão`
           : textoParcela(p.preco_centavos),
