@@ -9,6 +9,12 @@ export const APOSTILA_DO_CURSO: Record<string, { caminho: string; arquivo: strin
     inclusoNoCurso: true,
     rotulo: "Baixar o e-book ilustrado (PDF)",
   },
+  "alongamento-de-unhas": {
+    caminho: "cursos/alongamento-de-unhas/ebook.pdf",
+    arquivo: "SIBRAP-Ebook-Alongamento-de-Unhas.pdf",
+    inclusoNoCurso: true,
+    rotulo: "Baixar o e-book ilustrado (PDF)",
+  },
   "eletricista-residencial-basico": {
     caminho: "cursos/eletricista-residencial-basico/apostila-pratica.pdf",
     arquivo: "SIBRAP-Apostila-Pratica-Eletricista-Residencial.pdf",

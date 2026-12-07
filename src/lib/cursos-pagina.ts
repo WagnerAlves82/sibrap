@@ -675,9 +675,10 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Técnica passo a passo", texto: "Preparação, arquitetura da unha, ápice e acabamento." },
       { titulo: "Biossegurança", texto: "Esterilização, anamnese e quando não atender." },
       { titulo: "Negócio", texto: "Preço, agenda, fotos que vendem e formalização." },
-      { titulo: "Certificado incluso", texto: "Curso livre de qualificação profissional, 40 h, com QR Code." },
+      { titulo: "E-book + certificado", texto: "E-book ilustrado de 42 páginas para a bancada e certificado de 40 h com QR Code." },
     ],
     faq: [
+      ["O que vem junto com o curso?", "Todas as aulas online, o e-book ilustrado de 42 páginas em PDF (passo a passo, situações da bancada, plano de treino e fichas para imprimir) e o certificado de 40 h com QR Code."],
       ["O curso é profissionalizante?", "É um curso preparatório com os fundamentos da profissão e prática guiada por fotos, explicações e exercícios. Ele prepara para atuar como assistente ou nail designer, mas não substitui curso técnico nem a prática supervisionada em estúdio."],
       ["O certificado vale em todo o Brasil?", "Sim. É certificado de curso livre de qualificação profissional (Lei 9.394/1996 e Decreto 5.154/2004), com QR Code. Não é diploma técnico e não gera registro em conselho, pois a atividade não tem conselho profissional."],
       ["Já sou manicure. O curso serve para mim?", "Serve para aprender as técnicas de alongamento, revisar biossegurança, normas sanitárias, CDC e LGPD e comprovar o treinamento com certificado."],
