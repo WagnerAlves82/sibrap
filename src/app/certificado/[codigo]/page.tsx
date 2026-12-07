@@ -18,6 +18,7 @@ import {
 import { SeloAbed } from "@/components/selo-abed";
 import { BotaoImprimir } from "./BotaoImprimir";
 import { layoutDoVerso } from "@/lib/certificado-desenho";
+import { FolhaEscalada } from "./FolhaEscalada";
 
 export const metadata: Metadata = {
   title: "Certificado",
@@ -174,7 +175,9 @@ export default async function CertificadoPage({
         @page { size: A4 landscape; margin: 0; }
         @media print {
           html, body { background: #fff !important; }
-          .folha { box-shadow: none !important; margin: 0 !important; width: 297mm !important; height: 210mm !important; break-after: page; }
+          .folha-escala { box-shadow: none !important; margin: 0 !important; width: 297mm !important; height: 210mm !important; overflow: visible !important; break-after: page; }
+          .folha-escala-interna { transform: none !important; }
+          .folha { margin: 0 !important; width: 297mm !important; height: 210mm !important; }
         }
       `}</style>
 
@@ -199,9 +202,10 @@ export default async function CertificadoPage({
 
       <div className="flex flex-col items-center gap-6 px-4 pb-10 print:gap-0 print:p-0">
         {/* Frente */}
+        <FolhaEscalada className="shadow-[0_20px_45px_-20px_rgba(11,42,74,0.35)]">
         <div
-          className="folha shadow-[0_20px_45px_-20px_rgba(11,42,74,0.35)]"
-          style={folha}
+          className="folha"
+          style={{ ...folha, width: "297mm" }}
         >
           <div
             style={{
@@ -457,11 +461,13 @@ export default async function CertificadoPage({
             </div>
           </div>
         </div>
+        </FolhaEscalada>
 
         {/* Verso: conteúdo programático (2 ou 3 colunas e fonte ajustada para caber na folha) */}
+        <FolhaEscalada className="shadow-[0_20px_45px_-20px_rgba(11,42,74,0.35)]">
         <div
-          className="folha shadow-[0_20px_45px_-20px_rgba(11,42,74,0.35)]"
-          style={folha}
+          className="folha"
+          style={{ ...folha, width: "297mm" }}
         >
           <div
             style={{
@@ -597,6 +603,7 @@ export default async function CertificadoPage({
             </div>
           </div>
         </div>
+        </FolhaEscalada>
       </div>
     </div>
   );
