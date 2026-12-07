@@ -44,16 +44,20 @@ export default async function CursosPage() {
     // média real da pesquisa de satisfação (só cursos com 3+ respostas)
     supabase.rpc("avaliacoes_cursos"),
   ]);
+  // preço no cartão quando existe produto próprio 'curso-<slug>-cartao' (PIX promocional)
+  const cartaoDoCurso = new Map((pagos ?? []).filter((p) => p.slug.endsWith("-cartao")).map((p) => [p.slug.slice("curso-".length, -"-cartao".length), p.preco_centavos]));
   const precoDoCurso = new Map(
-    (pagos ?? []).map((p) => {
+    (pagos ?? []).filter((p) => !p.slug.endsWith("-cartao")).map((p) => {
       const promo = PAGINA_CURSO[p.slug.slice("curso-".length)]?.promocao;
       const brl = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       return [
       p.slug.slice("curso-".length),
       {
-        ...(promo && promo.deCentavos > p.preco_centavos ? { de: brl(promo.deCentavos), selo: "Black Friday" } : {}),
-        valor: (p.preco_centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
-        parcela: textoParcela(p.preco_centavos),
+        ...(promo && promo.deCentavos > p.preco_centavos ? { de: brl(promo.deCentavos), selo: promo.selo.replace(/^Preço de /, "") } : {}),
+        valor: (p.preco_centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + (cartaoDoCurso.has(p.slug.slice("curso-".length)) ? " no PIX" : ""),
+        parcela: cartaoDoCurso.has(p.slug.slice("curso-".length))
+          ? `${brl(cartaoDoCurso.get(p.slug.slice("curso-".length))!)} no cartão`
+          : textoParcela(p.preco_centavos),
       },
     ] as const;
     })

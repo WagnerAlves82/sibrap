@@ -10,7 +10,7 @@ import { BarraCompraFixa } from "@/components/barra-compra-fixa";
 import { AVISO_CURSO_LIVRE, EMISSOR } from "@/lib/emissor";
 import { VISITAS_MINIMAS_PARA_EXIBIR, visitasDoCurso } from "@/lib/visitas";
 import { textoParcela } from "@/lib/apostilas";
-import { formatarReais, produtoDoCursoPago } from "@/lib/curso-pago";
+import { formatarReais, produtoDoCursoPago, textoCartaoCurso } from "@/lib/curso-pago";
 import { PAGINA_CURSO } from "@/lib/cursos-pagina";
 
 // Página igual para todos os visitantes: a Vercel guarda em cache e refaz no máximo a cada 1 h
@@ -453,7 +453,8 @@ export default async function CursoPublicoPage({ params }: Props) {
     // depoimentos REAIS da pesquisa de satisfação: autorizados pelo aluno e aprovados à mão (depoimento_publicado)
     supabase.rpc("depoimentos_curso", { p_curso_id: curso.id }),
   ]);
-  const precoCurso = pago ? formatarReais(pago.preco_centavos) : null;
+  const precoCurso = pago ? formatarReais(pago.preco_centavos) + (pago.preco_cartao_centavos ? " no PIX" : "") : null;
+  const parcelaCurso = pago ? textoCartaoCurso(pago, textoParcela) : "";
   // promoção (de/por) definida em cursos-pagina.ts, só vale se o "de" for maior que o preço atual
   const promo = pago && PAGINA_CURSO[curso.slug]?.promocao && PAGINA_CURSO[curso.slug]!.promocao!.deCentavos > pago.preco_centavos ? PAGINA_CURSO[curso.slug]!.promocao! : null;
   const promoDe = promo ? formatarReais(promo.deCentavos) : null;
@@ -588,9 +589,9 @@ export default async function CursoPublicoPage({ params }: Props) {
               </Link>
               <span className="text-[13px] text-[#516278]">
                 {precoCurso && pago && promoDe
-                  ? <>De <s>{promoDe}</s> por <strong className="text-[#14213A]">{precoCurso}</strong> ou {textoParcela(pago.preco_centavos)}. Certificado incluso.</>
+                  ? <>De <s>{promoDe}</s> por <strong className="text-[#14213A]">{precoCurso}</strong> ou {parcelaCurso}. Certificado incluso.</>
                   : precoCurso && pago
-                  ? `${precoCurso} ou ${textoParcela(pago.preco_centavos)}. Certificado incluso.`
+                  ? `${precoCurso} ou ${parcelaCurso}. Certificado incluso.`
                   : curso.certificado_gratuito
                     ? "Curso e certificação gratuitos. Sem mensalidade."
                     : "Sem mensalidade. Estude no seu ritmo."}
@@ -921,7 +922,7 @@ export default async function CursoPublicoPage({ params }: Props) {
                   {precoCurso ?? preco ?? "—"}
                 </p>
                 {(pago ?? produto) && (
-                  <p className="text-[13.5px] text-[#516278]">ou {textoParcela((pago ?? produto)!.preco_centavos)}</p>
+                  <p className="text-[13.5px] text-[#516278]">ou {pago ? parcelaCurso : textoParcela(produto!.preco_centavos)}</p>
                 )}
                 <p className="mt-3 text-[14.5px] leading-relaxed text-[#516278]">
                   {precoCurso
@@ -983,7 +984,7 @@ export default async function CursoPublicoPage({ params }: Props) {
 
       <BarraCompraFixa
         preco={precoCurso ?? "Grátis"}
-        detalhe={precoCurso && pago ? `ou ${textoParcela(pago.preco_centavos)} · certificado incluso` : curso.certificado_gratuito ? "Curso online · certificação gratuita" : "Curso online · certificado opcional"}
+        detalhe={precoCurso && pago ? `ou ${parcelaCurso} · certificado incluso` : curso.certificado_gratuito ? "Curso online · certificação gratuita" : "Curso online · certificado opcional"}
         href={ctaHref}
         rotulo={precoCurso ? "Quero fazer o curso →" : "Quero me inscrever →"}
       />

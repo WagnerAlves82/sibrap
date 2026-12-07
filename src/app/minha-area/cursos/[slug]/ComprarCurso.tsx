@@ -10,17 +10,21 @@ export function ComprarCurso({
   slug,
   preco,
   valorCentavos,
+  valorCartaoCentavos,
   cartao = null,
 }: {
   slug: string;
   preco: string;
   valorCentavos: number;
+  /** preço no cartão quando for maior que o do PIX (produto 'curso-<slug>-cartao') */
+  valorCartaoCentavos?: number;
   cartao?: DadosCartaoCompra | null;
 }) {
   const router = useRouter();
   return (
     <EscolherPagamento
       valorCentavos={valorCentavos}
+      valorCartaoCentavos={valorCartaoCentavos}
       rotuloComprar={`Comprar o curso por ${preco}`}
       criarPix={() => criarPagamentoCursoAction(slug)}
       conversaoAds

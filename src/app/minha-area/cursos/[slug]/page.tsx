@@ -80,7 +80,8 @@ export default async function AreaDoCursoPage({
               <>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#516278]">
                   Pagamento único de{" "}
-                  <strong className="text-[#14213A]">{formatarReais(produtoPago.preco_centavos)}</strong> no PIX ou em até 3x, com
+                  <strong className="text-[#14213A]">{formatarReais(produtoPago.preco_centavos)}</strong> no PIX ou{" "}
+                  {produtoPago.preco_cartao_centavos ? `${formatarReais(produtoPago.preco_cartao_centavos)} no cartão em até 3x` : "em até 3x"}, com
                   acesso a todas as aulas e o certificado online incluso. Assim que o pagamento cair, o curso é
                   liberado nesta página.
                 </p>
@@ -89,7 +90,8 @@ export default async function AreaDoCursoPage({
                     slug={curso.slug}
                     preco={formatarReais(produtoPago.preco_centavos)}
                     valorCentavos={produtoPago.preco_centavos}
-                    cartao={dadosCartaoCompra(`curso-${curso.slug}`, user)}
+                    valorCartaoCentavos={produtoPago.preco_cartao_centavos ?? undefined}
+                    cartao={dadosCartaoCompra(produtoPago.preco_cartao_centavos ? `curso-${curso.slug}-cartao` : `curso-${curso.slug}`, user)}
                   />
                 </div>
               </>

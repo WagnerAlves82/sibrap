@@ -687,6 +687,8 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
   // Projeto pedagógico (06/12/2026): producao-apostilas/cursos/extensao-cilios/PROJETO-PEDAGOGICO.md
   "extensao-de-cilios": {
     video: "39r8KAMm-0A",
+    // 06/12/2026 (Wagner): Promoção de Natal só no PIX (R$ 89,60); cartão R$ 134,60 (produto curso-extensao-de-cilios-cartao)
+    promocao: { deCentavos: 13460, selo: "Promoção de Natal" },
     objetivo: "Curso preparatório com os fundamentos da profissão: aplicar, manter e remover extensão de cílios com técnica, segurança ocular e normas sanitárias, com prática guiada por fotos e explicações passo a passo.",
     paraQueServe: [
       "Aplicar fio a fio, volume brasileiro, russo e híbrido",

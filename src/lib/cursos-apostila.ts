@@ -49,7 +49,7 @@ export async function temApostilaDoCurso(
     .from("acessos")
     .select("id, produtos!inner(slug, curso_id)")
     .eq("produtos.curso_id", cursoId)
-    .eq("produtos.slug", `curso-${cursoSlug}`)
+    .in("produtos.slug", [`curso-${cursoSlug}`, `curso-${cursoSlug}-cartao`])
     .limit(1);
   return (curso?.length ?? 0) > 0;
 }
