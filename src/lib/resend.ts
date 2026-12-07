@@ -582,3 +582,34 @@ export async function enviarNotaEmitida({
     }),
   });
 }
+
+// Endereço do certificado impresso confirmado pelo link do e-mail (07/12/2026): avisa o Wagner com a etiqueta.
+export async function enviarAvisoEnderecoImpresso(d: {
+  nome: string;
+  email: string;
+  cursoNome: string;
+  cep: string;
+  logradouro: string;
+  numero: string;
+  complemento: string | null;
+  bairro: string;
+  cidade: string;
+  uf: string;
+  telefone: string;
+  atualizacao: boolean;
+}): Promise<Resultado> {
+  const linha = (rotulo: string, valor: string) => `<p style="margin:0 0 6px 0;"><strong>${rotulo}:</strong> ${esc(valor)}</p>`;
+  return enviarEmail({
+    para: emailDoAdmin(),
+    assunto: `${d.atualizacao ? "Endereço CORRIGIDO" : "Endereço confirmado"} (certificado impresso): ${d.nome} — ${d.cursoNome}`,
+    html: moldura({
+      saudacao: "Certificado impresso",
+      titulo: d.atualizacao ? "O aluno corrigiu o endereço de entrega" : "O aluno confirmou o endereço de entrega",
+      corpo:
+        linha("Curso", d.cursoNome) +
+        linha("E-mail", d.email) +
+        `<p style="margin:14px 0 6px 0;"><strong>Destinatário (etiqueta):</strong></p>
+<p style="margin:0 0 12px 0;">${esc(d.nome)}<br>${esc(d.logradouro)}, ${esc(d.numero)}${d.complemento ? ` — ${esc(d.complemento)}` : ""}<br>${esc(d.bairro)} — ${esc(d.cidade)}/${esc(d.uf)}<br>CEP ${esc(d.cep)}<br>Tel. ${esc(d.telefone)}</p>`,
+    }),
+  });
+}

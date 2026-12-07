@@ -45,3 +45,6 @@ next-env.d.ts
 
 # fotos brutas para as aulas (as usadas vão para public/cursos/)
 /assets/
+
+# backup local do banco (dados de clientes) — nunca versionar
+/backup/
