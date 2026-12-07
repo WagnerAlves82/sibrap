@@ -37,13 +37,17 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   // foto do topo: converte para JPEG (o gerador de imagem não lê WebP)
   const src = (FOTOS_HERO_POR_CURSO[slug] ?? FOTO_HERO_PADRAO).src;
   const bruto = await baixar(src);
+  // algumas fotos têm cantos arredondados transparentes: corta 3% das bordas antes de usar
   const meta = await sharp(bruto).metadata();
-  const fw = Math.min(840, Math.round((H * (meta.width ?? 4)) / (meta.height ?? 3)));
-  const jpeg = await sharp(bruto).resize(fw, H, { fit: "cover", position: "attention" }).jpeg({ quality: 82 }).toBuffer();
+  const iw = meta.width ?? 1200, ih = meta.height ?? 900;
+  const mx = Math.round(iw * 0.03), my = Math.round(ih * 0.03);
+  const recorte = { left: mx, top: my, width: iw - 2 * mx, height: ih - 2 * my };
+  const fw = Math.min(840, Math.round((H * recorte.width) / recorte.height));
+  const jpeg = await sharp(bruto).extract(recorte).resize(fw, H, { fit: "cover", position: "attention" }).jpeg({ quality: 82 }).toBuffer();
   const foto = `data:image/jpeg;base64,${jpeg.toString("base64")}`;
   const logo = `data:image/png;base64,${(await baixar("/logo.png")).toString("base64")}`;
 
-  const tipo = pago ? "Curso online" : curso.profissionalizante ? "Curso profissionalizante grátis" : "Curso online grátis";
+  const tipo = (pago ? "Curso online" : curso.profissionalizante ? "Curso profissionalizante grátis" : "Curso online grátis").toUpperCase();
   const linha2 = `${curso.carga_horaria_horas} horas · ${curso.certificado_gratuito ? "certificado grátis" : "com certificado"}`;
   const painel = W - fw;
   const tam = curso.nome.length > 34 ? (painel < 450 ? 34 : 44) : painel < 450 ? 40 : 52;
@@ -63,7 +67,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
             <span style={{ fontFamily: "Archivo", fontSize: 30, color: "#FFFFFF", letterSpacing: 1 }}>SIBRAP</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <span style={{ fontSize: 20, color: "#E3A92B", letterSpacing: 1.5, textTransform: "uppercase" }}>{tipo}</span>
+            <span style={{ fontSize: 20, color: "#E3A92B", letterSpacing: 1.5 }}>{tipo}</span>
             <span style={{ fontFamily: "Archivo", fontSize: tam, lineHeight: 1.08, color: "#FFFFFF" }}>{curso.nome}</span>
             <span style={{ fontSize: 22, color: "#B9CBDF" }}>{linha2}</span>
           </div>

@@ -98,10 +98,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         }
       : { canonical: `/cursos/${slug}` },
     openGraph: {
-      title: titulo, description: descricao, url: urlAbs, type: "website", locale: "pt_BR", images: [{ url: `${SITE}/og/curso/${slug}?v=1`, width: 1200, height: 630, alt: curso.nome }],
+      title: titulo, description: descricao, url: urlAbs, type: "website", locale: "pt_BR", images: [{ url: `${SITE}/og/curso/${slug}?v=2`, width: 1200, height: 630, alt: curso.nome }],
       ...(lusofono ? { alternateLocale: PAISES_LUSOFONOS.slice(1).map(([, , , og]) => og) } : {}),
     },
-    twitter: { card: "summary_large_image", title: titulo, description: descricao, images: [`${SITE}/og/curso/${slug}?v=1`] },
+    twitter: { card: "summary_large_image", title: titulo, description: descricao, images: [`${SITE}/og/curso/${slug}?v=2`] },
   };
 }
 
