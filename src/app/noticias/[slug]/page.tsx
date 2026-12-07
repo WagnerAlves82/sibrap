@@ -1,4 +1,5 @@
 import { NotaCertame } from "@/components/concurso-ou-processo";
+import { URLS_REDES } from "@/lib/redes-sociais";
 import type { Metadata } from "next";
 import { imagemParaCompartilhar } from "@/lib/carregador-imagem";
 import Link from "next/link";
@@ -142,7 +143,7 @@ export default async function PostPage({ params }: Props) {
   const resumo = post.resumo || post.seo_descricao || resumoAutomatico(post.conteudo);
   const atualizado = formatarDataLonga(post.atualizado_em);
   const foiAtualizado = new Date(post.atualizado_em).getTime() - new Date(post.publicado_em ?? post.criado_em).getTime() > 6 * 3600 * 1000;
-  const orgSibrap = { "@type": "Organization", "@id": `${siteUrl}/#organizacao`, name: "SIBRAP", url: siteUrl, logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png` } };
+  const orgSibrap = { "@type": "Organization", "@id": `${siteUrl}/#organizacao`, name: "SIBRAP", url: siteUrl, sameAs: URLS_REDES, logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png` } };
   // NewsArticle completo: é o que o Google (Notícias e AI Overviews), o Bing/ChatGPT e o Perplexity leem para
   // entender do que se trata, de quando é, onde é e quem publicou. "speakable" aponta o título e o resumo.
   const jsonLd = {

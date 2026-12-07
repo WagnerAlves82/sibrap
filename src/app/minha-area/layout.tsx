@@ -1,5 +1,6 @@
 import { criarClienteSupabaseServer } from "@/lib/supabase-server";
 import { RastrearCompras, type CompraRecente } from "@/components/rastrear-compras";
+import { ConviteRedes } from "@/components/siga-redes";
 
 const tresDiasAtras = () => new Date(Date.now() - 3 * 86_400_000).toISOString();
 
@@ -27,10 +28,16 @@ export default async function MinhaAreaLayout({ children }: { children: React.Re
     }));
   }
 
+  // convite para seguir as redes: em destaque logo após a compra ou nos 3 primeiros dias de cadastro
+  // eslint-disable-next-line react-hooks/purity -- layout dinâmico da área do aluno: a hora atual é lida a cada acesso
+  const contaNova = user ? new Date(user.created_at).getTime() > Date.now() - 3 * 86_400_000 : false;
+  const origemRedes = compras.length > 0 ? "pos-compra" : contaNova ? "pos-cadastro" : "minha-area";
+
   return (
     <>
       {children}
       {compras.length > 0 && <RastrearCompras compras={compras} />}
+      {user && <ConviteRedes origem={origemRedes} destaque={origemRedes !== "minha-area"} />}
     </>
   );
 }

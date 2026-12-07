@@ -5,6 +5,7 @@
 // usado pra integração com o Mercado Pago neste projeto.
 
 import { EMISSOR } from "@/lib/emissor";
+import { CHAMADA_REDES, REDES } from "@/lib/redes-sociais";
 
 const APOSTILA_URL =
   "https://bdansoccbklggqqnxexn.supabase.co/storage/v1/object/public/apostilas/apostila-conhecimentos-basicos-transpetro-2026.pdf";
@@ -12,6 +13,26 @@ const APOSTILA_URL =
 const SITE_URL = () => process.env.NEXT_PUBLIC_SITE_URL ?? "https://sibrap.tec.br";
 
 type Resultado = { ok: true } | { ok: false; erro: string };
+
+// Redes sociais nos e-mails (07/12/2026): links rastreados por origem (/r/<rede>?o=...).
+const linkRedeEmail = (rede: "facebook" | "instagram", origem: string) => `${SITE_URL()}/r/${rede}?o=${origem}`;
+
+/** Bloco em destaque "Siga o SIBRAP" para e-mails de momento feliz (compra, certificado...). */
+export function blocoRedesEmail(origem: string): string {
+  const botao = (rede: "facebook" | "instagram", texto: string) =>
+    `<td align="center" bgcolor="${REDES[rede].cor}" style="padding:0;"><a href="${linkRedeEmail(rede, origem)}" target="_blank" style="display:inline-block;padding:11px 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:700;color:#FFFFFF;text-decoration:none;">${texto}</a></td>`;
+  return `<tr><td style="padding:4px 30px 26px 30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="background-color:#F8FAFC;border-left:4px solid #B9862A;padding:16px 18px;font-family:Arial,Helvetica,sans-serif;">
+<div style="font-size:15.5px;line-height:21px;font-weight:800;color:#14213A;">Siga o SIBRAP nas redes</div>
+<div style="margin:4px 0 12px 0;font-size:13.5px;line-height:20px;color:#516278;">${CHAMADA_REDES}</div>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${botao("facebook", "Curtir no Facebook")}<td style="width:8px;"></td>${botao("instagram", "Seguir no Instagram")}</tr></table>
+</td></tr></table></td></tr>`;
+}
+
+/** Linha discreta com as redes, para o rodapé de qualquer e-mail. */
+export function rodapeRedesEmail(origem = "email-rodape"): string {
+  return `<a href="${linkRedeEmail("facebook", origem)}" target="_blank" style="color:#516278;text-decoration:underline;">Facebook</a> &middot; <a href="${linkRedeEmail("instagram", origem)}" target="_blank" style="color:#516278;text-decoration:underline;">Instagram ${REDES.instagram.arroba}</a>`;
+}
 
 export function esc(texto: string): string {
   return texto
@@ -73,11 +94,14 @@ function moldura({
   titulo,
   corpo,
   botao,
+  redes,
 }: {
   saudacao: string;
   titulo: string;
   corpo: string;
   botao?: { texto: string; url: string };
+  /** origem do clique: mostra o bloco "Siga o SIBRAP" em destaque depois do botão */
+  redes?: string;
 }): string {
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
@@ -101,8 +125,9 @@ ${
 </tr></table></td></tr>`
     : `<tr><td style="height:18px;"></td></tr>`
 }
+${redes ? blocoRedesEmail(redes) : ""}
 <tr><td style="background-color:#F8FAFC;border-top:1px solid #D7DEE6;padding:18px 30px;font-family:Arial,Helvetica,sans-serif;">
-<p style="margin:0;font-size:11.5px;line-height:17px;color:#93A0AF;text-align:center;"><strong style="color:#516278;">SIBRAP</strong> &mdash; ${EMISSOR.nome.replace("SIBRAP — ", "")}<br>CNPJ ${EMISSOR.cnpj} &middot; <a href="${SITE_URL()}" target="_blank" style="color:#516278;text-decoration:underline;">${SITE_URL().replace(/^https?:\/\//, "")}</a></p>
+<p style="margin:0;font-size:11.5px;line-height:17px;color:#93A0AF;text-align:center;"><strong style="color:#516278;">SIBRAP</strong> &mdash; ${EMISSOR.nome.replace("SIBRAP — ", "")}<br>CNPJ ${EMISSOR.cnpj} &middot; <a href="${SITE_URL()}" target="_blank" style="color:#516278;text-decoration:underline;">${SITE_URL().replace(/^https?:\/\//, "")}</a><br>${rodapeRedesEmail()}</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -150,7 +175,7 @@ export async function enviarApostilaGratisPorEmail({
           </div>
         </div>
         <div style="padding:16px 28px;border-top:1px solid #D7DEE6;">
-          <p style="font-size:12px;color:#93A0AF;margin:0;">SIBRAP — sibrap.tec.br</p>
+          <p style="font-size:12px;color:#93A0AF;margin:0;">SIBRAP — sibrap.tec.br &middot; ${rodapeRedesEmail("email-apostila-gratis")}</p>
         </div>
       </div>
     </div>
@@ -237,6 +262,7 @@ export async function enviarEntregaApostila({
 <p style="margin:0 0 12px 0;">Entre em sibrap.tec.br com o e-mail <strong>${esc(email)}</strong> e a senha que você criou no cadastro. Se não lembrar a senha, use <a href="${SITE_URL()}/esqueci-senha" style="color:#0B2A4A;">Esqueci minha senha</a>.</p>
 <p style="margin:0;font-size:12.5px;color:#93A0AF;">Pedido ${esc(pedidoId.slice(0, 8))}. Uso pessoal — não compartilhe nem revenda o arquivo.</p>`,
       botao: { texto: "Baixar minha apostila &rarr;", url: `${SITE_URL()}/minha-area/apostilas/${slug}` },
+      redes: "email-apostila",
     }),
   });
 }
@@ -269,6 +295,7 @@ export async function enviarCertificadoEmitido({
       corpo: `<p style="margin:0 0 12px 0;">Seu certificado do curso <strong>${esc(cursoNome)}</strong> foi emitido com sucesso. Abra, imprima ou salve em PDF — qualquer pessoa pode conferir se é verdadeiro pelo QR Code.</p>
 ${impresso ? `<p style="margin:0;">Como você escolheu a versão impressa, uma via também será enviada para o endereço informado, em até 20 dias úteis (prazo dos Correios).</p>` : ""}`,
       botao: { texto: "Ver meu certificado &rarr;", url },
+      redes: "email-certificado",
     }),
   });
 }
@@ -299,6 +326,7 @@ export async function enviarCursoLiberado({
       corpo: `<p style="margin:0 0 12px 0;">O curso <strong>${esc(cursoNome)}</strong>, em que você já está matriculado, está com todas as aulas liberadas agora. Venha estudar com a gente.</p>
 <p style="margin:0;">É só entrar na sua área e continuar de onde parou.</p>`,
       botao: { texto: "Acessar meu curso &rarr;", url: `${SITE_URL()}/minha-area/cursos/${cursoSlug}` },
+      redes: "email-curso",
     }),
   });
 }
@@ -545,6 +573,7 @@ ${linha("Total", valor, true)}
 </table>
 <p style="margin:0;font-size:13px;color:#7A889A;">A nota fiscal de serviço (NFS-e) deste pedido é enviada em seguida, assim que for emitida. Você também encontra este comprovante em Minha área → Meus pedidos.</p>`,
       botao: { texto: "Ver meu comprovante &rarr;", url: `${SITE_URL()}/minha-area/pedidos/${pedidoId}` },
+      redes: "email-compra",
     }),
   });
 }

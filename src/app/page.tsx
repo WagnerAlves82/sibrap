@@ -13,6 +13,7 @@ import { CursosHome, type CursoHome } from "@/components/cursos-home";
 import { formatarPreco, listarApostilasPublicadas } from "@/lib/apostilas";
 import { listarPostsVitrine } from "@/lib/blog";
 import { EMAIL_CONTATO, EMISSOR, RAZAO_SOCIAL } from "@/lib/emissor";
+import { URLS_REDES } from "@/lib/redes-sociais";
 
 // Página igual para todos os visitantes: a Vercel guarda em cache e refaz no máximo a cada 1 h
 // (gasta CPU só nessa hora, não a cada visita). Nada de cookies aqui — ver src/lib/supabase-publico.ts.
@@ -69,6 +70,7 @@ export default async function Home() {
         taxID: EMISSOR.cnpj,
         url: siteUrl,
         logo: `${siteUrl}/logo.png`,
+        sameAs: URLS_REDES,
         description:
           "Apostilas em PDF para concursos públicos de todo o Brasil, com questões comentadas e simulado online, e cursos livres gratuitos com certificado.",
         areaServed: "BR",

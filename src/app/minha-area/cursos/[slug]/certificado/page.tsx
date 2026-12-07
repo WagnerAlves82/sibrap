@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BotoesRedes } from "@/components/siga-redes";
 import { dataHoraBR, diasParaCertificado, liberacaoCertificado } from "@/lib/certificado-prazo";
 import Link from "next/link";
 import { IconeEmoji } from "@/components/icone-emoji";
@@ -219,6 +220,13 @@ export default async function CertificadoAreaPage({
             >
               Ver meu certificado →
             </Link>
+            <div className="mt-6 max-w-[420px] border-t border-[#EEF2F6] pt-5">
+              <p className="font-display text-[16px] font-extrabold text-[#14213A]">Compartilhe sua conquista</p>
+              <p className="mt-1 text-[13.5px] text-[#516278]">
+                Poste o certificado e marque o SIBRAP. Siga a gente para ver concursos abertos e novos cursos todo dia.
+              </p>
+              <BotoesRedes origem="certificado-emitido" className="mt-3" />
+            </div>
             {porEtapas && horasCompradas !== null && horasCompradas > horasEmitidas && (
               <p className="mt-4 border border-accent-2 bg-[#E6F4F1] p-3 text-[14px] text-accent-2">
                 Você comprou o certificado de {horasCompradas} horas. Ele sobe sozinho, com o mesmo código, quando você

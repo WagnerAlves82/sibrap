@@ -8,6 +8,7 @@ import { FaixaBlackFriday } from "@/components/black-friday";
 import { MenuCursos } from "@/components/menu-cursos";
 import { BotaoSair } from "@/components/botao-sair";
 import { LinkSoDeslogado } from "@/components/link-so-deslogado";
+import { IconesRedes } from "@/components/siga-redes";
 import { BarraAluno } from "@/components/barra-aluno";
 
 type PropsCabecalho = { logado?: boolean; next?: string; semLinks?: boolean; semBusca?: boolean };
@@ -150,6 +151,10 @@ export function RodapeSite() {
             <p className="mt-4 max-w-[36ch] text-[13px] leading-relaxed text-white/70">
               Apostilas e cursos gratuitos pra quem estuda pra concurso público — direto ao ponto do edital.
             </p>
+            <p className="mt-5 font-data text-[11px] font-semibold uppercase tracking-wide text-white/55">Siga o SIBRAP</p>
+            <IconesRedes origem="rodape-site" className="mt-2" />
+            <p className="mt-5 font-data text-[11px] font-semibold uppercase tracking-wide text-white/55">Siga o SIBRAP</p>
+            <IconesRedes origem="rodape-site" className="mt-2" />
           </div>
 
           <div>
