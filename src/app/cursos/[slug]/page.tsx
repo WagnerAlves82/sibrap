@@ -635,7 +635,7 @@ export default async function CursoPublicoPage({ params }: Props) {
       </section>
 
       {pagina?.video && (
-        <section className="border-b border-[#D7DEE6] bg-white py-16">
+        <section id="video" className="scroll-mt-20 border-b border-[#D7DEE6] bg-white py-16">
           <div className="mx-auto max-w-[960px] px-6">
             <Reveal>
               <h2 className="font-display text-3xl font-extrabold text-[#14213A]">Conheça o curso em 90 segundos</h2>
