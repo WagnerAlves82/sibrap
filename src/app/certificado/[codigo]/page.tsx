@@ -83,7 +83,7 @@ export default async function CertificadoPage({
         .order("ordem", { referencedTable: "aulas" })
     : { data: [] };
   // verso sempre dentro da folha: 2 ou 3 colunas e fonte reduzida quando há muitos módulos (mesma regra do PDF)
-  const verso = layoutDoVerso(modulos ?? [], { alturaUtil: rt?.assinaturaNoVerso ? 32 : 41 });
+  const verso = layoutDoVerso(modulos ?? [], { alturaUtil: rt?.assinaturaNoVerso ? 31 : 40 });
   const ev = verso.escala;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sibrap.tec.br";

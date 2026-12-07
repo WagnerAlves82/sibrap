@@ -476,7 +476,8 @@ function Verso({
   redonda: Buffer | null;
 }) {
   // verso sempre dentro da folha: 2 ou 3 colunas e fonte reduzida quando há muitos módulos (mesma regra da página)
-  const verso = layoutDoVerso(d.modulos, { alturaUtil: d.responsavel?.assinaturaNoVerso ? 32 : 41 });
+  // a estimativa de altura é medida em fontes do site; no PDF (Helvetica) o texto ocupa ~15% menos, por isso a altura útil maior
+  const verso = layoutDoVerso(d.modulos, { alturaUtil: d.responsavel?.assinaturaNoVerso ? 41 : 52 });
   const ev = verso.escala;
   const nCol = verso.colunas.length;
   const indice = (m: (typeof d.modulos)[number]) => d.modulos.indexOf(m) + 1;
