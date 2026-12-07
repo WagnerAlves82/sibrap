@@ -21,3 +21,50 @@ export function colunasDoVerso<M extends { aulas: unknown[] }>(modulos: M[]): { 
   });
   return [esquerda, direita];
 }
+
+// Verso que sempre cabe na folha A4 deitada (07/12/2026): cursos com muitos módulos (ex.: Secretariado, 18)
+// passavam da moldura com 2 colunas. Escolhe 2 ou 3 colunas e uma escala de fonte (1 = tamanho normal)
+// estimando a altura de cada coluna. Medidas em "cq" = 1% da largura da folha (a folha tem 70,7 de altura).
+export type LayoutVerso<M> = { colunas: { m: M; i: number }[][]; escala: number };
+
+export function layoutDoVerso<M extends { titulo: string; aulas: unknown[] }>(
+  modulos: M[],
+  opcoes: { alturaUtil: number; larguraUtil?: number } = { alturaUtil: 44 }
+): LayoutVerso<M> {
+  const larguraUtil = opcoes.larguraUtil ?? 85;
+  const titulo = (m: M) => m.titulo.replace(/^Módulo \d+\s*[–-]\s*/, "");
+  const textoAula = (a: unknown) => (typeof a === "string" ? a : String((a as { titulo?: string })?.titulo ?? ""));
+  // linhas que um texto ocupa numa coluna (largura média de caractere ≈ 0,55 da fonte; 0,6 no negrito)
+  const linhas = (txt: string, fonte: number, largura: number, negrito: boolean) =>
+    Math.max(1, Math.ceil((txt.length * fonte * (negrito ? 0.6 : 0.55)) / (largura - 1.4 * fonte)));
+  const alturaModulo = (m: M, s: number, largura: number) => {
+    const fT = 1.15 * s, fA = 0.95 * s;
+    const cab = linhas(`10. ${titulo(m)}`, fT, largura, true) * fT * 1.25 + 0.8 * s;
+    const aulas = m.aulas.reduce<number>((t, a) => t + linhas(textoAula(a), fA, largura, false) * fA * 1.25 + 0.6 * s, 0);
+    return cab + aulas + 1.1 * s;
+  };
+  const dividir = (n: number, s: number, largura: number) => {
+    const alturas = modulos.map((m) => alturaModulo(m, s, largura));
+    const total = alturas.reduce((a, b) => a + b, 0);
+    const cols: { m: M; i: number }[][] = Array.from({ length: n }, () => []);
+    let acumulado = 0;
+    modulos.forEach((m, i) => {
+      // coluna pelo meio do módulo, mantendo a ordem de leitura (coluna 1, depois 2, depois 3)
+      const c = Math.min(n - 1, Math.floor(((acumulado + alturas[i] / 2) / total) * n));
+      cols[c].push({ m, i });
+      acumulado += alturas[i];
+    });
+    const maior = Math.max(...cols.map((col) => col.reduce((t, { i }) => t + alturas[i], 0)));
+    return { cols, maior };
+  };
+  const tentar = (n: number, minimo: number) => {
+    const gap = n === 2 ? 3 : 2.2;
+    const largura = (larguraUtil - gap * (n - 1)) / n;
+    for (let s = 1; s >= minimo - 1e-9; s -= 0.025) {
+      const { cols, maior } = dividir(n, s, largura);
+      if (maior <= opcoes.alturaUtil) return { colunas: cols, escala: Math.round(s * 1000) / 1000 };
+    }
+    return null;
+  };
+  return tentar(2, 0.85) ?? tentar(3, 0.55) ?? { colunas: dividir(3, 0.55, (larguraUtil - 4.4) / 3).cols, escala: 0.55 };
+}

@@ -17,7 +17,7 @@ import {
 } from "@/lib/emissor";
 import { SeloAbed } from "@/components/selo-abed";
 import { BotaoImprimir } from "./BotaoImprimir";
-import { colunasDoVerso } from "@/lib/certificado-desenho";
+import { layoutDoVerso } from "@/lib/certificado-desenho";
 
 export const metadata: Metadata = {
   title: "Certificado",
@@ -82,8 +82,9 @@ export default async function CertificadoPage({
         .order("ordem")
         .order("ordem", { referencedTable: "aulas" })
     : { data: [] };
-  // mesmo critério do PDF: com mais de 30 tópicos, o verso fica compacto para caber na moldura
-  const compacto = (modulos ?? []).reduce((s, m) => s + m.aulas.length, 0) > 30;
+  // verso sempre dentro da folha: 2 ou 3 colunas e fonte reduzida quando há muitos módulos (mesma regra do PDF)
+  const verso = layoutDoVerso(modulos ?? [], { alturaUtil: rt?.assinaturaNoVerso ? 32 : 41 });
+  const ev = verso.escala;
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sibrap.tec.br";
   const urlValidacao = `${siteUrl}/validar/${codigo.toUpperCase()}`;
@@ -457,7 +458,7 @@ export default async function CertificadoPage({
           </div>
         </div>
 
-        {/* Verso: conteúdo programático (compacto em cursos com muitos tópicos, como no PDF: mais de 30 aulas) */}
+        {/* Verso: conteúdo programático (2 ou 3 colunas e fonte ajustada para caber na folha) */}
         <div
           className="folha shadow-[0_20px_45px_-20px_rgba(11,42,74,0.35)]"
           style={folha}
@@ -497,18 +498,18 @@ export default async function CertificadoPage({
               style={{
                 marginTop: cq(1.6),
                 display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                columnGap: cq(3),
+                gridTemplateColumns: `repeat(${verso.colunas.length}, minmax(0, 1fr))`,
+                columnGap: cq(verso.colunas.length === 2 ? 3 : 2.2),
                 alignItems: "start",
               }}
             >
-              {colunasDoVerso(modulos ?? []).map((col, c) => (
+              {verso.colunas.map((col, c) => (
                 <div key={c}>
                   {col.map(({ m, i }) => (
                     <div
                       key={m.ordem}
                       style={{
-                        marginBottom: compacto ? cq(0.7) : cq(1.1),
+                        marginBottom: cq(1.1 * ev),
                         border: "1px solid #000000",
                         boxSizing: "border-box",
                       }}
@@ -517,21 +518,21 @@ export default async function CertificadoPage({
                         style={{
                           background: "#000000",
                           color: "#FFFFFF",
-                          padding: compacto ? `${cq(0.3)} ${cq(0.7)}` : `${cq(0.4)} ${cq(0.7)}`,
-                          fontSize: compacto ? cq(1.05) : cq(1.15),
+                          padding: `${cq(0.4 * ev)} ${cq(0.7)}`,
+                          fontSize: cq(1.15 * ev),
                           lineHeight: 1.25,
                           fontWeight: 800,
                         }}
                       >
-                        {i + 1}. {m.titulo}
+                        {i + 1}. {m.titulo.replace(/^Módulo \d+\s*[–-]\s*/, "")}
                       </div>
                       {m.aulas.map((a, j) => (
                         <div
                           key={a.ordem}
                           style={{
-                            padding: compacto ? `${cq(0.18)} ${cq(0.7)}` : `${cq(0.3)} ${cq(0.7)}`,
+                            padding: `${cq(0.3 * ev)} ${cq(0.7)}`,
                             borderTop: j > 0 ? "1px solid #B9B9B9" : "none",
-                            fontSize: compacto ? cq(0.85) : cq(0.95),
+                            fontSize: cq(0.95 * ev),
                             lineHeight: 1.25,
                             color: "#1A1A1A",
                           }}

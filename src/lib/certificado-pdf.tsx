@@ -8,6 +8,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import QRCode from "qrcode";
+import { Fragment } from "react";
+import { layoutDoVerso } from "@/lib/certificado-desenho";
 import {
   Document,
   Font,
@@ -473,30 +475,21 @@ function Verso({
   d: DadosCertificadoPdf;
   redonda: Buffer | null;
 }) {
-  // duas colunas equilibradas pelo número de linhas (título do módulo + aulas)
-  const peso = (m: { aulas: string[] }) => m.aulas.length + 2;
-  const total = d.modulos.reduce((s, m) => s + peso(m), 0);
-  const esquerda: typeof d.modulos = [];
-  const direita: typeof d.modulos = [];
-  let acumulado = 0;
-  for (const m of d.modulos) {
-    (acumulado < total / 2 ? esquerda : direita).push(m);
-    acumulado += peso(m);
-  }
+  // verso sempre dentro da folha: 2 ou 3 colunas e fonte reduzida quando há muitos módulos (mesma regra da página)
+  const verso = layoutDoVerso(d.modulos, { alturaUtil: d.responsavel?.assinaturaNoVerso ? 32 : 41 });
+  const ev = verso.escala;
+  const nCol = verso.colunas.length;
   const indice = (m: (typeof d.modulos)[number]) => d.modulos.indexOf(m) + 1;
-  const tamanhoAula =
-    d.modulos.reduce((s, m) => s + m.aulas.length, 0) > 30
-      ? cq(0.82)
-      : cq(0.95);
+  const tamanhoAula = cq(0.95 * ev);
 
   const coluna = (itens: typeof d.modulos) => (
-    <View style={{ width: "48.5%" }}>
+    <View style={{ width: nCol === 2 ? "48.5%" : "31.8%" }}>
       {itens.map((m) => (
         <View
           key={m.titulo}
           wrap={false}
           style={{
-            marginBottom: cq(1),
+            marginBottom: cq(1 * ev),
             borderWidth: 0.75,
             borderColor: "#000000",
           }}
@@ -506,8 +499,8 @@ function Verso({
               backgroundColor: "#000000",
               color: "#FFFFFF",
               fontFamily: "Helvetica-Bold",
-              fontSize: cq(1.05),
-              paddingVertical: cq(0.35),
+              fontSize: cq(1.05 * ev),
+              paddingVertical: cq(0.35 * ev),
               paddingHorizontal: cq(0.7),
             }}
           >
@@ -519,7 +512,7 @@ function Verso({
               style={{
                 fontSize: tamanhoAula,
                 color: "#1A1A1A",
-                paddingVertical: cq(0.25),
+                paddingVertical: cq(0.25 * ev),
                 paddingHorizontal: cq(0.7),
                 borderTopWidth: j > 0 ? 0.5 : 0,
                 borderTopColor: "#B9B9B9",
@@ -568,8 +561,9 @@ function Verso({
               justifyContent: "space-between",
             }}
           >
-            {coluna(esquerda)}
-            {coluna(direita)}
+            {verso.colunas.map((col, c) => (
+              <Fragment key={c}>{coluna(col.map(({ m }) => m))}</Fragment>
+            ))}
           </View>
           {d.responsavel?.assinaturaNoVerso ? (
             <View
