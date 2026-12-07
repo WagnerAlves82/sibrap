@@ -144,7 +144,10 @@ function CardCurso({ curso }: { curso: CursoVitrine }) {
 
 // Estrelas com a média REAL da pesquisa de satisfação (mínimo de 3 respostas).
 // Sem respostas suficientes, mostra "Avaliações em breve" em vez de inventar nota.
+// Média abaixo de 4,5 não é exibida (decisão do Wagner, 06/12/2026).
+const NOTA_MINIMA_EXIBIR = 4.5;
 function Avaliacao({ avaliacao }: { avaliacao: CursoVitrine["avaliacao"] }) {
+  if (avaliacao && avaliacao.media < NOTA_MINIMA_EXIBIR) return null;
   if (!avaliacao) {
     return <span className="font-data text-[11.5px] font-semibold uppercase tracking-wide text-[#8B97A8]">Avaliações em breve</span>;
   }
