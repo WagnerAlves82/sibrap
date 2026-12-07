@@ -153,8 +153,6 @@ export function RodapeSite() {
             </p>
             <p className="mt-5 font-data text-[11px] font-semibold uppercase tracking-wide text-white/55">Siga o SIBRAP</p>
             <IconesRedes origem="rodape-site" className="mt-2" />
-            <p className="mt-5 font-data text-[11px] font-semibold uppercase tracking-wide text-white/55">Siga o SIBRAP</p>
-            <IconesRedes origem="rodape-site" className="mt-2" />
           </div>
 
           <div>
