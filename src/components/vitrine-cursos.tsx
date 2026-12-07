@@ -116,8 +116,8 @@ function CardCurso({ curso }: { curso: CursoVitrine }) {
             <div className="mt-3 flex items-end justify-between gap-3 border-t border-[#E6EBF1] pt-3">
               <span className="flex flex-col leading-none">
                 {curso.preco.de && (
-                  <span className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                    {curso.preco.selo && <span className="bg-[#14213A] px-1.5 py-0.5 font-data text-[10.5px] font-bold uppercase tracking-wide text-accent">{curso.preco.selo}</span>}
+                  <span className="mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+                    {curso.preco.selo && <span className="bg-[#14213A] px-1.5 py-0.5 font-data text-[10px] font-bold uppercase text-accent">{curso.preco.selo}</span>}
                     <span className="font-data text-[12.5px] text-[#8B97A8] line-through">{curso.preco.de}</span>
                   </span>
                 )}
