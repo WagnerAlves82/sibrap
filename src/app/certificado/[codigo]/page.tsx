@@ -510,7 +510,7 @@ export default async function CertificadoPage({
                       key={m.ordem}
                       style={{
                         marginBottom: cq(1.1 * ev),
-                        border: "1px solid #000000",
+                        border: `${cq(0.08)} solid #000000`,
                         boxSizing: "border-box",
                       }}
                     >
@@ -531,7 +531,7 @@ export default async function CertificadoPage({
                           key={a.ordem}
                           style={{
                             padding: `${cq(0.3 * ev)} ${cq(0.7)}`,
-                            borderTop: j > 0 ? "1px solid #B9B9B9" : "none",
+                            borderTop: j > 0 ? `${cq(0.06)} solid #B9B9B9` : "none",
                             fontSize: cq(0.95 * ev),
                             lineHeight: 1.25,
                             color: "#1A1A1A",
