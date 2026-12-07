@@ -9,7 +9,7 @@ import { criarClienteSupabaseAdmin } from "@/lib/supabase-admin";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { gerarPixParaPedido, type EstadoPix } from "@/lib/pix";
 import { cpfValido, normalizarCpf } from "@/lib/cpf";
-import { enviarCertificadoEmitido } from "@/lib/resend";
+import { enviarAvisoCertificadoImpresso, enviarCertificadoEmitido } from "@/lib/resend";
 
 const TAMANHO_MAXIMO = 3.5 * 1024 * 1024;
 
@@ -266,6 +266,13 @@ export async function emitirCertificadoAction(
       user_id: user.id,
       ...endereco,
     });
+    await enviarAvisoCertificadoImpresso({
+      codigo,
+      nome,
+      cursoNome: curso?.nome ?? "",
+      email: user.email ?? null,
+      endereco,
+    }).catch((e) => console.error("Falha ao avisar certificado impresso", e));
   }
 
   if (user?.email) {

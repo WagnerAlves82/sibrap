@@ -469,6 +469,40 @@ export async function enviarAlertaAdmin({
   });
 }
 
+// Certificado impresso emitido (07/12/2026): avisa o Wagner com o PDF e o endereço para imprimir e gerar a etiqueta.
+export async function enviarAvisoCertificadoImpresso({
+  codigo,
+  nome,
+  cursoNome,
+  email,
+  endereco,
+}: {
+  codigo: string;
+  nome: string;
+  cursoNome: string;
+  email: string | null;
+  endereco: { cep: string; logradouro: string; numero: string; complemento: string | null; bairro: string; cidade: string; uf: string; telefone: string };
+}): Promise<Resultado> {
+  const e = endereco;
+  const linha = (rotulo: string, valor: string) => `<p style="margin:0 0 6px 0;"><strong>${rotulo}:</strong> ${esc(valor)}</p>`;
+  return enviarEmail({
+    para: emailDoAdmin(),
+    assunto: `Certificado impresso para enviar: ${nome} — ${cursoNome}`,
+    html: moldura({
+      saudacao: "Envio de certificado impresso",
+      titulo: "Imprimir e postar (prazo: até 8 dias úteis)",
+      corpo:
+        linha("Curso", cursoNome) +
+        linha("Código", codigo) +
+        linha("Aluno", nome) +
+        (email ? linha("E-mail", email) : "") +
+        `<p style="margin:14px 0 6px 0;"><strong>Destinatário (etiqueta):</strong></p>
+<p style="margin:0 0 12px 0;">${esc(nome)}<br>${esc(e.logradouro)}, ${esc(e.numero)}${e.complemento ? ` — ${esc(e.complemento)}` : ""}<br>${esc(e.bairro)} — ${esc(e.cidade)}/${esc(e.uf)}<br>CEP ${esc(e.cep)}<br>Tel. ${esc(e.telefone)}</p>`,
+      botao: { texto: "Baixar o PDF do certificado &rarr;", url: `${SITE_URL()}/certificado/${codigo}/pdf` },
+    }),
+  });
+}
+
 // Comprovante de compra (05/12/2026): sai em toda venda que não é apostila
 // (a apostila já tem o e-mail de entrega). Mostra pedido, item, valor e forma
 // de pagamento; a NFS-e chega depois, por e-mail próprio, quando for emitida.
