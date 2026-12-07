@@ -224,10 +224,10 @@ export default async function AreaDoCursoPage({
                 href={`/minha-area/cursos/${curso.slug}/apostila`}
                 className="ml-0 mt-3 inline-flex items-center gap-2 border-2 border-brand px-5 py-2.5 text-[15px] font-bold text-brand transition-colors hover:bg-[#F6F9FC] sm:ml-3"
               >
-                Baixar a apostila prática (PDF) <span aria-hidden>↓</span>
+                {APOSTILA_DO_CURSO[curso.slug].rotulo ?? "Baixar a apostila prática (PDF)"} <span aria-hidden>↓</span>
               </a>
             )}
-            {APOSTILA_DO_CURSO[curso.slug] && !apostilaLiberada && (
+            {APOSTILA_DO_CURSO[curso.slug] && !APOSTILA_DO_CURSO[curso.slug].inclusoNoCurso && !apostilaLiberada && (
               <p className="mt-3 text-[14.5px] text-[#516278]">
                 A apostila prática em PDF vem junto com o certificado.{" "}
                 <Link href={`/minha-area/cursos/${curso.slug}/certificado#certificado-opcoes`} className="font-bold text-brand underline">

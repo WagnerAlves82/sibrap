@@ -1,7 +1,14 @@
 // Apostila prática (manual em PDF) dos cursos profissionalizantes.
 // O arquivo fica no bucket privado de PDFs (o mesmo das apostilas pagas); só quem está matriculado baixa,
 // pela rota /minha-area/cursos/<slug>/apostila, que gera um link assinado de 2 minutos.
-export const APOSTILA_DO_CURSO: Record<string, { caminho: string; arquivo: string }> = {
+// inclusoNoCurso: cursos pagos (produto 'curso-<slug>'), o material vem com a compra do curso; rotulo: texto do botão.
+export const APOSTILA_DO_CURSO: Record<string, { caminho: string; arquivo: string; inclusoNoCurso?: boolean; rotulo?: string }> = {
+  "extensao-de-cilios": {
+    caminho: "cursos/extensao-de-cilios/ebook.pdf",
+    arquivo: "SIBRAP-Ebook-Extensao-de-Cilios.pdf",
+    inclusoNoCurso: true,
+    rotulo: "Baixar o e-book ilustrado (PDF)",
+  },
   "eletricista-residencial-basico": {
     caminho: "cursos/eletricista-residencial-basico/apostila-pratica.pdf",
     arquivo: "SIBRAP-Apostila-Pratica-Eletricista-Residencial.pdf",
@@ -30,5 +37,13 @@ export async function temApostilaDoCurso(
     .eq("produtos.curso_id", cursoId)
     .like("produtos.slug", `certificado-${cursoSlug}%`)
     .limit(1);
-  return (data?.length ?? 0) > 0;
+  if ((data?.length ?? 0) > 0) return true;
+  if (!APOSTILA_DO_CURSO[cursoSlug]?.inclusoNoCurso) return false;
+  const { data: curso } = await supabase
+    .from("acessos")
+    .select("id, produtos!inner(slug, curso_id)")
+    .eq("produtos.curso_id", cursoId)
+    .eq("produtos.slug", `curso-${cursoSlug}`)
+    .limit(1);
+  return (curso?.length ?? 0) > 0;
 }

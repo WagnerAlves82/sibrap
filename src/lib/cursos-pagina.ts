@@ -710,9 +710,10 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Técnicas completas", texto: "Isolamento, colagem, leques e efeitos boneca, gatinho e esquilo." },
       { titulo: "Segurança da cliente", texto: "Anamnese, teste de sensibilidade, adesivo e remoção." },
       { titulo: "Negócio", texto: "Tabela por técnica, política de atendimento e fotos." },
-      { titulo: "Certificado incluso", texto: "Curso livre de qualificação profissional, 40 h, com QR Code." },
+      { titulo: "E-book + certificado", texto: "E-book ilustrado de 41 páginas para a bancada e certificado de 40 h com QR Code." },
     ],
     faq: [
+      ["O que vem junto com o curso?", "Todas as aulas online, o e-book ilustrado de 41 páginas em PDF (passo a passo, situações da bancada, plano de treino e fichas para imprimir) e o certificado de 40 h com QR Code."],
       ["O certificado vale em todo o Brasil?", "Sim. É certificado de curso livre de qualificação profissional (Lei 9.394/1996 e Decreto 5.154/2004), com QR Code. Não é diploma técnico e não gera registro em conselho, pois a atividade não tem conselho profissional."],
       ["O curso é profissionalizante?", "É um curso preparatório com os fundamentos da profissão e prática guiada por fotos, explicações e exercícios. Ele prepara para atuar como assistente ou lash designer, mas não substitui curso técnico nem a prática supervisionada em estúdio."],
       ["Já trabalho com cílios. O curso serve para mim?", "Serve para padronizar a técnica, revisar biossegurança, normas sanitárias, CDC e LGPD e comprovar o treinamento com certificado."],
