@@ -5,6 +5,7 @@
 // - BotoesRedes: os dois botões, para usar dentro de outros blocos (certificado etc.).
 // - ConviteRedes: cartão flutuante na área do aluno; some de vez depois do clique e por 14 dias ao fechar.
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CHAMADA_REDES, REDES, linkRede, type Rede } from "@/lib/redes-sociais";
 
 export function IconeRede({ rede, className = "h-4 w-4" }: { rede: Rede; className?: string }) {
@@ -69,24 +70,46 @@ export function BotoesRedes({ origem, className = "" }: { origem: string; classN
   );
 }
 
-export function ConviteRedes({ origem, destaque = false }: { origem: string; destaque?: boolean }) {
+// momento: convite de uma ocasião certa (início do curso, aprovação na prova). Aparece UMA vez por momento,
+// mesmo que o aluno tenha fechado o convite geral há menos de 14 dias; só some de vez para quem já seguiu (08/12/2026).
+export function ConviteRedes({
+  origem,
+  destaque = false,
+  momento,
+  titulo,
+}: {
+  origem: string;
+  destaque?: boolean;
+  momento?: string;
+  titulo?: string;
+}) {
   const [visivel, setVisivel] = useState(false);
+  const caminho = usePathname();
+  // nas aulas e na prova quem convida é o convite de momento; o geral não aparece por cima
+  const ocultoAqui = !momento && /\/(aula|prova)(\/|$)/.test(caminho ?? "");
+  const chaveMomento = momento ? `${CHAVE}-m:${momento}` : null;
 
   useEffect(() => {
+    if (ocultoAqui) return;
     let estado: string | null = null;
+    let jaViuMomento = false;
     try {
       estado = localStorage.getItem(CHAVE);
+      if (chaveMomento) jaViuMomento = localStorage.getItem(chaveMomento) !== null;
     } catch {}
     if (estado === "seguiu") return;
-    if (estado?.startsWith("fechou:") && Date.now() - Number(estado.slice(7)) < 14 * 86_400_000) return;
+    if (chaveMomento) {
+      if (jaViuMomento) return;
+    } else if (estado?.startsWith("fechou:") && Date.now() - Number(estado.slice(7)) < 14 * 86_400_000) return;
     const t = setTimeout(() => setVisivel(true), destaque ? 1500 : 4000);
     return () => clearTimeout(t);
-  }, [destaque]);
+  }, [destaque, chaveMomento, ocultoAqui]);
 
   if (!visivel) return null;
   const fechar = () => {
     try {
       localStorage.setItem(CHAVE, `fechou:${Date.now()}`);
+      if (chaveMomento) localStorage.setItem(chaveMomento, "1");
     } catch {}
     setVisivel(false);
   };
@@ -95,7 +118,12 @@ export function ConviteRedes({ origem, destaque = false }: { origem: string; des
     <aside
       aria-label="Siga o SIBRAP nas redes sociais"
       onClickCapture={(e) => {
-        if ((e.target as HTMLElement).closest("a")) setTimeout(() => setVisivel(false), 400);
+        if ((e.target as HTMLElement).closest("a")) {
+          try {
+            if (chaveMomento) localStorage.setItem(chaveMomento, "1");
+          } catch {}
+          setTimeout(() => setVisivel(false), 400);
+        }
       }}
       className="fixed bottom-4 left-3 right-20 z-40 border border-[#D7DEE6] border-t-4 border-t-[#B9862A] bg-white p-4 shadow-[0_20px_40px_-18px_rgba(11,42,74,0.45)] sm:right-auto sm:w-[340px]"
     >
@@ -103,7 +131,7 @@ export function ConviteRedes({ origem, destaque = false }: { origem: string; des
         ✕
       </button>
       <p className="font-display text-[15.5px] font-extrabold leading-snug text-[#14213A]">
-        {destaque ? "Bem-vindo ao SIBRAP! Siga a gente" : "Siga o SIBRAP nas redes"}
+        {titulo ?? (destaque ? "Bem-vindo ao SIBRAP! Siga a gente" : "Siga o SIBRAP nas redes")}
       </p>
       <p className="mt-1 text-[13px] leading-snug text-[#516278]">{CHAMADA_REDES}</p>
       <BotoesRedes

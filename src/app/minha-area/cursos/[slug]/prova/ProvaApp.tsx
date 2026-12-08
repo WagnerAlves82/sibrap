@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Alert } from "@/components/alert";
 import { BarraProgresso } from "@/components/reveal";
+import { BotoesRedes } from "@/components/siga-redes";
+import { CHAMADA_REDES } from "@/lib/redes-sociais";
 import {
   finalizarProvaAction,
   iniciarProvaAction,
@@ -169,6 +171,15 @@ export function ProvaApp({
             </Link>
           </div>
         </Cartao>
+
+        {/* aprovado: quem chegou ao fim já viu que o curso é bom, hora certa de convidar a seguir (08/12/2026) */}
+        {resultado.aprovado && (
+          <div className="border border-[#D7DEE6] border-t-4 border-t-[#B9862A] bg-white p-5">
+            <p className="font-display text-[1.05rem] font-extrabold text-[#14213A]">Gostou do curso? Siga o SIBRAP</p>
+            <p className="mt-1 text-[14px] leading-snug text-[#516278]">{CHAMADA_REDES}</p>
+            <BotoesRedes origem="pos-prova" className="mt-3 max-w-[360px]" />
+          </div>
+        )}
 
         {revisao?.map((item) => (
           <Cartao key={item.ordem}>

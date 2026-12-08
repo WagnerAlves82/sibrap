@@ -13,4 +13,4 @@ export const URLS_REDES = Object.values(REDES).map((r) => r.url);
 export const linkRede = (rede: Rede, origem: string) => `/r/${rede}?o=${encodeURIComponent(origem)}`;
 
 /** Motivo para seguir, em uma linha (mesmo texto no site e nos e-mails). */
-export const CHAMADA_REDES = "Concursos abertos e editais novos todo dia, de graça, no seu feed.";
+export const CHAMADA_REDES = "Profissões em alta, cursos novos e concursos abertos, de graça, no seu feed.";
