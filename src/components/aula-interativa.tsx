@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Component, Suspense, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 // Conteúdo interativo das aulas (coluna aulas.conteudo): textos, frases com áudio, cards que viram,
 // abas, diálogos, áudios gravados e exercícios. Cada bloco "ativo" conta no placar do topo,
@@ -347,16 +347,24 @@ function Cards({ b, id }: { b: Extract<Bloco, { tipo: "cards" }>; id: string }) 
         {b.itens.map((c, i) => {
           const v = virados.has(i);
           return (
-            <button key={i} type="button" onClick={() => virar(i)} aria-pressed={v} className="group h-32 [perspective:800px]">
+            // as duas faces ocupam a mesma célula do grid: o card cresce até caber o texto mais longo
+            // (antes era altura fixa e o verso vazava para fora do card, 08/12/2026)
+            <button key={i} type="button" onClick={() => virar(i)} aria-pressed={v} className="group min-h-[148px] [perspective:800px]">
               <span
-                className={`relative block h-full w-full transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ${v ? "[transform:rotateY(180deg)]" : ""}`}
+                className={`relative grid h-full w-full transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ${v ? "[transform:rotateY(180deg)]" : ""}`}
               >
-                <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 border border-[#D7DEE6] bg-white p-3 [backface-visibility:hidden]">
+                <span className="flex flex-col items-center justify-center gap-1 border border-[#D7DEE6] bg-white p-3 [grid-area:1/1] [backface-visibility:hidden]">
                   {c.icone && <IconeEmoji emoji={c.icone} indice={i} className="text-3xl" />}
-                  <span className="text-center text-[16.5px] font-bold text-[#14213A]">{c.frente}</span>
+                  <span className="text-center text-[16px] font-bold leading-snug text-[#14213A]">{c.frente}</span>
                 </span>
-                <span className="absolute inset-0 flex flex-col items-center justify-center border border-brand bg-brand p-3 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                  <span className="text-center text-[16px] font-semibold leading-snug">{c.verso}</span>
+                <span className="flex flex-col items-center justify-center border border-brand bg-brand p-2.5 text-white [grid-area:1/1] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                  <span
+                    className={`text-center font-semibold leading-snug ${
+                      (c.verso?.length ?? 0) > 120 ? "text-[13px]" : (c.verso?.length ?? 0) > 70 ? "text-[14px]" : "text-[15px]"
+                    }`}
+                  >
+                    {c.verso}
+                  </span>
                 </span>
               </span>
             </button>
@@ -1792,6 +1800,23 @@ function Render({ b, id }: { b: Bloco; id: string }) {
   }
 }
 
+// Um bloco com dados malformados (ex.: campos trocados no banco) não pode derrubar a aula inteira:
+// o erro fica isolado nele e o resto do conteúdo continua aparecendo (caso Marina, Ed. Inclusiva, 08/12/2026).
+class BlocoSeguro extends Component<{ children: React.ReactNode }, { erro: boolean }> {
+  state = { erro: false };
+  static getDerivedStateFromError() {
+    return { erro: true };
+  }
+  componentDidCatch(e: unknown) {
+    console.error("Bloco da aula com erro:", e);
+  }
+  render() {
+    // Suspense: se o bloco falhar já na renderização do servidor, o React refaz só ele no navegador
+    // (onde este boundary o esconde) em vez de devolver erro 500 para a aula inteira
+    return <Suspense fallback={null}>{this.state.erro ? null : this.props.children}</Suspense>;
+  }
+}
+
 export function AulaInterativa({ blocos, idioma = "en-US" }: { blocos: Bloco[]; idioma?: string | null }) {
   const ativos = blocos.map((b, i) => (ATIVOS.has(b.tipo) ? `b${i}` : null)).filter(Boolean) as string[];
   const [feitos, setFeitos] = useState<Set<string>>(new Set());
@@ -1817,10 +1842,10 @@ export function AulaInterativa({ blocos, idioma = "en-US" }: { blocos: Bloco[]; 
         {blocos.map((b, i) => (
           (b as ComVoz).voz !== undefined ? (
             <Voz.Provider key={i} value={(b as ComVoz).voz ?? null}>
-              <Render b={b} id={`b${i}`} />
+              <BlocoSeguro><Render b={b} id={`b${i}`} /></BlocoSeguro>
             </Voz.Provider>
           ) : (
-            <Render key={i} b={b} id={`b${i}`} />
+            <BlocoSeguro key={i}><Render b={b} id={`b${i}`} /></BlocoSeguro>
           )
         ))}
       </Placar.Provider>
