@@ -25,8 +25,8 @@ export type PaginaCurso = {
 
 export const PAGINA_CURSO: Record<string, PaginaCurso> = {
   // Curso pago R$ 58,20 (Wagner, 08/12/2026). CBO e salários conferidos no Portal Salário/Novo CAGED (11/2025 a 10/2026).
-  // Sem prometer "habilitação" nem emprego: é curso livre que prepara para a seleção. Slug a confirmar na criação.
-  "mecanica-industrial-jovem-aprendiz": {
+  // Nome = título da CBO 9113-05 (Wagner, 08/12). Sem prometer "habilitação" nem emprego: curso livre que prepara para a seleção.
+  "aprendiz-de-mecanica-de-manutencao": {
     objetivo: "Preparar você para conquistar a primeira vaga de aprendiz na mecânica industrial: medir, ler desenho, montar e entender as máquinas com segurança.",
     paraQuem: [
       "Jovens de 14 a 24 anos que querem o chão de fábrica técnico, e não só produção, estoque ou escritório",
@@ -69,6 +69,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Ele substitui o programa de aprendizagem?", "Não. É um curso livre de preparação. O programa de aprendizagem é feito pela empresa com o SENAI ou outra entidade, depois da contratação."],
       ["Tenho menos de 18 anos. Posso fazer?", "Sim, a partir dos 14. O curso mostra como cada tarefa é feita e quais são permitidas antes dos 18, como manda a lei."],
       ["Quanto ganha um aprendiz?", "O aprendiz recebe pelo menos o salário mínimo por hora, proporcional à jornada. A faixa da página é dos profissionais contratados, o próximo degrau."],
+      ["Que curso fazer depois?", "Leitura e Interpretação de Desenho Técnico, que aprofunda o desenho do Módulo 2 e cai nas seleções da indústria. De bônus, o Programa 5S na Indústria, com certificado gratuito."],
     ],
   },
   // Pitch aprovado pelo Wagner (25/11/2026): termos suaves, sem nomear os sites; suporte é serviço à parte
