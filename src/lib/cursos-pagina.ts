@@ -12,7 +12,9 @@ export type PaginaCurso = {
   ganhos: { titulo: string; texto: string }[];
   ondeTrabalhar?: string[];
   /** Faixa salarial inicial (cursos profissionalizantes), sempre com a fonte */
-  salario?: { faixa: string; fonte: string };
+  salario?: { faixa: string; fonte: string; rotulo?: string };
+  /** Ocupação na Classificação Brasileira de Ocupações (cursos profissionalizantes), com o código oficial */
+  cbo?: { codigo: string; titulo: string; familia: string; texto: string };
   destaques?: string[];
   faq?: [string, string][];
   /** Preço promocional: valor "de" (centavos, riscado) e selo da campanha. O preço "por" é o do produto curso-<slug>. */
@@ -22,6 +24,53 @@ export type PaginaCurso = {
 };
 
 export const PAGINA_CURSO: Record<string, PaginaCurso> = {
+  // Curso pago R$ 58,20 (Wagner, 08/12/2026). CBO e salários conferidos no Portal Salário/Novo CAGED (11/2025 a 10/2026).
+  // Sem prometer "habilitação" nem emprego: é curso livre que prepara para a seleção. Slug a confirmar na criação.
+  "mecanica-industrial-jovem-aprendiz": {
+    objetivo: "Preparar você para conquistar a primeira vaga de aprendiz na mecânica industrial: medir, ler desenho, montar e entender as máquinas com segurança.",
+    paraQuem: [
+      "Jovens de 14 a 24 anos que querem o chão de fábrica técnico, e não só produção, estoque ou escritório",
+      "Quem vai disputar vaga de jovem aprendiz em indústria ou no SENAI",
+      "Aprendizes da produção e da logística que querem migrar para a manutenção",
+      "Quem gosta de entender como as máquinas funcionam por dentro",
+    ],
+    paraQueServe: [
+      "Ler desenho técnico e fazer as contas da oficina, em milímetro e em polegada",
+      "Medir em centésimos com paquímetro, micrômetro e relógio comparador",
+      "Reconhecer rolamentos, chavetas, polias e engrenagens e montar com método",
+      "Entender usinagem, cavaco, gabaritos e soldagem, e o que o aprendiz pode fazer",
+    ],
+    ganhos: [
+      { titulo: "Profissão reconhecida", texto: "Aprendiz de mecânica de manutenção é ocupação da CBO (9113-05), com carreira até técnico em mecânica." },
+      { titulo: "Pronto para a seleção", texto: "Matemática, desenho e raciocínio mecânico, os temas que mais caem no seletivo de aprendiz da indústria." },
+      { titulo: "Técnico de verdade", texto: "Metrologia, elementos de máquinas, ajustagem, usinagem e gabaritos, numa linguagem direta." },
+      { titulo: "Certificado de 40 horas", texto: "Com QR Code de validação, para anexar ao currículo e levar à entrevista." },
+    ],
+    ondeTrabalhar: ["Metalúrgicas", "Indústria automotiva e autopeças", "Alimentos e bebidas", "Embalagens", "Usinagem e ferramentarias", "Papel, celulose e mineração", "Manutenção industrial terceirizada"],
+    salario: {
+      rotulo: "Quanto ganha a profissão",
+      faixa: "R$ 2.392 a R$ 3.184",
+      fonte: "Da média de auxiliar de mecânico (CBO 9111-20) à média de mecânico de manutenção de máquinas (CBO 9113-05), com carteira assinada (Novo CAGED, nov/2025 a out/2026). O aprendiz recebe pelo contrato de aprendizagem.",
+    },
+    cbo: {
+      codigo: "9113-05",
+      titulo: "Aprendiz de mecânica de manutenção",
+      familia: "Mecânicos de manutenção de máquinas industriais",
+      texto: "A função está na Classificação Brasileira de Ocupações do Ministério do Trabalho. O curso prepara você para os processos seletivos dessa função e das vagas de auxiliar de mecânico.",
+    },
+    destaques: [
+      "Simulador de paquímetro: leia a medida como na bancada",
+      "Monte a sequência certa de desmontagem de um mancal",
+      "Fotos reais de cavaco, gabaritos, rolamentos e ferramentas",
+      "Em cada módulo: o que o aprendiz menor de 18 pode e não pode fazer",
+    ],
+    faq: [
+      ["O curso me habilita para a função?", "A profissão não exige registro em conselho: as empresas contratam pela seleção. O curso prepara você para ela e dá o certificado de 40 horas para o currículo."],
+      ["Ele substitui o programa de aprendizagem?", "Não. É um curso livre de preparação. O programa de aprendizagem é feito pela empresa com o SENAI ou outra entidade, depois da contratação."],
+      ["Tenho menos de 18 anos. Posso fazer?", "Sim, a partir dos 14. O curso mostra como cada tarefa é feita e quais são permitidas antes dos 18, como manda a lei."],
+      ["Quanto ganha um aprendiz?", "O aprendiz recebe pelo menos o salário mínimo por hora, proporcional à jornada. A faixa da página é dos profissionais contratados, o próximo degrau."],
+    ],
+  },
   // Pitch aprovado pelo Wagner (25/11/2026): termos suaves, sem nomear os sites; suporte é serviço à parte
   "seguranca-digital-na-pratica": {
     paraQuem: [

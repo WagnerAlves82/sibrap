@@ -524,11 +524,21 @@ export default async function CursoPublicoPage({ params }: Props) {
                 </ul>
                 {pagina.salario && (
                   <div className="mt-6 border-l-4 border-accent bg-white p-5">
-                    <p className="font-data text-xs font-semibold uppercase tracking-wide text-accent-2">Faixa salarial inicial</p>
+                    <p className="font-data text-xs font-semibold uppercase tracking-wide text-accent-2">{pagina.salario.rotulo ?? "Faixa salarial inicial"}</p>
                     <p className="mt-1 font-display text-3xl font-extrabold text-[#14213A]">
                       {pagina.salario.faixa} <span className="text-[14px] font-semibold text-[#516278]">por mês</span>
                     </p>
                     <p className="mt-1 text-[13px] leading-snug text-[#8B97A8]">{pagina.salario.fonte}</p>
+                  </div>
+                )}
+                {pagina.cbo && (
+                  <div className="mt-4 border border-[#D7DEE6] bg-white p-5">
+                    <p className="font-data text-xs font-semibold uppercase tracking-wide text-accent-2">Profissão reconhecida na CBO</p>
+                    <p className="mt-1 font-display text-2xl font-extrabold text-[#14213A]">
+                      CBO {pagina.cbo.codigo} <span className="text-[15px] font-semibold text-[#516278]">· {pagina.cbo.titulo}</span>
+                    </p>
+                    <p className="mt-1 text-[13px] font-semibold text-[#516278]">Família: {pagina.cbo.familia}</p>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-[#3A4A63]">{pagina.cbo.texto}</p>
                   </div>
                 )}
               </Reveal>
