@@ -29,7 +29,7 @@ export const SLIDES_HOME: SlideHome[] = [
     banca: "Instituto Objetiva",
     edital: "Edital 001/2026",
     provaIso: "2026-12-20",
-    imagem: "/slide-1-desktop.png",
+    imagem: "/slide-1-desktop.webp",
     fatos: [
       { rotulo: "Vagas", valor: "10 + CR" },
       { rotulo: "Salário", valor: "R$ 2.900,00" },
@@ -48,7 +48,7 @@ export const SLIDES_HOME: SlideHome[] = [
     banca: "FEPESE",
     edital: "Concurso 001/2026/SMA",
     provaIso: "2026-11-01",
-    imagem: "/slide-2-desktop.png",
+    imagem: "/slide-2-desktop.webp",
     fatos: [
       { rotulo: "Vagas", valor: "300" },
       { rotulo: "Salário", valor: "R$ 3.436 a R$ 4.582" },
@@ -67,7 +67,7 @@ export const SLIDES_HOME: SlideHome[] = [
     banca: "IBAM",
     edital: "Edital 01/2026",
     provaIso: "2026-11-22",
-    imagem: "/slide-3-desktop.png",
+    imagem: "/slide-3-desktop.webp",
     fatos: [
       { rotulo: "Cargo", valor: "Professor · Anos Iniciais" },
       { rotulo: "Prova", valor: "22/11/2026" },
