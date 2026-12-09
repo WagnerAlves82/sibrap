@@ -3,9 +3,10 @@
 import { useActionState } from "react";
 import { CLASSE_BOTAO_PRIMARIO } from "@/components/auth-shell";
 import { CampoSenha } from "@/components/campo-senha";
+import type { LinkRecuperacao } from "@/lib/recuperacao-senha";
 import { redefinirSenha, type EstadoRedefinir } from "./actions";
 
-export function FormRedefinir() {
+export function FormRedefinir({ link }: { link?: LinkRecuperacao }) {
   const [estado, action, pending] = useActionState<EstadoRedefinir, FormData>(
     redefinirSenha,
     null
@@ -13,6 +14,13 @@ export function FormRedefinir() {
 
   return (
     <form action={action} className="flex flex-col gap-3">
+      {link && (
+        <>
+          <input type="hidden" name="th" value={link.th} />
+          <input type="hidden" name="e" value={link.e} />
+          <input type="hidden" name="s" value={link.s} />
+        </>
+      )}
       <label className="sr-only" htmlFor="senha">
         Nova senha
       </label>

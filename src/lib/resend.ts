@@ -642,3 +642,38 @@ export async function enviarAvisoEnderecoImpresso(d: {
     }),
   });
 }
+
+/** Link para criar nova senha (08/12/2026): enviado pelo site, funciona em qualquer aparelho. */
+export async function enviarLinkNovaSenha({
+  email,
+  nome,
+  url,
+  usaGoogle,
+  temSenha,
+  validadeMin,
+}: {
+  email: string;
+  nome?: string | null;
+  url: string;
+  usaGoogle: boolean;
+  temSenha: boolean;
+  validadeMin: number;
+}): Promise<Resultado> {
+  const primeiroNome = nome?.split(" ")[0];
+  const saudacao = primeiroNome ? `Olá, ${esc(primeiroNome)}!` : "Olá!";
+  const P = 'style="margin:0 0 12px 0;"';
+  const dicaGoogle = usaGoogle
+    ? `<p ${P}><strong>Dica:</strong> a sua conta ${temSenha ? "também entra" : "foi criada"} com o Google. Na tela de login, clique em <strong>Entrar com Google</strong> e use este Gmail: você entra direto, sem precisar de senha.</p>`
+    : "";
+  return enviarEmail({
+    para: email,
+    assunto: temSenha ? "Crie sua nova senha do SIBRAP" : "Crie uma senha para a sua conta do SIBRAP",
+    html: moldura({
+      saudacao,
+      titulo: temSenha ? "Vamos criar sua nova senha" : "Crie uma senha para sua conta",
+      corpo: `${dicaGoogle}<p ${P}>Clique no botão abaixo para criar ${temSenha ? "a sua nova senha" : "uma senha"}. O link funciona no celular ou no computador, vale por <strong>${validadeMin} minutos</strong> e só pode ser usado uma vez.</p>
+<p style="margin:0;font-size:13.5px;color:#516278;">Não pediu? Pode ignorar este e-mail: sua senha continua a mesma.</p>`,
+      botao: { texto: temSenha ? "Criar nova senha &rarr;" : "Criar minha senha &rarr;", url },
+    }),
+  });
+}
