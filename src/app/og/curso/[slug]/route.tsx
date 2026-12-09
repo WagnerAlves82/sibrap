@@ -57,7 +57,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     fonteGoogle("Public+Sans", 600, `${tipo}${linha2}sibrap.tec.brSistema Brasileiro de Aprendizagem Profissional`),
   ]);
 
-  return new ImageResponse(
+  const png = new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#0B2A4A", fontFamily: "Public Sans" }}>
         <img src={foto} alt="" width={fw} height={H} style={{ objectFit: "cover" }} />
@@ -82,7 +82,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
         { name: "Archivo", data: archivo, weight: 800, style: "normal" },
         { name: "Public Sans", data: publicSans, weight: 600, style: "normal" },
       ],
-      headers: { "Cache-Control": "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400" },
     }
   );
+  // WhatsApp não mostra prévia de imagem acima de ~600 KB: o PNG do Satori passa de 1 MB, então vai em JPEG (~100 KB).
+  const jpg = await sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(jpg), {
+    headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400" },
+  });
 }

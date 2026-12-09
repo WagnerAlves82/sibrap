@@ -98,10 +98,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         }
       : { canonical: `/cursos/${slug}` },
     openGraph: {
-      title: titulo, description: descricao, url: urlAbs, type: "website", locale: "pt_BR", images: [{ url: `${SITE}/og/curso/${slug}?v=2`, width: 1200, height: 630, alt: curso.nome }],
+      title: titulo, description: descricao, url: urlAbs, type: "website", locale: "pt_BR", images: [{ url: `${SITE}/og/curso/${slug}?v=3`, width: 1200, height: 630, alt: curso.nome }],
       ...(lusofono ? { alternateLocale: PAISES_LUSOFONOS.slice(1).map(([, , , og]) => og) } : {}),
     },
-    twitter: { card: "summary_large_image", title: titulo, description: descricao, images: [`${SITE}/og/curso/${slug}?v=2`] },
+    twitter: { card: "summary_large_image", title: titulo, description: descricao, images: [`${SITE}/og/curso/${slug}?v=3`] },
   };
 }
 
@@ -300,7 +300,7 @@ export default async function CursoPublicoPage({ params }: Props) {
             <CompartilharWhatsApp
               className="mt-4"
               url={`${process.env.NEXT_PUBLIC_SITE_URL ?? "https://sibrap.tec.br"}/cursos/${curso.slug}`}
-              texto={precoCurso ? `🎓 Curso de ${curso.nome}, online e com certificado:` : curso.certificado_gratuito ? `🎓 Curso gratuito de ${curso.nome}, com certificação gratuita:` : `🎓 Curso gratuito de ${curso.nome}, com certificado:`}
+              texto={precoCurso ? `Curso de ${curso.nome}, online e com certificado:` : curso.certificado_gratuito ? `Curso gratuito de ${curso.nome}, com certificação gratuita:` : `Curso gratuito de ${curso.nome}, com certificado:`}
             />
           </div>
 
