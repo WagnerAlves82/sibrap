@@ -298,4 +298,10 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "aprendiz-de-mecanica-de-manutencao": {
+    src: "/cursos/aprendiz-de-mecanica-de-manutencao/hero.webp",
+    alt: "Instrutor de mecânica explicando uma peça de aço a dois jovens aprendizes de óculos de segurança numa oficina industrial",
+    largura: 1920,
+    altura: 1072,
+  },
 };

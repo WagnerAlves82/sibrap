@@ -27,6 +27,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
   // Curso pago R$ 58,20 (Wagner, 08/12/2026). CBO e salários conferidos no Portal Salário/Novo CAGED (11/2025 a 10/2026).
   // Nome = título da CBO 9113-05 (Wagner, 08/12). Sem prometer "habilitação" nem emprego: curso livre que prepara para a seleção.
   "aprendiz-de-mecanica-de-manutencao": {
+    video: "jet5iNnbqVo",
     objetivo: "Preparar você para conquistar a primeira vaga de aprendiz na mecânica industrial: medir, ler desenho, montar e entender as máquinas com segurança.",
     paraQuem: [
       "Jovens de 14 a 24 anos que querem o chão de fábrica técnico, e não só produção, estoque ou escritório",
