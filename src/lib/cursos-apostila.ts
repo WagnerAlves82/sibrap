@@ -27,6 +27,11 @@ export const APOSTILA_DO_CURSO: Record<string, { caminho: string; arquivo: strin
     caminho: "cursos/bombeiro-hidraulico/apostila-pratica.pdf",
     arquivo: "SIBRAP-Apostila-Pratica-Bombeiro-Hidraulico.pdf",
   },
+  "mecanica-basica-de-automoveis": {
+    caminho: "cursos/mecanica-basica-de-automoveis/apostila.pdf",
+    arquivo: "SIBRAP-Apostila-Mecanica-Basica-de-Automoveis.pdf",
+    rotulo: "Baixar a apostila ilustrada (PDF)",
+  },
 };
 
 // Desde 17/11/2026 os cursos profissionalizantes são gratuitos: a apostila vai junto com o certificado pago

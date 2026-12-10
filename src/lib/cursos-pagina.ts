@@ -73,6 +73,54 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Que curso fazer depois?", "Leitura e Interpretação de Desenho Técnico, que aprofunda o desenho do Módulo 2 e cai nas seleções da indústria. De bônus, o Programa 5S na Indústria, com certificado gratuito."],
     ],
   },
+  // Curso gratuito (10/12/2026): certificado opcional de 60 h. Público: dono de carro, auxiliar de mecânico e MEI.
+  "mecanica-basica-de-automoveis": {
+    video: "oayFdAsrCMo",
+    objetivo: "Ensinar a manutenção do dia a dia do automóvel, sem tirar motor nem câmbio, para você cuidar do seu carro, conseguir a primeira vaga numa oficina ou abrir a sua como MEI.",
+    paraQuem: [
+      "Quem quer parar de depender do mecânico para tudo e entender o próprio carro",
+      "Quem quer a primeira vaga de auxiliar de mecânico, troca de óleo ou centro automotivo",
+      "Quem já faz pequenos serviços e quer abrir uma pequena oficina como MEI",
+      "Motoristas de aplicativo e frotistas que precisam do carro sempre rodando",
+    ],
+    paraQueServe: [
+      "Entender as luzes do painel e ler códigos de falha com o scanner OBD2",
+      "Fazer a troca de óleo e filtros com o óleo certo e o torque certo",
+      "Inspecionar e trocar pastilhas, testar suspensão, ler pneus e calibrar o TPMS",
+      "Reconhecer correia dentada vencida e sinais de junta do cabeçote, e saber quando levar ao especialista",
+    ],
+    ganhos: [
+      { titulo: "Economia no seu carro", texto: "Faça você o que é simples e chegue à oficina sabendo o que pedir e quanto vale." },
+      { titulo: "Primeira vaga na mecânica", texto: "Mecânico de automóveis é ocupação da CBO (9144-05), com carreira de auxiliar até chefe de oficina." },
+      { titulo: "Sua oficina como MEI", texto: "Ocupação de mecânico de veículos independente, hora técnica, ordem de serviço e clientes que voltam." },
+      { titulo: "Certificado de 60 horas", texto: "Opcional, com QR Code de validação e a apostila em PDF de bônus." },
+    ],
+    ondeTrabalhar: ["Oficinas mecânicas", "Centros automotivos e troca de óleo", "Concessionárias", "Autopeças com serviço", "Frotas de empresas e transportadoras", "Locadoras de veículos", "Oficina própria (MEI)"],
+    salario: {
+      rotulo: "Quanto ganha um mecânico de automóveis",
+      faixa: "R$ 2.220 a R$ 3.166",
+      fonte: "Da média nacional ao teto de referência do mecânico de manutenção de automóveis (CBO 9144-05), com carteira assinada, segundo o Portal Salário com dados do Novo CAGED (2025–2026). O auxiliar começa perto do piso; na oficina própria, a renda depende da hora técnica e da clientela.",
+    },
+    cbo: {
+      codigo: "9144-05",
+      titulo: "Mecânico de manutenção de automóveis",
+      familia: "Mecânicos de manutenção de veículos automotores",
+      texto: "A função, incluindo o auxiliar de mecânico, está na Classificação Brasileira de Ocupações. Para trabalhar por conta própria, o MEI tem a ocupação de mecânico de veículos independente.",
+    },
+    destaques: [
+      "Simulador de scanner: interprete o código de falha como na oficina",
+      "Fotos reais de pastilha gasta, correia trincada e óleo contaminado",
+      "Em cada aula: \"faço eu ou levo à oficina?\"",
+      "Aula de MEI: hora técnica, ordem de serviço e clientes que voltam",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. Só o certificado é opcional, para quem quiser comprovar as 60 horas."],
+      ["Preciso ter carro ou ferramentas?", "Não para estudar. Para praticar, ajuda ter acesso a um carro; o curso indica um kit básico de ferramentas e o que fazer com segurança."],
+      ["O curso me habilita como mecânico?", "A profissão não exige registro em conselho: oficinas contratam pela prática e pela seleção. O curso dá a base técnica e o certificado de curso livre para o currículo."],
+      ["Vou aprender a abrir motor ou câmbio?", "Não. O foco é tudo o que se faz sem retirar motor nem câmbio, que é a maior parte do dia a dia de uma oficina. O curso mostra o que é de especialista."],
+      ["Posso abrir uma oficina como MEI?", "Sim. Existe a ocupação de mecânico de veículos independente no MEI. A última aula e a apostila mostram o passo a passo, os custos e os cuidados com alvará e descarte de óleo."],
+    ],
+  },
   // Pitch aprovado pelo Wagner (25/11/2026): termos suaves, sem nomear os sites; suporte é serviço à parte
   "seguranca-digital-na-pratica": {
     paraQuem: [

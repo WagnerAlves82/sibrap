@@ -304,4 +304,10 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1920,
     altura: 1072,
   },
+  "mecanica-basica-de-automoveis": {
+    src: "/cursos/mecanica-basica-de-automoveis/hero.webp",
+    alt: "Instrutor de mecânica e aluna examinando a suspensão de um sedã prata erguido no elevador de uma oficina",
+    largura: 1920,
+    altura: 1080,
+  },
 };

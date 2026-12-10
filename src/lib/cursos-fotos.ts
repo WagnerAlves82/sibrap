@@ -49,6 +49,7 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "reciclagem-na-industria": "/cursos/reciclagem-na-industria/card.webp",
   "alongamento-de-unhas": "/cursos/alongamento-de-unhas/card.avif",
   "aprendiz-de-mecanica-de-manutencao": "/cursos/aprendiz-de-mecanica-de-manutencao/card.webp",
+  "mecanica-basica-de-automoveis": "/cursos/mecanica-basica-de-automoveis/card.webp",
   "extensao-de-cilios": "/cursos/extensao-de-cilios/card.webp",
   "auxiliar-de-creche": "/cursos/auxiliar-de-creche/card.avif",
   "monitor-escolar": "/cursos/monitor-escolar/card.avif",
