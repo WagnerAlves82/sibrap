@@ -168,6 +168,42 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Quanto tempo tenho para terminar?", "Você estuda no seu ritmo, pelo celular ou computador, e faz a prova final quando concluir as aulas."],
     ],
   },
+  // Curso grátis de 180 h (11/12/2026), 10 módulos × 5 aulas; certificado opcional (preço só na emissão)
+  "transtorno-do-espectro-autista-tea": {
+    objetivo: "Preparar você para apoiar pessoas autistas na escola, em casa e na comunidade: entender o TEA, comunicar-se bem, prevenir crises, adaptar atividades e conhecer direitos e limites do seu papel.",
+    paraQueServe: [
+      "Reconhecer características, níveis de suporte e sinais de sobrecarga",
+      "Usar rotina visual, comunicação alternativa e histórias sociais",
+      "Adaptar atividades e participar da construção do PEI",
+      "Orientar famílias sobre direitos, Ciptea e rede de apoio",
+    ],
+    paraQuem: [
+      "Professores, auxiliares de sala e profissionais de apoio escolar",
+      "Cuidadores e acompanhantes de pessoas autistas",
+      "Familiares que querem entender e apoiar melhor",
+      "Estudantes e quem quer trabalhar com educação inclusiva",
+    ],
+    ganhos: [
+      { titulo: "Do conceito à prática", texto: "DSM-5-TR, CID-11 e níveis de suporte explicados com casos reais do dia a dia." },
+      { titulo: "Crises e comportamento", texto: "Registro ABC, meltdown e shutdown, autorregulação e ajustes sensoriais." },
+      { titulo: "Leis com link oficial", texto: "Lei Berenice Piana, LBI, Lei Romeo Mion e Decreto 8.368/2014 em linguagem simples." },
+      { titulo: "Certificado de 180 horas", texto: "Opcional, com QR Code de validação, para o currículo e a formação continuada." },
+    ],
+    ondeTrabalhar: ["Escolas públicas e particulares", "Creches e educação infantil", "Clínicas multiprofissionais", "Associações e ONGs", "Atendimento domiciliar", "Projetos sociais e de contraturno"],
+    destaques: [
+      "Jogos em todas as aulas: triagem, associação, ordenação e escolhas",
+      "Modelos de rotina visual, prancha de comunicação e plano de crise",
+      "Estudos de caso com família, escola e rede de apoio",
+      "Linguagem respeitosa e baseada em evidências",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 180 horas."],
+      ["Preciso ter experiência com autismo?", "Não. O curso começa do básico e vai até as práticas do dia a dia, com exemplos de escola, casa e comunidade."],
+      ["Serve para trabalhar como profissional de apoio?", "O curso é uma capacitação profissional livre. Cada rede de ensino ou concurso define as suas exigências; o certificado de 180 horas comprova a sua formação continuada."],
+      ["O curso é atualizado?", "Sim. Segue o DSM-5-TR, a CID-11, as publicações da OMS e do Ministério da Saúde e a legislação brasileira em vigor, com links para o texto oficial."],
+      ["Quanto tempo tenho para terminar?", "Você estuda no seu ritmo, pelo celular ou computador, e faz a prova final quando concluir as aulas."],
+    ],
+  },
   // Pitch aprovado pelo Wagner (25/11/2026): termos suaves, sem nomear os sites; suporte é serviço à parte
   "seguranca-digital-na-pratica": {
     paraQuem: [
