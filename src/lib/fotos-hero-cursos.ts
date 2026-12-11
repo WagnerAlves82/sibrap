@@ -316,4 +316,10 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "transtorno-do-espectro-autista-tea": {
+    src: "/cursos/transtorno-do-espectro-autista-tea/hero.webp",
+    alt: "Auxiliar de sala agachada ao lado de uma menina que usa prancha de comunicação, numa sala de aula inclusiva com alunos em grupos",
+    largura: 1376,
+    altura: 768,
+  },
 };
