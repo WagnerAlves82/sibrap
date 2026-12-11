@@ -8,7 +8,7 @@ import { FOTOS_POR_CURSO, FOTO_CURSO_PADRAO } from "@/lib/cursos-fotos";
 import { FOTOS_HERO_POR_CURSO } from "@/lib/fotos-hero-cursos";
 
 // Landing de anúncios (Google Ads, 11/12/2026): cursos GRATUITOS da indústria por cidade.
-// Manaus (preferência, Polo Industrial) com área exclusiva do TBO; o TBO é EXCLUSIVO de Manaus (não pôr em Goiânia).
+// Manaus e Goiânia com a mesma estrutura e o destaque do TBO (decisão do Wagner, 11/12).
 // Gancho principal = "gratuito"; certificado opcional, sem preço (regra das vitrines de cursos grátis).
 export const revalidate = 86400;
 export const dynamicParams = false;
@@ -56,15 +56,36 @@ const CIDADES: Record<string, Cidade> = {
     },
     cursos: [CURSOS.inspetor, CURSOS.pcp, CURSOS.desenho, CURSOS.s5, CURSOS.estoque, CURSOS.comex, CURSOS.ecologia, CURSOS.saude],
   },
+  // Página única da campanha de Manaus + Goiânia (sem nome de cidade: o anúncio aparece nas duas)
+  gratuitos: {
+    nome: "Manaus, Goiânia e todo o Brasil",
+    titulo: "Cursos gratuitos para trabalhar na indústria",
+    descricao: "Cursos online gratuitos para trabalhar na indústria: TBO, Inspetor da Qualidade, PCP, 5S, Desenho Técnico e mais. Certificado opcional.",
+    heroSlug: "tbo-treinamento-basico-operacional",
+    chamada: "Indústria e linha de produção",
+    subtitulo: "Prepare-se para a fábrica com cursos online e gratuitos: TBO, qualidade, produção e segurança. Estude pelo celular, no seu ritmo.",
+    destaque: {
+      curso: CURSOS.tbo,
+      titulo: "TBO: o primeiro passo para a linha de produção",
+      texto: "O Treinamento Básico Operacional é o que as fábricas esperam de quem vai começar como operador. Faça antes da entrevista e chegue sabendo.",
+      itens: ["Segurança do trabalho e EPI", "Qualidade e inspeção na linha", "5S e organização do posto", "Rotina, metas e trabalho em equipe"],
+    },
+    cursos: [CURSOS.inspetor, CURSOS.pcp, CURSOS.desenho, CURSOS.s5, CURSOS.estoque, CURSOS.comex, CURSOS.ecologia, CURSOS.saude],
+  },
   goiania: {
     nome: "Goiânia",
     titulo: "Cursos gratuitos para a indústria em Goiânia",
-    descricao: "Cursos online gratuitos para trabalhar na indústria em Goiânia e região: Inspetor da Qualidade, PCP, 5S, Desenho Técnico e mais. Certificado opcional.",
+    descricao: "Cursos online gratuitos para trabalhar na indústria em Goiânia e região: TBO, Inspetor da Qualidade, PCP, 5S, Desenho Técnico e mais. Certificado opcional.",
     heroSlug: "inspetor-da-qualidade",
     chamada: "Indústria em Goiânia e região",
-    subtitulo: "Qualidade, produção, logística e segurança: cursos online e gratuitos para entrar ou crescer na indústria. Estude pelo celular, no seu ritmo.",
-    destaque: null,
-    cursos: [CURSOS.inspetor, CURSOS.pcp, CURSOS.estoque, CURSOS.comex, CURSOS.desenho, CURSOS.s5, CURSOS.mecanica, CURSOS.ecologia],
+    subtitulo: "Prepare-se para a fábrica com cursos online e gratuitos: TBO, qualidade, produção e segurança. Estude pelo celular, no seu ritmo.",
+    destaque: {
+      curso: CURSOS.tbo,
+      titulo: "TBO: o primeiro passo para a linha de produção",
+      texto: "O Treinamento Básico Operacional é o que as fábricas esperam de quem vai começar como operador. Faça antes da entrevista e chegue sabendo.",
+      itens: ["Segurança do trabalho e EPI", "Qualidade e inspeção na linha", "5S e organização do posto", "Rotina, metas e trabalho em equipe"],
+    },
+    cursos: [CURSOS.inspetor, CURSOS.pcp, CURSOS.desenho, CURSOS.s5, CURSOS.estoque, CURSOS.comex, CURSOS.ecologia, CURSOS.saude],
   },
 };
 
