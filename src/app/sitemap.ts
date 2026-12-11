@@ -22,6 +22,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/sobre`, lastModified: FIXAS, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteUrl}/contato`, lastModified: FIXAS, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteUrl}/curriculo`, lastModified: FIXAS, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${siteUrl}/cursos/industria/manaus`, lastModified: new Date("2026-12-11"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/cursos/industria/goiania`, lastModified: new Date("2026-12-11"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/cursos/educacao-especial-180-horas`, lastModified: new Date("2026-12-11"), changeFrequency: "monthly", priority: 0.85 },
     ...Object.keys(COMBOS).map((slug) => ({ url: `${siteUrl}/combos/${slug}`, lastModified: FIXAS, changeFrequency: "weekly" as const, priority: 0.9 })),
   ];
   // páginas de listagem: data da notícia/apostila mais recente
