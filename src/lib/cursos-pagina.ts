@@ -625,7 +625,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Planejar aulas curtas e ativas, respeitando atenção, memória e emoção",
       "Usar gamificação, jogos e desafios com objetivo claro, não só para distrair",
       "Lidar com turma agitada, dificuldades de aprendizagem e alunos desmotivados",
-      "Comprovar formação continuada com certificado de até 120 h",
+      "Comprovar formação continuada com certificado de até 180 h",
     ],
     paraQuem: [
       "Estudantes de licenciatura que vão entrar em sala de aula",
@@ -637,7 +637,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Ciência aplicada", texto: "Atenção, memória, emoção e sono explicados com exemplos reais de sala." },
       { titulo: "Metodologias ativas", texto: "Gamificação, jogos, aprendizagem por desafios e trabalho em grupo." },
       { titulo: "Pronto para usar", texto: "Roteiros de aula, rotinas e modelos para aplicar já na próxima semana." },
-      { titulo: "Certificado com QR Code", texto: "60 h ou 120 h, com conferência online pela escola ou banca." },
+      { titulo: "Certificado com QR Code", texto: "90 h ou 180 h, com conferência online pela escola ou banca." },
     ],
   },
   "alfabetizacao-e-letramento": {
@@ -646,7 +646,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Fazer a sondagem e saber em que fase de escrita cada criança está",
       "Montar rotina de alfabetização com leitura, escrita e consciência fonológica",
       "Usar contação de histórias, jogos de palavras e projetos de leitura",
-      "Comprovar formação continuada com certificado de até 120 h",
+      "Comprovar formação continuada com certificado de até 180 h",
     ],
     paraQuem: [
       "Estudantes de licenciatura, principalmente de Pedagogia e Letras",
@@ -658,7 +658,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Do diagnóstico à aula", texto: "Sondagem, hipóteses de escrita e como agrupar a turma por necessidade." },
       { titulo: "Métodos na prática", texto: "Fônico, global e misto, com quando usar cada um, sem disputa de teoria." },
       { titulo: "Histórias e jogos", texto: "Contação de histórias, bingo de letras, rimas e sequências didáticas." },
-      { titulo: "Certificado com QR Code", texto: "60 h ou 120 h, com conferência online pela escola ou banca." },
+      { titulo: "Certificado com QR Code", texto: "90 h ou 180 h, com conferência online pela escola ou banca." },
     ],
   },
   "educacao-inclusiva": {
@@ -667,7 +667,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Adaptar atividades e avaliações sem empobrecer o conteúdo",
       "Planejar com o DUA para que a aula funcione para a turma inteira",
       "Usar jogos, histórias sociais, comunicação alternativa e tecnologia assistiva",
-      "Comprovar formação continuada com certificado de até 120 h",
+      "Comprovar formação continuada com certificado de até 180 h",
     ],
     paraQuem: [
       "Estudantes de licenciatura que vão receber alunos com deficiência",
@@ -679,7 +679,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Lei sem complicação", texto: "LBI, PNEEPEI e o papel do AEE explicados com o que muda na sua sala." },
       { titulo: "TEA, TDAH e mais", texto: "Estratégias práticas para cada necessidade, com casos reais de sala." },
       { titulo: "Aula para todos", texto: "DUA, adaptações, histórias sociais e comunicação alternativa na prática." },
-      { titulo: "Certificado com QR Code", texto: "60 h ou 120 h, com conferência online pela escola ou banca." },
+      { titulo: "Certificado com QR Code", texto: "90 h ou 180 h, com conferência online pela escola ou banca." },
     ],
   },
   "leitura-interpretacao-desenho-tecnico": {
