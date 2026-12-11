@@ -121,6 +121,42 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Posso abrir uma oficina como MEI?", "Sim. Existe a ocupação de mecânico de veículos independente no MEI. A última aula e a apostila mostram o passo a passo, os custos e os cuidados com alvará e descarte de óleo."],
     ],
   },
+  // Curso grátis de 180 h (11/12/2026), 10 módulos × 5 aulas; certificado opcional (preço só na emissão)
+  "cuidado-e-desenvolvimento-na-educacao-infantil": {
+    objetivo: "Preparar você para cuidar de crianças com segurança e afeto: acompanhar o crescimento e o desenvolvimento, proteger contra violências e acidentes, cuidar da saúde no dia a dia e brincar com intenção.",
+    paraQueServe: [
+      "Acompanhar marcos do desenvolvimento e orientar as famílias",
+      "Reconhecer sinais de violência e acionar a rede de proteção",
+      "Agir em engasgo, queda, febre, convulsão e alergia",
+      "Planejar brincadeiras e jogos para cada faixa etária",
+    ],
+    paraQuem: [
+      "Auxiliares de creche, monitores e cuidadores de crianças",
+      "Babás e quem cuida de crianças em casa",
+      "Estudantes e quem quer trabalhar em creches e escolas",
+      "Pais, mães e familiares que querem cuidar melhor",
+    ],
+    ganhos: [
+      { titulo: "Primeiros socorros", texto: "Engasgo de bebê e criança, quedas, queimaduras e convulsão, conforme a Lei Lucas." },
+      { titulo: "Proteção da criança", texto: "Sinais de violência, como acolher e o dever de comunicar ao Conselho Tutelar." },
+      { titulo: "Saúde no dia a dia", texto: "Vacinas, febre, doenças comuns, alergias e cuidados com remédios." },
+      { titulo: "Certificado de 180 horas", texto: "Opcional, com QR Code de validação, para o currículo e processos seletivos." },
+    ],
+    ondeTrabalhar: ["Creches e escolas de educação infantil", "Escolas de ensino fundamental", "Espaços de recreação e brinquedotecas", "Projetos sociais e de contraturno", "Casas de família", "Hotéis e eventos com espaço kids"],
+    destaques: [
+      "Jogos em todas as aulas: triagem, associação, ordenação e escolhas",
+      "Simuladores: IMC, idade corrigida do prematuro e peso da mochila",
+      "Plano de emergência e plano individual de cuidados prontos para adaptar",
+      "Brincadeiras tradicionais e cooperativas para cada idade",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 180 horas."],
+      ["Preciso ter experiência?", "Não. O curso começa do básico e vai até as situações do dia a dia de quem cuida de crianças."],
+      ["O curso substitui o treinamento prático de primeiros socorros?", "Não. Ele traz as noções e os passos corretos; para praticar as manobras, recomendamos também um treinamento presencial com bombeiros, SAMU ou instituição habilitada."],
+      ["Serve para trabalhar em creche?", "Sim. O curso é uma capacitação profissional livre para quem cuida de crianças. Cada rede de ensino ou processo seletivo define as suas exigências."],
+      ["Quanto tempo tenho para terminar?", "Você estuda no seu ritmo, pelo celular ou computador, e faz a prova final quando concluir as aulas."],
+    ],
+  },
   // Curso grátis de 180 h (11/12/2026), sem vídeo; certificado opcional (preço só na emissão)
   "assistente-de-servicos-em-comercio-exterior": {
     objetivo: "Preparar você para trabalhar como assistente de comércio exterior e logística: entender pedidos, custos, frete, documentos, tributos, Incoterms e o caminho da mercadoria do fornecedor ao cliente, no Brasil e no exterior.",
