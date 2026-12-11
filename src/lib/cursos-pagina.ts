@@ -121,6 +121,40 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Posso abrir uma oficina como MEI?", "Sim. Existe a ocupação de mecânico de veículos independente no MEI. A última aula e a apostila mostram o passo a passo, os custos e os cuidados com alvará e descarte de óleo."],
     ],
   },
+  // Curso grátis de 40 h (11/12/2026), 7 módulos / 32 aulas; certificado opcional (preço só na emissão)
+  "psicologia-da-aprendizagem": {
+    objetivo: "Entender como as pessoas aprendem e transformar as grandes teorias da psicologia em decisões concretas de sala de aula: planejar, intervir, avaliar e lidar com o erro.",
+    paraQueServe: [
+      "Reconhecer as concepções inatista, ambientalista e interacionista na prática",
+      "Aplicar Ausubel, Piaget, Vygotsky, Ferreiro e Wallon no planejamento",
+      "Fortalecer autoestima, resiliência e motivação dos alunos",
+      "Se preparar para questões de concursos e seleções de professores",
+    ],
+    paraQuem: [
+      "Estudantes de licenciatura e pedagogia",
+      "Professores que querem atualizar a base teórica",
+      "Coordenadores, monitores e demais profissionais da educação",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "Teoria com prática", texto: "Cada aula termina com uma aplicação para a sala de aula." },
+      { titulo: "Os autores que caem", texto: "Skinner, Ausubel, Piaget, Vygotsky, Ferreiro, Wallon, Gardner e Freire." },
+      { titulo: "Plano de aula integrado", texto: "Um modelo que junta desafio, mediação, afeto e avaliação." },
+      { titulo: "Certificado de 40 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Simulador: localize a zona de desenvolvimento proximal de uma aluna",
+      "Classifique hipóteses de escrita como na sondagem de alfabetização",
+      "Reforço, punição e extinção em situações reais de sala",
+      "Tabelas comparativas para revisar antes da prova de concurso",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 40 horas."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+      ["Preciso já ser professor?", "Não. O curso serve tanto para quem está na licenciatura quanto para quem já está em sala."],
+      ["Ajuda em concurso?", "Os autores e conceitos do curso aparecem com frequência nas provas de conhecimentos pedagógicos."],
+    ],
+  },
   // Curso grátis de 180 h (11/12/2026), 10 módulos × 5 aulas; certificado opcional (preço só na emissão)
   "cuidado-e-desenvolvimento-na-educacao-infantil": {
     objetivo: "Preparar você para cuidar de crianças com segurança e afeto: acompanhar o crescimento e o desenvolvimento, proteger contra violências e acidentes, cuidar da saúde no dia a dia e brincar com intenção.",
