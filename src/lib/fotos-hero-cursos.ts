@@ -310,4 +310,10 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1920,
     altura: 1080,
   },
+  "assistente-de-servicos-em-comercio-exterior": {
+    src: "/cursos/assistente-de-servicos-em-comercio-exterior/hero.webp",
+    alt: "Vista aérea de terminal de contêineres ao amanhecer com navio atracado, guindastes e pátio cheio de contêineres coloridos",
+    largura: 1376,
+    altura: 768,
+  },
 };
