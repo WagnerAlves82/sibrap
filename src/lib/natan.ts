@@ -35,7 +35,7 @@ export const AREAS = [
   { valor: "Tecnologia", rotulo: "Tecnologia", icone: "💻" },
   { valor: "Indústria e logística", rotulo: "Indústria e logística", icone: "🏭" },
   { valor: "Serviços e hotelaria", rotulo: "Serviços e hotelaria", icone: "🏨" },
-  { valor: "Educação: formação continuada", rotulo: "Educação (professores)", icone: "🎓" },
+  { valor: "Educação: formação inicial e continuada", rotulo: "Educação (professores)", icone: "🎓" },
   { valor: "nao-sei", rotulo: "Ainda não sei", icone: "🤔" },
 ] as const;
 
@@ -70,7 +70,7 @@ const ORDEM: Record<string, { entrada: string[]; avanco: string[] }> = {
     avanco: ["estoque-logistica-controle-de-mercadorias", "tbo-treinamento-basico-operacional"],
   },
   "Serviços e hotelaria": { entrada: ["camareira", "agente-de-portaria"], avanco: ["agente-de-portaria", "camareira"] },
-  "Educação: formação continuada": {
+  "Educação: formação inicial e continuada": {
     entrada: ["metodologia-educacao-fisica-educacao-infantil", "treinador-de-futsal-criancas-e-adolescentes", "metodologia-ensino-voleibol"],
     avanco: ["metodologia-educacao-fisica-educacao-infantil", "treinador-de-basquetebol-criancas-e-adolescentes", "treinador-de-atletismo-criancas-e-adolescentes"],
   },

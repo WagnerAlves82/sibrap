@@ -625,7 +625,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Planejar aulas curtas e ativas, respeitando atenção, memória e emoção",
       "Usar gamificação, jogos e desafios com objetivo claro, não só para distrair",
       "Lidar com turma agitada, dificuldades de aprendizagem e alunos desmotivados",
-      "Comprovar formação continuada com certificado de até 180 h",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
     ],
     paraQuem: [
       "Estudantes de licenciatura que vão entrar em sala de aula",
@@ -646,7 +646,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Fazer a sondagem e saber em que fase de escrita cada criança está",
       "Montar rotina de alfabetização com leitura, escrita e consciência fonológica",
       "Usar contação de histórias, jogos de palavras e projetos de leitura",
-      "Comprovar formação continuada com certificado de até 180 h",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
     ],
     paraQuem: [
       "Estudantes de licenciatura, principalmente de Pedagogia e Letras",
@@ -667,7 +667,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Adaptar atividades e avaliações sem empobrecer o conteúdo",
       "Planejar com o DUA para que a aula funcione para a turma inteira",
       "Usar jogos, histórias sociais, comunicação alternativa e tecnologia assistiva",
-      "Comprovar formação continuada com certificado de até 180 h",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
     ],
     paraQuem: [
       "Estudantes de licenciatura que vão receber alunos com deficiência",
