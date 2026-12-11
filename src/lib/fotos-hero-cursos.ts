@@ -322,4 +322,10 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "cuidado-e-desenvolvimento-na-educacao-infantil": {
+    src: "/cursos/cuidado-e-desenvolvimento-na-educacao-infantil/hero.webp",
+    alt: "Educadoras acompanham crianças pequenas brincando de roda na grama do pátio de uma escola de educação infantil",
+    largura: 1376,
+    altura: 768,
+  },
 };

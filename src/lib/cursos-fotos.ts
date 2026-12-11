@@ -52,6 +52,7 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "mecanica-basica-de-automoveis": "/cursos/mecanica-basica-de-automoveis/card.webp",
   "assistente-de-servicos-em-comercio-exterior": "/cursos/assistente-de-servicos-em-comercio-exterior/card.webp",
   "transtorno-do-espectro-autista-tea": "/cursos/transtorno-do-espectro-autista-tea/card.webp",
+  "cuidado-e-desenvolvimento-na-educacao-infantil": "/cursos/cuidado-e-desenvolvimento-na-educacao-infantil/card.webp",
   "extensao-de-cilios": "/cursos/extensao-de-cilios/card.webp",
   "auxiliar-de-creche": "/cursos/auxiliar-de-creche/card.avif",
   "monitor-escolar": "/cursos/monitor-escolar/card.avif",
