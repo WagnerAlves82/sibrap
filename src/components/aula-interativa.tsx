@@ -106,8 +106,9 @@ export type Bloco =
       tipo: "triagem";
       titulo?: string;
       intro?: string;
-      opcoes: [string, string];
-      casos: { situacao: string; certa: 0 | 1; explicacao: string }[];
+      // 2 opções (verde × vermelho) ou até 4 opções neutras
+      opcoes: string[];
+      casos: { situacao: string; certa: number; explicacao: string }[];
     }
   // ligar os pares: toca num item da esquerda e depois no par da direita
   | { tipo: "associar"; titulo?: string; intro?: string; pares: { a: string; b: string }[] }
@@ -1104,14 +1105,14 @@ function Simulador({ b, id }: { b: Extract<Bloco, { tipo: "simulador" }>; id: st
 function Triagem({ b, id }: { b: Extract<Bloco, { tipo: "triagem" }>; id: string }) {
   const concluir = useConcluir(id);
   const [i, setI] = useState(0);
-  const [resposta, setResposta] = useState<0 | 1 | null>(null);
+  const [resposta, setResposta] = useState<number | null>(null);
   const [acertos, setAcertos] = useState(0);
   const fim = i >= b.casos.length;
   useEffect(() => {
     if (fim) concluir();
   }, [fim, concluir]);
   const caso = b.casos[i];
-  const responder = (r: 0 | 1) => {
+  const responder = (r: number) => {
     if (resposta !== null) return;
     setResposta(r);
     if (r === caso.certa) setAcertos((a) => a + 1);
@@ -1158,16 +1159,18 @@ function Triagem({ b, id }: { b: Extract<Bloco, { tipo: "triagem" }>; id: string
                 const marcada = resposta === k;
                 const cor =
                   resposta === null
-                    ? k === 0
-                      ? "border-accent-2 text-accent-2 hover:bg-[#E6F4F1]"
-                      : "border-[#C0392B] text-[#C0392B] hover:bg-[#FBEAEA]"
+                    ? b.opcoes.length > 2
+                      ? "border-brand text-brand hover:bg-[#EEF3FB]"
+                      : k === 0
+                        ? "border-accent-2 text-accent-2 hover:bg-[#E6F4F1]"
+                        : "border-[#C0392B] text-[#C0392B] hover:bg-[#FBEAEA]"
                     : k === caso.certa
                       ? "border-accent-2 bg-accent-2 text-white"
                       : marcada
                         ? "border-[#C0392B] bg-[#FBEAEA] text-[#C0392B]"
                         : "border-[#EEF2F6] text-[#93A0AF]";
                 return (
-                  <button key={k} type="button" onClick={() => responder(k as 0 | 1)} className={`border-2 px-3 py-3 text-[16.5px] font-bold ${cor}`}>
+                  <button key={k} type="button" onClick={() => responder(k)} className={`border-2 px-3 py-3 text-[16.5px] font-bold ${cor}`}>
                     {o}
                   </button>
                 );

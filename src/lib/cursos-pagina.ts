@@ -121,6 +121,53 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Posso abrir uma oficina como MEI?", "Sim. Existe a ocupação de mecânico de veículos independente no MEI. A última aula e a apostila mostram o passo a passo, os custos e os cuidados com alvará e descarte de óleo."],
     ],
   },
+  // Curso grátis de 180 h (11/12/2026), sem vídeo; certificado opcional (preço só na emissão)
+  "assistente-de-servicos-em-comercio-exterior": {
+    objetivo: "Preparar você para trabalhar como assistente de comércio exterior e logística: entender pedidos, custos, frete, documentos, tributos, Incoterms e o caminho da mercadoria do fornecedor ao cliente, no Brasil e no exterior.",
+    paraQuem: [
+      "Estudantes do ensino médio e da EJA que querem uma profissão com futuro",
+      "Quem cursa ou pensa em cursar comércio exterior, logística ou administração",
+      "Quem busca a primeira vaga ou uma recolocação em importadoras, exportadoras e agentes de carga",
+      "Quem já trabalha em logística e quer entender a parte internacional",
+    ],
+    paraQueServe: [
+      "Calcular frete, peso cubado, custo de estoque e o custo de uma importação",
+      "Aplicar os Incoterms 2020 e saber onde o risco passa ao comprador",
+      "Reconhecer DU-E, DUIMP, fatura comercial, packing list, BL e AWB",
+      "Escolher modal, porto e rota, e acompanhar um processo do pedido ao desembaraço",
+    ],
+    ganhos: [
+      { titulo: "Carreira reconhecida", texto: "Auxiliar de serviços de importação e exportação é ocupação da CBO (4110-45), com trilha até analista." },
+      { titulo: "Simuladores de cálculo", texto: "27 simuladores: frete, cubagem, tributos, demurrage, lote econômico e preço FOB/CIF." },
+      { titulo: "Do porto à legislação", texto: "Siscomex, regimes aduaneiros, contratos, tributos e direitos do trabalho em linguagem simples." },
+      { titulo: "Certificado de 180 horas", texto: "Opcional, com QR Code de validação, para o currículo e horas complementares." },
+    ],
+    ondeTrabalhar: ["Indústrias exportadoras e importadoras", "Comissárias de despacho aduaneiro", "Agentes de carga (freight forwarders)", "Trading companies", "Operadores logísticos e transportadoras", "Terminais portuários e portos secos", "Centros de distribuição"],
+    salario: {
+      rotulo: "Quanto ganha quem trabalha com comércio exterior",
+      faixa: "R$ 2.161 a R$ 5.105",
+      fonte: "Do piso do auxiliar de serviços de importação e exportação (CBO 4110-45, média de R$ 2.381) à média do analista de exportação e importação (CBO 3543-05), passando pelo agente de comércio exterior (CBO 3421-05, média de R$ 3.681), com carteira assinada, segundo o Portal Salário com dados do Novo CAGED (2025–2026).",
+    },
+    cbo: {
+      codigo: "4110-45",
+      titulo: "Auxiliar de serviços de importação e exportação",
+      familia: "Agentes, assistentes e auxiliares administrativos",
+      texto: "A função de assistente de comércio exterior está na Classificação Brasileira de Ocupações. Com experiência e formação, a carreira segue para agente de comércio exterior (3421-05), técnico (3513-10) e analista de exportação e importação (3543-05).",
+    },
+    destaques: [
+      "27 simuladores de cálculo: frete, cubagem, tributos e Incoterms",
+      "Jogos rápidos em todas as aulas: triagem, associação e ordenação",
+      "Portos, fronteiras e rotas do Brasil para o mundo",
+      "Inglês e espanhol para e-mails do dia a dia",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 180 horas."],
+      ["Preciso saber inglês?", "Não para fazer o curso. As siglas e os termos em inglês são explicados, e há modelos de e-mail em inglês e espanhol. Para a carreira, estudar um idioma é um grande diferencial."],
+      ["Serve para estudante de comércio exterior?", "Sim. O curso cobre logística, custos, transportes, legislação e logística internacional, e o certificado de 180 horas pode ser usado como atividade complementar, conforme as regras da sua instituição."],
+      ["Preciso de experiência?", "Não. O curso começa do zero, com exemplos do dia a dia, e vai até as operações de importação e exportação."],
+      ["Quanto tempo tenho para terminar?", "Você estuda no seu ritmo, pelo celular ou computador, e faz a prova final quando concluir as aulas."],
+    ],
+  },
   // Pitch aprovado pelo Wagner (25/11/2026): termos suaves, sem nomear os sites; suporte é serviço à parte
   "seguranca-digital-na-pratica": {
     paraQuem: [
