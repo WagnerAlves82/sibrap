@@ -330,7 +330,7 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
   },
   "psicologia-da-aprendizagem": {
     src: "/cursos/psicologia-da-aprendizagem/hero.webp",
-    alt: "Estudantes de licenciatura sentados em semicírculo discutindo em sala de aula, com a professora em pé ouvindo",
+    alt: "Professora planejando aulas numa mesa com caderno de planejamento, post-its, livros e notebook",
     largura: 1376,
     altura: 768,
   },
