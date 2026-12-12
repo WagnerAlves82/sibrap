@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth-shell";
 import { criarClienteSupabaseServer } from "@/lib/supabase-server";
+import { criarClienteSupabaseAdmin } from "@/lib/supabase-admin";
 import { caminhoSeguro, veioDeCurso } from "@/lib/auth-redirect";
 import { FormCadastro } from "./FormCadastro";
 
@@ -23,12 +24,20 @@ export default async function CadastroPage({
   } = await (await criarClienteSupabaseServer()).auth.getUser();
   if (user) redirect(next || "/minha-area");
 
+  // nome do curso de onde a pessoa veio (antes o texto citava sempre Informática, mesmo vindo de um curso pago)
+  const slugCurso = paraCurso ? next.split("?")[0].split("/")[3] : "";
+  const { data: curso } = slugCurso
+    ? await criarClienteSupabaseAdmin().from("cursos").select("nome").eq("slug", slugCurso).maybeSingle()
+    : { data: null };
+
   return (
     <AuthShell
       titulo="Crie sua conta grátis"
       subtitulo={
         paraCurso
-          ? "Cadastre-se para fazer o curso gratuito de Informática Básica com Inteligência Artificial."
+          ? curso?.nome
+            ? `Cadastre-se para acessar o curso ${curso.nome}.`
+            : "Cadastre-se para acessar o seu curso."
           : "Responda 10 questões de amostra (5 de Português + 5 de Matemática) no estilo da banca Cesgranrio e receba a apostila grátis."
       }
     >
