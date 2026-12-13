@@ -334,4 +334,16 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "metodologias-ativas-de-aprendizagem": {
+    src: "/cursos/metodologias-ativas-de-aprendizagem/hero.webp",
+    alt: "Professor planejando uma aula numa mesa com caderno de planejamento, post-its coloridos e notebook",
+    largura: 1376,
+    altura: 768,
+  },
+  "alfabetizacao-matematica": {
+    src: "/cursos/alfabetizacao-matematica/hero.webp",
+    alt: "Professora planejando aulas de Matemática com material dourado, quadro numérico e jogo de dados",
+    largura: 1376,
+    altura: 768,
+  },
 };

@@ -122,6 +122,73 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     ],
   },
   // Curso grátis de 40 h (11/12/2026), 7 módulos / 32 aulas; certificado opcional (preço só na emissão)
+  // Cursos grátis de 80 h, formação inicial e continuada (12/12/2026), 8 módulos × 5 aulas; certificado opcional (preço só na emissão)
+  "metodologias-ativas-de-aprendizagem": {
+    objetivo: "Tornar suas aulas mais participativas e eficazes, com metodologias ativas que funcionam na escola real: turmas grandes, pouca tecnologia e muito conteúdo para dar.",
+    paraQueServe: [
+      "Planejar aulas com sala invertida, problemas, projetos e rotação por estações",
+      "Usar instrução por pares, jigsaw e aprendizagem em equipes",
+      "Avaliar com rubricas, autoavaliação e avaliação formativa",
+      "Comprovar formação inicial e continuada com certificado de 80 h",
+    ],
+    paraQuem: [
+      "Estudantes de licenciatura e pedagogia",
+      "Professores da Educação Infantil ao Ensino Médio, EJA e ensino técnico",
+      "Coordenadores pedagógicos e formadores",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "Pronto para usar", texto: "Cada metodologia com passo a passo e exemplo de aula." },
+      { titulo: "Escola real", texto: "Versões sem internet e estratégias para turmas de 40 alunos." },
+      { titulo: "Baseado em evidências", texto: "O que as pesquisas mostram e os mitos que não se sustentam." },
+      { titulo: "Certificado de 80 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Planeje uma aula invertida de 50 minutos",
+      "Monte uma rotação por estações sem tecnologia",
+      "Construa uma rubrica analítica para projetos",
+      "Projeto final: uma unidade didática completa",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 80 horas."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+      ["Minha escola não tem internet. Serve para mim?", "Sim. O curso mostra versões de cada metodologia com papel, jogos e materiais simples."],
+      ["Ajuda em concurso?", "Metodologias ativas, avaliação formativa e BNCC aparecem com frequência nas provas de conhecimentos pedagógicos."],
+    ],
+  },
+  "alfabetizacao-matematica": {
+    objetivo: "Entender como a criança constrói o número e o cálculo e saber o que fazer em sala para que toda a turma aprenda Matemática com sentido, da Educação Infantil ao 5º ano.",
+    paraQueServe: [
+      "Ensinar número, sistema de numeração e operações com compreensão",
+      "Usar jogos, material dourado e literatura infantil com intenção",
+      "Diagnosticar a turma e planejar intervenções",
+      "Comprovar formação inicial e continuada com certificado de 80 h",
+    ],
+    paraQuem: [
+      "Estudantes de Pedagogia e licenciaturas",
+      "Professores da Educação Infantil e dos anos iniciais",
+      "Coordenadores e professores de reforço",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "Como a criança pensa", texto: "Piaget, Kamii, Vergnaud, Lerner e Sadovsky explicados com exemplos." },
+      { titulo: "Atividades prontas", texto: "Jogos, materiais e sequências para levar para a sala." },
+      { titulo: "Alinhado à BNCC", texto: "As cinco unidades temáticas, com habilidades por ano." },
+      { titulo: "Certificado de 80 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Interprete erros reais na escrita dos números",
+      "Classifique problemas pelos significados das operações",
+      "Roteiro de entrevista diagnóstica para o 1º e o 2º ano",
+      "Discalculia, ansiedade matemática e a Lei 14.254/2021",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 80 horas."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+      ["Serve para a Educação Infantil?", "Sim. Há aulas sobre a Matemática nos campos de experiência, com atividades para creche e pré-escola."],
+      ["Preciso saber muita Matemática?", "Não. O curso parte do básico e mostra como a criança aprende, o que também ajuda quem tem receio da disciplina."],
+    ],
+  },
   "psicologia-da-aprendizagem": {
     objetivo: "Entender como as pessoas aprendem e transformar as grandes teorias da psicologia em decisões concretas de sala de aula: planejar, intervir, avaliar e lidar com o erro.",
     paraQueServe: [
