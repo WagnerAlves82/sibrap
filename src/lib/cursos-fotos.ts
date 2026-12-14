@@ -55,6 +55,7 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "cuidado-e-desenvolvimento-na-educacao-infantil": "/cursos/cuidado-e-desenvolvimento-na-educacao-infantil/card.webp",
   "psicologia-da-aprendizagem": "/cursos/psicologia-da-aprendizagem/card.webp",
   "atencao-primaria-a-saude": "/cursos/atencao-primaria-a-saude/card.webp",
+  "saude-de-migrantes-e-refugiados-no-sus": "/cursos/saude-de-migrantes-e-refugiados-no-sus/card.webp",
   "metodologias-ativas-de-aprendizagem": "/cursos/metodologias-ativas-de-aprendizagem/card.webp",
   "alfabetizacao-matematica": "/cursos/alfabetizacao-matematica/card.webp",
   "extensao-de-cilios": "/cursos/extensao-de-cilios/card.webp",

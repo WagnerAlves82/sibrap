@@ -222,6 +222,40 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Ajuda em concurso?", "Os autores e conceitos do curso aparecem com frequência nas provas de conhecimentos pedagógicos."],
     ],
   },
+  // 2º curso da área de Saúde (14/12/2026): grátis, 40 h, 6 módulos × 5 aulas; certificado opcional (preço só na emissão)
+  "saude-de-migrantes-e-refugiados-no-sus": {
+    objetivo: "Preparar você para acolher e cuidar de migrantes e refugiados no SUS com segurança, respeito à cultura e conhecimento dos direitos de cada pessoa.",
+    paraQueServe: [
+      "Conhecer a Lei de Migração e a Lei do Refúgio e orientar sobre documentos",
+      "Atender sem barreiras: idioma, xenofobia e exigências indevidas",
+      "Cuidar da saúde física e mental de cada membro da família",
+      "Identificar tráfico de pessoas e violência e acionar a rede de proteção",
+    ],
+    paraQuem: [
+      "Profissionais de UBS, ACS e equipes de enfermagem",
+      "Assistentes sociais e equipes de CRAS e CREAS",
+      "Voluntários de ONGs, igrejas e abrigos",
+      "Estudantes da saúde e da assistência social",
+    ],
+    ganhos: [
+      { titulo: "Direitos na ponta da língua", texto: "Leis 13.445 e 9.474 explicadas com casos do dia a dia da UBS." },
+      { titulo: "Comunicação intercultural", texto: "Intérpretes, mediadores, teach-back e o modelo LEARN." },
+      { titulo: "Saúde física e mental", texto: "Vacinação sem comprovante, doenças transmissíveis, trauma e luto migratório." },
+      { titulo: "Certificado de 40 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Classifique refugiado, solicitante e imigrante em casos reais",
+      "Monte o percurso de quem chega pela Operação Acolhida",
+      "Reconheça sinais de tráfico de pessoas no atendimento",
+      "Estudos de caso com famílias venezuelana, haitiana e afegã",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 40 horas."],
+      ["Preciso trabalhar na saúde?", "Não. O curso serve para quem atua na saúde, na assistência social, em ONGs ou igrejas, e para estudantes."],
+      ["O curso ensina a fazer o pedido de refúgio?", "Ele explica como funciona o pedido e para onde orientar a pessoa. A solicitação em si é feita junto à Polícia Federal e ao CONARE, com apoio da Defensoria Pública da União."],
+      ["Serve como formação continuada?", "Sim. É um curso livre, com carga horária e conteúdo programático no certificado. Cada instituição define o que aceita."],
+    ],
+  },
   // 1º curso da área de Saúde (14/12/2026): grátis, 40 h, 6 módulos × 5 aulas; certificado opcional (preço só na emissão)
   "atencao-primaria-a-saude": {
     objetivo: "Entender, de ponta a ponta, como funciona a Atenção Primária no SUS e se preparar para trabalhar numa UBS ou passar no concurso da saúde do seu município.",

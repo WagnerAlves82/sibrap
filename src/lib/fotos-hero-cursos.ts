@@ -328,6 +328,12 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "saude-de-migrantes-e-refugiados-no-sus": {
+    src: "/cursos/saude-de-migrantes-e-refugiados-no-sus/hero.webp",
+    alt: "Profissional de saúde conversa com um casal de migrantes africanos numa sala de acolhimento",
+    largura: 1376,
+    altura: 768,
+  },
   "atencao-primaria-a-saude": {
     src: "/cursos/atencao-primaria-a-saude/hero.webp",
     alt: "Enfermeira de jaleco conversa com uma mãe que segura o bebê no consultório de uma Unidade Básica de Saúde",
