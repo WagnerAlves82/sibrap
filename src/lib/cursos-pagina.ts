@@ -1009,37 +1009,25 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
     video: "39r8KAMm-0A",
     // 06/12/2026 (Wagner): Promoção de Natal só no PIX (R$ 89,60); cartão R$ 134,60 (produto curso-extensao-de-cilios-cartao)
     promocao: { deCentavos: 13460, selo: "Promoção de Natal" },
-    objetivo: "Curso preparatório com os fundamentos da profissão: aplicar, manter e remover extensão de cílios com técnica, segurança ocular e normas sanitárias, com prática guiada e explicações passo a passo.",
+    // 14/12/2026 (Wagner): teste de SEO, textos da página voltaram à 1ª versão (a das 2 vendas de 06/12)
+    objetivo: "Ensinar você, do zero, a aplicar extensão de cílios com técnica e segurança para os olhos, e a fazer disso a sua profissão.",
     paraQueServe: [
       "Aplicar fio a fio, volume brasileiro, russo e híbrido",
       "Escolher fios e fazer o mapping de cada olhar",
       "Prevenir reações e cuidar da segurança ocular",
       "Cobrar certo e fidelizar com a manutenção",
     ],
-    perfilEgresso: [
-      "Avalia a cliente com a ficha de saúde (anamnese) e o teste de alergia e sabe quando não aplicar",
-      "Trabalha com pinças esterilizadas, descartáveis novos e produtos regularizados",
-      "Aplica as quatro técnicas com isolamento e peso certos para o fio natural",
-      "Faz manutenção e remoção sem danificar os cílios naturais",
-      "Pode atuar como assistente ou lash designer em estúdios de beleza e estética, ou por conta própria como MEI",
-    ],
     paraQuem: [
-      "Quem nunca trabalhou com beleza e quer começar uma profissão",
-      "Lash designers que já atuam e querem certificado de treinamento válido em todo o Brasil",
-      "Maquiadoras, designers de sobrancelha e esteticistas",
+      "Quem quer começar na área da beleza",
+      "Maquiadoras e designers de sobrancelha",
       "Quem busca renda extra com agenda própria",
+      "Profissionais que querem formalizar como MEI",
     ],
     ganhos: [
       { titulo: "Técnicas completas", texto: "Isolamento, colagem, leques e efeitos boneca, gatinho e esquilo." },
-      { titulo: "Segurança da cliente", texto: "Ficha de saúde (anamnese), teste de alergia, adesivo e remoção." },
+      { titulo: "Segurança da cliente", texto: "Anamnese, teste de sensibilidade, adesivo e remoção." },
       { titulo: "Negócio", texto: "Tabela por técnica, política de atendimento e fotos." },
-      { titulo: "E-book + certificado", texto: "E-book ilustrado de 41 páginas para a bancada e certificado de 40 h com QR Code." },
-    ],
-    faq: [
-      ["O que vem junto com o curso?", "Todas as aulas online, o e-book ilustrado de 41 páginas em PDF (passo a passo, situações da bancada, plano de treino e fichas para imprimir) e o certificado de 40 h com QR Code."],
-      ["O certificado vale em todo o Brasil?", "Sim. É certificado de curso livre de qualificação profissional (Lei 9.394/1996 e Decreto 5.154/2004), com QR Code. Não é diploma técnico e não gera registro em conselho, pois a atividade não tem conselho profissional."],
-      ["O curso é profissionalizante?", "É um curso preparatório com os fundamentos da profissão e prática guiada por fotos, explicações e exercícios. Ele prepara para atuar como assistente ou lash designer, mas não substitui curso técnico nem a prática supervisionada em estúdio."],
-      ["Já trabalho com cílios. O curso serve para mim?", "Serve para padronizar a técnica, revisar biossegurança, normas sanitárias, CDC e LGPD e comprovar o treinamento com certificado."],
+      { titulo: "Certificado incluso", texto: "Certificado de 40 h com QR Code, sem custo extra." },
     ],
   },
   "auxiliar-de-creche": {
