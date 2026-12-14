@@ -328,6 +328,12 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "atencao-primaria-a-saude": {
+    src: "/cursos/atencao-primaria-a-saude/hero.webp",
+    alt: "Enfermeira de jaleco conversa com uma mãe que segura o bebê no consultório de uma Unidade Básica de Saúde",
+    largura: 1376,
+    altura: 768,
+  },
   "psicologia-da-aprendizagem": {
     src: "/cursos/psicologia-da-aprendizagem/hero.webp",
     alt: "Professora planejando aulas numa mesa com caderno de planejamento, post-its, livros e notebook",

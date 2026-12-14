@@ -222,6 +222,40 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Ajuda em concurso?", "Os autores e conceitos do curso aparecem com frequência nas provas de conhecimentos pedagógicos."],
     ],
   },
+  // 1º curso da área de Saúde (14/12/2026): grátis, 40 h, 6 módulos × 5 aulas; certificado opcional (preço só na emissão)
+  "atencao-primaria-a-saude": {
+    objetivo: "Entender, de ponta a ponta, como funciona a Atenção Primária no SUS e se preparar para trabalhar numa UBS ou passar no concurso da saúde do seu município.",
+    paraQueServe: [
+      "Dominar as leis do SUS e a PNAB, que caem em quase todo edital da saúde",
+      "Atuar no território: cadastro, visita domiciliar e mapa de riscos",
+      "Acompanhar gestantes, crianças, idosos, hipertensos e diabéticos",
+      "Registrar corretamente no e-SUS APS e notificar agravos",
+    ],
+    paraQuem: [
+      "Agentes comunitários de saúde e de combate às endemias",
+      "Técnicos e auxiliares de enfermagem e recepção de UBS",
+      "Estudantes de cursos técnicos e de graduação da saúde",
+      "Quem vai prestar concurso para ACS, ACE ou técnico de enfermagem",
+    ],
+    ganhos: [
+      { titulo: "Legislação que cai", texto: "Leis 8.080, 8.142, 11.350, PNAB e Decreto 7.508 com links oficiais." },
+      { titulo: "Prática da UBS", texto: "Acolhimento, visita domiciliar, sala de vacina e biossegurança." },
+      { titulo: "Ciclos de vida", texto: "Puericultura, pré-natal, saúde do homem, do adolescente e do idoso." },
+      { titulo: "Certificado de 40 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Classifique a demanda espontânea por risco, como no acolhimento da UBS",
+      "Monte o passo a passo da visita domiciliar e da vacinação",
+      "Reconheça sinais de alarme da dengue e do pé diabético",
+      "Revisão final com os números e pegadinhas de concurso",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar as 40 horas."],
+      ["Serve para o concurso de ACS?", "O curso cobre os temas mais cobrados em editais de ACS, ACE e técnico de enfermagem: SUS, PNAB, atribuições, território, vigilância e ciclos de vida."],
+      ["Preciso trabalhar na saúde?", "Não. A linguagem é simples e serve tanto para quem já atua numa UBS quanto para quem está começando."],
+      ["Substitui o curso técnico ou a formação inicial do ACS?", "Não. É um curso livre de atualização e preparação; a formação exigida por lei para cada cargo é definida no edital."],
+    ],
+  },
   // Curso grátis de 180 h (11/12/2026), 10 módulos × 5 aulas; certificado opcional (preço só na emissão)
   "cuidado-e-desenvolvimento-na-educacao-infantil": {
     objetivo: "Preparar você para cuidar de crianças com segurança e afeto: acompanhar o crescimento e o desenvolvimento, proteger contra violências e acidentes, cuidar da saúde no dia a dia e brincar com intenção.",

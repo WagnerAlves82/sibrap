@@ -54,6 +54,7 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "transtorno-do-espectro-autista-tea": "/cursos/transtorno-do-espectro-autista-tea/card.webp",
   "cuidado-e-desenvolvimento-na-educacao-infantil": "/cursos/cuidado-e-desenvolvimento-na-educacao-infantil/card.webp",
   "psicologia-da-aprendizagem": "/cursos/psicologia-da-aprendizagem/card.webp",
+  "atencao-primaria-a-saude": "/cursos/atencao-primaria-a-saude/card.webp",
   "metodologias-ativas-de-aprendizagem": "/cursos/metodologias-ativas-de-aprendizagem/card.webp",
   "alfabetizacao-matematica": "/cursos/alfabetizacao-matematica/card.webp",
   "extensao-de-cilios": "/cursos/extensao-de-cilios/card.webp",

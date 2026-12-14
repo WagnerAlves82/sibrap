@@ -25,6 +25,7 @@ export const ORDEM_CATEGORIAS = [
   "Beleza e estética",
   "Indústria e logística",
   "Construção e manutenção",
+  "Saúde",
   "Educação",
   "Educação: formação inicial e continuada",
   "Teologia e capelania",
