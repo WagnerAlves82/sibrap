@@ -288,6 +288,39 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
     ],
   },
+  "educacao-infantil-e-anos-iniciais": {
+    objetivo: "Entender como a criança aprende da creche ao 1º ano e ensinar com segurança: desenvolvimento, pré-escola, BNCC, letramento e alfabetização.",
+    paraQueServe: [
+      "Aplicar Piaget, Vygotsky e Wallon no dia a dia da turma",
+      "Planejar com os campos de experiências e as habilidades da BNCC",
+      "Fazer sondagem de escrita e intervir em cada nível da psicogênese",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
+    ],
+    paraQuem: [
+      "Professores e auxiliares da educação infantil",
+      "Professores dos anos iniciais e alfabetizadores",
+      "Estudantes de Pedagogia e licenciaturas",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "Da creche ao 1º ano", texto: "Infância, pré-escola e anos iniciais num só percurso." },
+      { titulo: "60 aulas interativas", texto: "Casos de sala, roteiros para a turma e exercícios em cada aula." },
+      { titulo: "Alfabetização na prática", texto: "Letramento, sondagem, níveis da escrita e consciência fonológica." },
+      { titulo: "Certificado de até 180 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Zona de desenvolvimento proximal aplicada ao planejamento",
+      "Seis direitos e cinco campos de experiências da BNCC",
+      "Psicogênese da língua escrita com exemplos reais de sondagem",
+      "Jogos de rimas, sílabas e sons para alfabetizar brincando",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar a carga horária."],
+      ["Serve para quem trabalha em creche?", "Sim. Metade do curso trata de bebês e crianças pequenas: desenvolvimento, cuidado, brincadeira, rotina e pré-escola."],
+      ["Ajuda a alfabetizar no 1º ano?", "Sim. Há quatro módulos sobre letramento, sistema de escrita, sondagem, níveis da psicogênese, consciência fonológica, leitura e produção de textos."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+    ],
+  },
   "metodologias-ativas-de-aprendizagem": {
     objetivo: "Tornar suas aulas mais participativas e eficazes, com metodologias ativas que funcionam na escola real: turmas grandes, pouca tecnologia e muito conteúdo para dar.",
     paraQueServe: [

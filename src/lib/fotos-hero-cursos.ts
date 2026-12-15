@@ -376,6 +376,12 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "educacao-infantil-e-anos-iniciais": {
+    src: "/cursos/educacao-infantil-e-anos-iniciais/hero.webp",
+    alt: "Sala de educação infantil com crianças brincando e montando palavras junto à professora",
+    largura: 1376,
+    altura: 768,
+  },
   "metodologias-ativas-de-aprendizagem": {
     src: "/cursos/metodologias-ativas-de-aprendizagem/hero.webp",
     alt: "Professor planejando uma aula numa mesa com caderno de planejamento, post-its coloridos e notebook",

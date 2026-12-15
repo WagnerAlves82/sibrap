@@ -56,6 +56,7 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "psicologia-da-aprendizagem": "/cursos/psicologia-da-aprendizagem/card.webp",
   "atencao-primaria-a-saude": "/cursos/atencao-primaria-a-saude/card.webp",
   "saude-de-migrantes-e-refugiados-no-sus": "/cursos/saude-de-migrantes-e-refugiados-no-sus/card.webp",
+  "educacao-infantil-e-anos-iniciais": "/cursos/educacao-infantil-e-anos-iniciais/card.webp",
   "metodologias-ativas-de-aprendizagem": "/cursos/metodologias-ativas-de-aprendizagem/card.webp",
   "metodologia-do-ensino-de-geografia": "/cursos/metodologia-do-ensino-de-geografia/card.webp",
   "metodologia-do-ensino-de-historia": "/cursos/metodologia-do-ensino-de-historia/card.webp",
