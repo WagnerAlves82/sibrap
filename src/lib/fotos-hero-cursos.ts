@@ -346,6 +346,36 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "metodologia-do-ensino-de-geografia": {
+    src: "/cursos/metodologia-do-ensino-de-geografia/hero.webp",
+    alt: "Estudantes do ensino fundamental estudando mapas em grupos numa sala de aula",
+    largura: 1376,
+    altura: 768,
+  },
+  "metodologia-do-ensino-de-historia": {
+    src: "/cursos/metodologia-do-ensino-de-historia/hero.webp",
+    alt: "Alunos explorando uma sala de aula transformada em pequeno museu com objetos antigos",
+    largura: 1376,
+    altura: 768,
+  },
+  "metodologia-do-ensino-de-biologia-e-ciencias": {
+    src: "/cursos/metodologia-do-ensino-de-biologia-e-ciencias/hero.webp",
+    alt: "Alunos de diferentes idades cuidando da horta escolar ensolarada",
+    largura: 1376,
+    altura: 768,
+  },
+  "metodologia-do-ensino-de-informatica-e-computacao": {
+    src: "/cursos/metodologia-do-ensino-de-informatica-e-computacao/hero.webp",
+    alt: "Adolescentes trabalhando em grupos com notebooks numa sala de aula iluminada",
+    largura: 1376,
+    altura: 768,
+  },
+  "metodologia-do-ensino-de-artes": {
+    src: "/cursos/metodologia-do-ensino-de-artes/hero.webp",
+    alt: "Pátio escolar transformado em festival de arte com alunos pintando e se apresentando",
+    largura: 1376,
+    altura: 768,
+  },
   "metodologias-ativas-de-aprendizagem": {
     src: "/cursos/metodologias-ativas-de-aprendizagem/hero.webp",
     alt: "Professor planejando uma aula numa mesa com caderno de planejamento, post-its coloridos e notebook",

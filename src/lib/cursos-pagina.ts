@@ -123,6 +123,171 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
   },
   // Curso grátis de 40 h (11/12/2026), 7 módulos / 32 aulas; certificado opcional (preço só na emissão)
   // Cursos grátis de 80 h, formação inicial e continuada (12/12/2026), 8 módulos × 5 aulas; certificado opcional (preço só na emissão)
+  "metodologia-do-ensino-de-geografia": {
+    objetivo: "Ensinar Geografia como a BNCC pede: com raciocínio geográfico, mapas, estudo do meio e problemas reais do lugar onde os alunos vivem, do 1º ano ao Ensino Médio.",
+    paraQueServe: [
+      "Planejar aulas a partir das unidades temáticas e habilidades da BNCC",
+      "Ensinar cartografia escolar, de mapas mentais a Google Earth e mapas táteis",
+      "Usar problemas, projetos, estudo do meio e júri simulado nas aulas",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
+    ],
+    paraQuem: [
+      "Professores de Geografia e de Ciências Humanas",
+      "Pedagogos que ensinam Geografia nos anos iniciais",
+      "Estudantes de licenciatura em Geografia e Pedagogia",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "BNCC na prática", texto: "Competências, unidades temáticas e habilidades viradas em aula." },
+      { titulo: "60 aulas interativas", texto: "Mapas, casos, simulações e exercícios em cada aula." },
+      { titulo: "Inclusão de verdade", texto: "Mapas táteis, DUA, Leis 10.639 e 11.645 na Geografia." },
+      { titulo: "Certificado de até 180 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Monte a sequência maquete, planta e mapa",
+      "Planeje um estudo do meio no entorno da escola",
+      "Use dados do IBGE, INPE e MapBiomas em aula",
+      "Construa rubricas para mapas e relatórios de campo",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar a carga horária."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+      ["Preciso ser formado em Geografia?", "Não. O curso serve para licenciandos, pedagogos e professores de outras áreas que lecionam Geografia."],
+      ["Ajuda em concurso?", "BNCC, cartografia escolar, conceitos geográficos e avaliação aparecem com frequência nas provas de professor de Geografia."],
+    ],
+  },
+  "metodologia-do-ensino-de-historia": {
+    objetivo: "Ensinar História como a BNCC pede: com fontes, problemas e pensamento histórico, dando voz a indígenas, africanos, mulheres e trabalhadores, do 1º ano ao Ensino Médio.",
+    paraQueServe: [
+      "Planejar aulas com a atitude historiadora e as habilidades da BNCC",
+      "Trabalhar fontes, história oral, imagens e acervos digitais",
+      "Aplicar as Leis 10.639 e 11.645 o ano inteiro, sem estereótipos",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
+    ],
+    paraQuem: [
+      "Professores de História e de Ciências Humanas",
+      "Pedagogos que ensinam História nos anos iniciais",
+      "Estudantes de licenciatura em História e Pedagogia",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "BNCC na prática", texto: "Competências e habilidades viradas em aulas com fontes." },
+      { titulo: "60 aulas interativas", texto: "Fontes, casos, linhas do tempo e exercícios em cada aula." },
+      { titulo: "Temas sensíveis", texto: "Escravidão, ditadura e Holocausto com método e acolhimento." },
+      { titulo: "Certificado de até 180 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Planeje uma aula-oficina com fontes reais",
+      "Monte um projeto de história oral do bairro",
+      "Use Hemeroteca, Brasiliana e Slave Voyages em aula",
+      "Construa rubricas para análise de fontes",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar a carga horária."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+      ["Preciso ser formado em História?", "Não. O curso serve para licenciandos, pedagogos e professores de outras áreas que lecionam História."],
+      ["Ajuda em concurso?", "BNCC, Leis 10.639 e 11.645, trabalho com fontes e avaliação aparecem com frequência nas provas de professor de História."],
+    ],
+  },
+  "metodologia-do-ensino-de-biologia-e-ciencias": {
+    objetivo: "Ensinar Ciências e Biologia como a BNCC pede: com investigação, experimentos possíveis em qualquer escola e letramento científico, do 1º ano ao Ensino Médio.",
+    paraQueServe: [
+      "Planejar sequências investigativas a partir das unidades temáticas da BNCC",
+      "Fazer experimentos de baixo custo, mesmo sem laboratório",
+      "Ensinar célula, genética, evolução e ecologia corrigindo concepções erradas",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
+    ],
+    paraQuem: [
+      "Professores de Ciências e Biologia",
+      "Pedagogos que ensinam Ciências nos anos iniciais",
+      "Estudantes de licenciatura em Ciências Biológicas e Pedagogia",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "Ensino por investigação", texto: "Sequências investigativas e três momentos pedagógicos." },
+      { titulo: "60 aulas interativas", texto: "Experimentos, simulações, casos e exercícios em cada aula." },
+      { titulo: "Ciência contra a desinformação", texto: "Vacinas, clima e evolução com evidências e respeito." },
+      { titulo: "Certificado de até 180 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Monte uma caixa de Ciências com materiais simples",
+      "Planeje uma sequência de ensino investigativo completa",
+      "Use simulações PhET e dados do INPE e do INMET",
+      "Construa rubricas para relatórios de experimentos",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar a carga horária."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+      ["Minha escola não tem laboratório. Serve para mim?", "Sim. O curso traz dezenas de experimentos com materiais de baixo custo e atividades no pátio, na horta e na cozinha."],
+      ["Ajuda em concurso?", "BNCC, ensino por investigação, concepções alternativas e avaliação aparecem com frequência nas provas de professor de Ciências e Biologia."],
+    ],
+  },
+  "metodologia-do-ensino-de-informatica-e-computacao": {
+    objetivo: "Ensinar Computação como pedem a BNCC e as normas de Computação na Educação Básica, com ou sem laboratório, da Educação Infantil ao Ensino Médio.",
+    paraQueServe: [
+      "Planejar aulas nos três eixos: pensamento computacional, mundo digital e cultura digital",
+      "Ensinar programação com Scratch, Python e robótica, e também sem computador",
+      "Trabalhar IA, cidadania digital e segurança com os alunos",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
+    ],
+    paraQuem: [
+      "Professores de Informática, Computação e Tecnologia",
+      "Pedagogos e professores que vão assumir aulas de educação digital",
+      "Estudantes de licenciatura em Computação e Pedagogia",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "Computação desplugada", texto: "Dezenas de atividades para escolas sem computador." },
+      { titulo: "60 aulas interativas", texto: "Simuladores, casos e exercícios em cada aula." },
+      { titulo: "IA na escola", texto: "Uso pedagógico, prompts, ética e privacidade." },
+      { titulo: "Certificado de até 180 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Conheça a Resolução CNE/CEB 1/2022 e a Lei 14.533/2023",
+      "Planeje um projeto de jogo do protótipo à apresentação",
+      "Organize rotação por estações com poucos computadores",
+      "Construa rubricas para projetos de programação",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar a carga horária."],
+      ["Preciso saber programar?", "Não. O curso começa do zero, com atividades desplugadas, e chega a Scratch, Python e robótica passo a passo."],
+      ["Minha escola não tem laboratório. Serve para mim?", "Sim. Há um módulo inteiro e várias atividades de Computação desplugada e com celular, conforme a Lei 15.100/2025."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+    ],
+  },
+  "metodologia-do-ensino-de-artes": {
+    objetivo: "Ensinar Arte como a BNCC pede: artes visuais, música, teatro e dança com criação, leitura de obras e contexto, da Educação Infantil ao Ensino Médio.",
+    paraQueServe: [
+      "Planejar aulas nas quatro linguagens com as seis dimensões da BNCC",
+      "Aplicar a Abordagem Triangular: fazer, ler e contextualizar",
+      "Trabalhar arte afro-brasileira, indígena e popular o ano todo",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
+    ],
+    paraQuem: [
+      "Professores de Arte",
+      "Pedagogos que ensinam Arte nos anos iniciais",
+      "Estudantes de licenciatura em Artes e Pedagogia",
+      "Quem vai prestar concurso ou processo seletivo para o magistério",
+    ],
+    ganhos: [
+      { titulo: "Quatro linguagens", texto: "Artes visuais, música, teatro e dança com atividades prontas." },
+      { titulo: "60 aulas interativas", texto: "Casos, simulações e exercícios em cada aula." },
+      { titulo: "Materiais de baixo custo", texto: "Sucata, tintas naturais e instrumentos feitos em sala." },
+      { titulo: "Certificado de até 180 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "Jogos teatrais de Spolin e o Teatro-Fórum de Boal",
+      "Dança com os fatores do movimento de Laban",
+      "Leitura de obras de Tarsila, Rosana Paulino e Jaider Esbell",
+      "Rubricas que avaliam aprendizagem, não talento",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar a carga horária."],
+      ["Sou formado em uma só linguagem. Serve para mim?", "Sim. O curso apresenta as quatro linguagens do zero, com atividades que qualquer professor consegue aplicar."],
+      ["Minha escola não tem sala de Arte. E agora?", "O curso traz um módulo inteiro de recursos de baixo custo e uso dos espaços da escola: pátio, corredores e muros."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+    ],
+  },
   "metodologias-ativas-de-aprendizagem": {
     objetivo: "Tornar suas aulas mais participativas e eficazes, com metodologias ativas que funcionam na escola real: turmas grandes, pouca tecnologia e muito conteúdo para dar.",
     paraQueServe: [
