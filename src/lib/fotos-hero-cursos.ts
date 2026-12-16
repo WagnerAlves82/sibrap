@@ -412,4 +412,10 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "bombeiro-civil-basico": {
+    src: "/cursos/bombeiro-civil-basico/hero.webp",
+    alt: "Alunos de bombeiro civil combatendo chama controlada com jato em neblina num campo de treinamento ao entardecer",
+    largura: 1376,
+    altura: 768,
+  },
 };

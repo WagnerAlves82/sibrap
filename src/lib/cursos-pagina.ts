@@ -1181,6 +1181,27 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Certificado com QR Code", texto: "30 h, com conferência online pela empresa." },
     ],
   },
+  "bombeiro-civil-basico": {
+    objetivo: "Mostrar como é a profissão de bombeiro civil para você decidir se quer seguir a carreira. É uma capacitação inicial, que não substitui o curso de formação profissionalizante.",
+    paraQueServe: [
+      "Conhecer a Lei do Bombeiro Civil, a rotina e os direitos da profissão",
+      "Entender o fogo, as classes de incêndio e os extintores",
+      "Aprender o abandono de área e os primeiros socorros básicos",
+      "Chegar ao curso de formação com uma base sólida",
+    ],
+    paraQuem: [
+      "Quem pensa em ser bombeiro civil e quer conhecer a área antes",
+      "Brigadistas e funcionários de shoppings, condomínios e indústrias",
+      "Porteiros, vigilantes e profissionais de segurança patrimonial",
+      "Quem quer saber agir numa emergência em casa ou no trabalho",
+    ],
+    ganhos: [
+      { titulo: "Visão real da profissão", texto: "Lei 11.901, rotina, riscos e o caminho até o emprego." },
+      { titulo: "Fogo e equipamentos", texto: "Tetraedro, classes, extintores, hidrantes e alarmes." },
+      { titulo: "Primeiros socorros", texto: "RCP e DEA, engasgo, hemorragias, queimaduras e AVC." },
+      { titulo: "Próximo passo claro", texto: "Como escolher um curso de formação credenciado (NBR 14608)." },
+    ],
+  },
   "programa-5s-na-industria": {
     objetivo: "Mostrar como implantar e manter o 5S no posto de trabalho para ganhar organização, segurança e produtividade.",
     paraQueServe: [
