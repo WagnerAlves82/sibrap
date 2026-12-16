@@ -394,4 +394,22 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "atendimento-educacional-especializado-aee": {
+    src: "/cursos/atendimento-educacional-especializado-aee/hero.webp",
+    alt: "Professora em sala de recursos multifuncionais com aluno lendo em braile e aluna em cadeira de rodas usando tablet",
+    largura: 1376,
+    altura: 768,
+  },
+  "metrologia-industrial": {
+    src: "/cursos/metrologia-industrial/hero.webp",
+    alt: "Inspetora da qualidade usando traçador de altura digital sobre mesa de granito em laboratório de metrologia",
+    largura: 1376,
+    altura: 768,
+  },
+  "eletricidade-basica": {
+    src: "/cursos/eletricidade-basica/hero.webp",
+    alt: "Instrutor explicando circuito elétrico em painel didático para dois alunos com óculos de segurança",
+    largura: 1376,
+    altura: 768,
+  },
 };

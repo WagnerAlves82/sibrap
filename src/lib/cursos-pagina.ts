@@ -321,6 +321,39 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
     ],
   },
+  "atendimento-educacional-especializado-aee": {
+    objetivo: "Atuar no AEE com segurança: legislação, sala de recursos, estudo de caso, plano de AEE e recursos para cada público da educação especial.",
+    paraQueServe: [
+      "Elaborar estudo de caso e plano de AEE sem depender de laudo",
+      "Usar braille, Libras, comunicação alternativa e tecnologia assistiva",
+      "Apoiar alunos com deficiência, TEA e altas habilidades na sala comum",
+      "Comprovar formação inicial e continuada com certificado de até 180 h",
+    ],
+    paraQuem: [
+      "Professores da Sala de Recursos Multifuncionais",
+      "Professores da sala comum com alunos da educação especial",
+      "Estudantes de Pedagogia e licenciaturas",
+      "Quem vai prestar concurso ou processo seletivo para educação especial",
+    ],
+    ganhos: [
+      { titulo: "Do conceito à prática", texto: "Legislação, sala de recursos, plano de AEE e trabalho em rede." },
+      { titulo: "60 aulas interativas", texto: "Casos reais, roteiros para o AEE e exercícios em cada aula." },
+      { titulo: "Todos os públicos", texto: "Deficiências, surdez, cegueira, TEA, altas habilidades e múltipla." },
+      { titulo: "Certificado de até 180 horas", texto: "Opcional, com QR Code de validação e conteúdo programático." },
+    ],
+    destaques: [
+      "LBI, Decreto 7.611 e Resolução CNE/CEB 4/2009 explicados",
+      "Modelo de estudo de caso e de plano de AEE",
+      "Braille, sorobã, Libras e comunicação alternativa na prática",
+      "Desenho Universal para a Aprendizagem e avaliação inclusiva",
+    ],
+    faq: [
+      ["O curso é gratuito mesmo?", "Sim. Todas as aulas, exercícios e a prova são gratuitos. O certificado é opcional, para quem quiser comprovar a carga horária."],
+      ["Preciso já trabalhar no AEE?", "Não. O curso parte do zero e serve também para professores da sala comum e estudantes de licenciatura."],
+      ["O curso ensina braille e Libras?", "Apresenta os fundamentos do braille, do sorobã e da Libras e como usá-los no AEE. Para fluência, recomendamos cursos específicos, como o nosso Libras para Iniciantes."],
+      ["Serve como formação continuada?", "Sim. É um curso livre de formação inicial e continuada, com carga horária e conteúdo programático no certificado. Cada rede ou edital define o que aceita."],
+    ],
+  },
   "metodologias-ativas-de-aprendizagem": {
     objetivo: "Tornar suas aulas mais participativas e eficazes, com metodologias ativas que funcionam na escola real: turmas grandes, pouca tecnologia e muito conteúdo para dar.",
     paraQueServe: [
@@ -1104,6 +1137,48 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Do desenho à peça", texto: "Exercícios com peças reais, cortes, seções e tolerâncias." },
       { titulo: "Leitura de conjunto", texto: "Montagens, lista de materiais e notas de acabamento." },
       { titulo: "Certificado com QR Code", texto: "20 h, com conferência online pela empresa." },
+    ],
+  },
+  "metrologia-industrial": {
+    objetivo: "Ensinar você a medir peças com a exatidão que a indústria exige e a decidir, com segurança, se cada peça está conforme.",
+    paraQueServe: [
+      "Ler paquímetro, micrômetro e relógio comparador sem erro",
+      "Interpretar tolerâncias, rugosidade e desvios de forma",
+      "Entender calibração, rastreabilidade e controle de instrumentos",
+      "Comprovar qualificação com certificado de 20 h",
+    ],
+    paraQuem: [
+      "Operadores de máquina, torneiros, fresadores e montadores",
+      "Auxiliares e inspetores da qualidade",
+      "Quem quer entrar na indústria metalmecânica",
+      "Estudantes de cursos técnicos e de engenharia",
+    ],
+    ganhos: [
+      { titulo: "Leitura na prática", texto: "Simuladores de leitura de nônio, micrômetro e relógio." },
+      { titulo: "Da bancada à CMM", texto: "Blocos-padrão, calibradores, rugosímetro e máquinas de medir." },
+      { titulo: "Qualidade de verdade", texto: "Incerteza, calibração, R&R e CEP como a ISO 9001 pede." },
+      { titulo: "Certificado com QR Code", texto: "20 h, com conferência online pela empresa." },
+    ],
+  },
+  "eletricidade-basica": {
+    objetivo: "Dar a você uma base sólida de eletricidade para entender, medir e diagnosticar circuitos com segurança.",
+    paraQueServe: [
+      "Calcular tensão, corrente, resistência, potência e consumo",
+      "Usar multímetro e alicate amperímetro com segurança",
+      "Entender rede trifásica, proteção, motores e aterramento",
+      "Comprovar qualificação com certificado de 30 h",
+    ],
+    paraQuem: [
+      "Quem quer começar na elétrica, manutenção ou automação",
+      "Operadores e auxiliares de manutenção industrial",
+      "Estudantes de cursos técnicos de eletrotécnica e mecatrônica",
+      "Quem vai fazer NR-10, comandos elétricos ou energia solar",
+    ],
+    ganhos: [
+      { titulo: "Teoria que se aplica", texto: "Lei de Ohm, Kirchhoff e potência com casos reais." },
+      { titulo: "Medição e diagnóstico", texto: "Multímetro, alicate, megômetro e roteiro de defeitos." },
+      { titulo: "Segurança em primeiro lugar", texto: "Choque elétrico, DR, aterramento e desenergização da NR-10." },
+      { titulo: "Certificado com QR Code", texto: "30 h, com conferência online pela empresa." },
     ],
   },
   "programa-5s-na-industria": {
