@@ -400,6 +400,12 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "ginastica-laboral-e-qualidade-de-vida": {
+    src: "/cursos/ginastica-laboral-e-qualidade-de-vida/hero.webp",
+    alt: "Funcionários de um escritório fazendo alongamento lateral com os braços acima da cabeça durante a pausa",
+    largura: 1376,
+    altura: 768,
+  },
   "metrologia-industrial": {
     src: "/cursos/metrologia-industrial/hero.webp",
     alt: "Inspetora da qualidade usando traçador de altura digital sobre mesa de granito em laboratório de metrologia",
