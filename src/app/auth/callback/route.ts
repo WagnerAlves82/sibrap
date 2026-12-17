@@ -54,7 +54,14 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       if (data.user?.app_metadata?.provider === "google") await completarPerfilGoogle(data.user).catch(() => {});
-      return NextResponse.redirect(new URL(next, url.origin));
+      const resposta = NextResponse.redirect(new URL(next, url.origin));
+      // Conta criada agora pelo Google: avisa o navegador para disparar a conversão "Cadastro no site"
+      // (lida e apagada por <ConversaoCadastro />). Cadastro por e-mail dispara no próprio formulário.
+      const criadoEm = data.user?.created_at ? Date.parse(data.user.created_at) : 0;
+      if (data.user?.app_metadata?.provider === "google" && Date.now() - criadoEm < 10 * 60 * 1000) {
+        resposta.cookies.set("sibrap_novo_cadastro", "1", { path: "/", maxAge: 600, sameSite: "lax", secure: true });
+      }
+      return resposta;
     }
     // Sem o cookie do navegador que fez o cadastro (e-mail aberto em outro app ou
     // aparelho) não dá pra abrir a sessão, mas o e-mail JÁ foi confirmado pelo Supabase

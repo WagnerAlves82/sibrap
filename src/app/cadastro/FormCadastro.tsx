@@ -7,6 +7,7 @@ import { CLASSE_INPUT, CLASSE_BOTAO_PRIMARIO } from "@/components/auth-shell";
 import { CampoSenha } from "@/components/campo-senha";
 import { Alert } from "@/components/alert";
 import { cadastrar, type EstadoCadastro } from "./actions";
+import { gadsCadastro } from "@/lib/google-ads";
 
 export function FormCadastro({
   next,
@@ -25,6 +26,7 @@ export function FormCadastro({
     if (estado?.precisaConfirmarEmail && !jaDisparou.current) {
       jaDisparou.current = true;
       sendGAEvent("event", "sign_up", { method: "email" });
+      gadsCadastro();
     }
   }, [estado]);
 

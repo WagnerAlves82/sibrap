@@ -8,6 +8,7 @@ import { PopupSaida } from "@/components/popup-saida";
 import { Natan } from "@/components/natan";
 import { MenuInferior } from "@/components/menu-inferior";
 import { CapturarOrigem } from "@/components/capturar-origem";
+import { ConversaoCadastro } from "@/components/conversao-cadastro";
 import { ContarVisita } from "@/components/contar-visita";
 import "./globals.css";
 import { GOOGLE_ADS_ID } from "@/lib/google-ads";
@@ -136,6 +137,7 @@ oaiq("init",{pixelId:"1JMhzWQcs1S6KtpCGWSfuy",debug:true});`}
         <PopupSaida />
         <MetaPixel />
         <CapturarOrigem />
+        <ConversaoCadastro />
         <ContarVisita />
       </body>
       {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
