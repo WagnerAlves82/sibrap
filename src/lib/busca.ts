@@ -56,7 +56,7 @@ export function casaFlexivel(texto: string, termos: string[]): boolean {
   const raizes = palavras.map(raiz);
   const casa = (t: string) => {
     const r = raiz(t);
-    return palavras.some((p, i) => p.startsWith(t) || raizes[i].startsWith(r) || (r.length >= 4 && r.startsWith(raizes[i]) && raizes[i].length >= 4));
+    return palavras.some((p, i) => p.startsWith(t) || raizes[i].startsWith(r) || (raizes[i].length >= 5 && raizes[i].length >= r.length - 2 && r.startsWith(raizes[i])));
   };
   return termos.every((t) => casa(t) || (SINONIMOS[t] ?? []).some(casa));
 }
