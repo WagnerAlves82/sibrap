@@ -1208,7 +1208,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       "Separar, organizar e limpar o posto com método",
       "Criar padrões visuais, quadro de sombra e plano de limpeza",
       "Fazer auditorias 5S e planos de ação com PDCA",
-      "Ganhar certificação gratuita de 20 h",
+      "Ter certificado opcional de 20 h com QR Code",
     ],
     paraQuem: [
       "Operadores, auxiliares de produção e almoxarifes",
@@ -1220,7 +1220,7 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Os 5 sensos na prática", texto: "Etiqueta vermelha, gestão visual e posto padrão." },
       { titulo: "Segurança junto", texto: "Ligação do 5S com as NR-12, 17, 23 e 26." },
       { titulo: "Auditoria e PDCA", texto: "Checklist, pontuação, indicadores e plano de ação." },
-      { titulo: "Certificação gratuita", texto: "Passou na prova final, o certificado de 20 h sai sem custo." },
+      { titulo: "Certificado opcional", texto: "Estude grátis; passou na prova, emite o certificado de 20 h com QR Code." },
     ],
   },
   "saude-mental-no-ambiente-de-trabalho": {
@@ -1284,6 +1284,48 @@ export const PAGINA_CURSO: Record<string, PaginaCurso> = {
       { titulo: "Programação da fábrica", texto: "Gantt, regras de prioridade e regra de Johnson." },
       { titulo: "Lean na prática", texto: "Kanban, puxar a produção e troca rápida (SMED)." },
       { titulo: "Certificado com QR Code", texto: "60 h, com conferência online pela empresa." },
+    ],
+  },
+  "ginastica-laboral-e-qualidade-de-vida": {
+    objetivo: "Ensinar a praticar a ginástica laboral com segurança e a cuidar do corpo e da mente dentro e fora do trabalho.",
+    paraQueServe: [
+      "Prevenir dores e LER/DORT com alongamentos e pausas certas",
+      "Ajustar o posto de trabalho e levantar cargas sem se machucar",
+      "Apoiar um programa de ginástica laboral na empresa",
+      "Ter certificado opcional de 20 h com QR Code",
+    ],
+    paraQuem: [
+      "Quem trabalha sentado, em pé ou com movimentos repetitivos",
+      "Membros da CIPA, RH e líderes de equipe",
+      "Multiplicadores de ginástica laboral nas empresas",
+      "Quem quer mais qualidade de vida no dia a dia",
+    ],
+    ganhos: [
+      { titulo: "Exercícios prontos", texto: "Sequências de aquecimento, alongamento e relaxamento para cada setor." },
+      { titulo: "Ergonomia na prática", texto: "Postura, cargas, pausas e rodízio conforme a NR-17." },
+      { titulo: "Saúde completa", texto: "Atividade física, sono, alimentação e estresse." },
+      { titulo: "Certificado opcional", texto: "Estude grátis; passou na prova, emite o certificado de 20 h com QR Code." },
+    ],
+  },
+  "equipamentos-de-protecao-individual-epi": {
+    objetivo: "Ensinar a escolher, usar, inspecionar e conservar os EPIs conforme a NR-6, entendendo direitos, deveres e os riscos de cada função.",
+    paraQueServe: [
+      "Saber qual EPI usar para cada risco e conferir o CA",
+      "Conhecer direitos e deveres de empresa e trabalhador",
+      "Usar certo protetor auricular, respirador, luvas e cinturão",
+      "Ter certificado opcional de 20 h com QR Code",
+    ],
+    paraQuem: [
+      "Trabalhadores da indústria, construção, saúde, limpeza e campo",
+      "Quem vai começar no primeiro emprego",
+      "Membros da CIPA, almoxarifes e líderes de equipe",
+      "Estudantes de técnico em segurança do trabalho",
+    ],
+    ganhos: [
+      { titulo: "NR-6 na prática", texto: "CA, ficha de EPI, troca, treinamento e fiscalização do uso." },
+      { titulo: "Do capacete ao cinturão", texto: "Cabeça, olhos, ouvidos, respiração, mãos, pés, corpo e altura." },
+      { titulo: "Direitos garantidos", texto: "CLT, insalubridade, PPP e o que fazer se o EPI não serve." },
+      { titulo: "Certificado opcional", texto: "Estude grátis; passou na prova, emite o certificado de 20 h com QR Code." },
     ],
   },
   "ecologia-e-sustentabilidade-na-industria": {

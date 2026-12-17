@@ -20,7 +20,7 @@ const CURSOS: Record<string, Curso> = {
   inspetor: { slug: "inspetor-da-qualidade", nome: "Inspetor da Qualidade", horas: 60, texto: "Inspeção, instrumentos de medição, não conformidades e ferramentas da qualidade." },
   pcp: { slug: "planejamento-e-controle-da-producao-pcp", nome: "Planejamento e Controle da Produção (PCP)", horas: 60, texto: "Ordens de produção, capacidade, estoques e indicadores do chão de fábrica." },
   desenho: { slug: "leitura-interpretacao-desenho-tecnico", nome: "Leitura e Interpretação de Desenho Técnico", horas: 20, texto: "Vistas, cotas, escalas e tolerâncias para entender o desenho da peça." },
-  s5: { slug: "programa-5s-na-industria", nome: "Programa 5S na Indústria", horas: 20, texto: "Organização, limpeza e padronização do posto de trabalho.", certGratis: true },
+  s5: { slug: "programa-5s-na-industria", nome: "Programa 5S na Indústria", horas: 20, texto: "Organização, limpeza e padronização do posto de trabalho." },
   estoque: { slug: "estoque-logistica-controle-de-mercadorias", nome: "Estoque, Logística e Controle de Mercadorias", horas: 30, texto: "Recebimento, armazenagem, inventário e expedição." },
   comex: { slug: "assistente-de-servicos-em-comercio-exterior", nome: "Assistente de Serviços em Comércio Exterior", horas: 180, texto: "Importação, exportação, documentos, Incoterms e logística internacional." },
   ecologia: { slug: "ecologia-e-sustentabilidade-na-industria", nome: "Ecologia e Sustentabilidade na Indústria", horas: 20, texto: "Resíduos, água, energia e as práticas ambientais da fábrica.", certGratis: true },
