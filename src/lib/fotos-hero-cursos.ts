@@ -400,6 +400,12 @@ export const FOTOS_HERO_POR_CURSO: Record<string, { src: string; alt: string; la
     largura: 1376,
     altura: 768,
   },
+  "equipamentos-de-protecao-individual-epi": {
+    src: "/cursos/equipamentos-de-protecao-individual-epi/hero.webp",
+    alt: "Almoxarife entregando capacete e óculos de segurança a um trabalhador no balcão do almoxarifado de EPI",
+    largura: 1376,
+    altura: 768,
+  },
   "ginastica-laboral-e-qualidade-de-vida": {
     src: "/cursos/ginastica-laboral-e-qualidade-de-vida/hero.webp",
     alt: "Funcionários de um escritório fazendo alongamento lateral com os braços acima da cabeça durante a pausa",

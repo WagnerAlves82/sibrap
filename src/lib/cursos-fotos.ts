@@ -72,6 +72,7 @@ export const FOTOS_POR_CURSO: Record<string, string> = {
   "atendimento-educacional-especializado-aee": "/cursos/atendimento-educacional-especializado-aee/card.webp",
   "metrologia-industrial": "/cursos/metrologia-industrial/card.webp",
   "ginastica-laboral-e-qualidade-de-vida": "/cursos/ginastica-laboral-e-qualidade-de-vida/card.webp",
+  "equipamentos-de-protecao-individual-epi": "/cursos/equipamentos-de-protecao-individual-epi/card.webp",
   "eletricidade-basica": "/cursos/eletricidade-basica/card.webp",
   "bombeiro-civil-basico": "/cursos/bombeiro-civil-basico/card.webp",
 };
