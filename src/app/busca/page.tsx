@@ -6,14 +6,16 @@ import { CardApostila } from "@/components/card-apostila";
 import { CardPost } from "@/components/card-post";
 import { listarApostilasPublicadas } from "@/lib/apostilas";
 import { listarPostsVitrine } from "@/lib/blog";
-import { casaComTermos, termosDaBusca, textoDaApostila, textoDoPost } from "@/lib/busca";
+import { casaComTermos, casaFlexivel, pontuar, termosDaBusca, textoDaApostila, textoDoCurso, textoDoPost } from "@/lib/busca";
+import Image from "next/image";
+import { FOTO_CURSO_PADRAO, FOTOS_POR_CURSO } from "@/lib/cursos-fotos";
 
 export const metadata: Metadata = {
   title: "Buscar no SIBRAP",
   robots: { index: false },
 };
 
-const SUGESTOES = ["apostila Curitiba", "técnico de enfermagem Amapá", "professor Porto Velho", "agente administrativo", "Santa Catarina"];
+const SUGESTOES = ["assistente administrativo", "Excel", "eletricista", "cuidador", "apostila Curitiba", "técnico de enfermagem Amapá"];
 
 export default async function BuscaPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
@@ -21,7 +23,8 @@ export default async function BuscaPage({ searchParams }: { searchParams: Promis
   const termos = termosDaBusca(busca);
 
   const supabase = await criarClienteSupabaseServer();
-  const [apostilas, posts, { data: userData }] = await Promise.all([
+  const [{ data: cursos }, apostilas, posts, { data: userData }] = await Promise.all([
+    supabase.from("cursos").select("slug, nome, descricao, carga_horaria_horas, categoria").eq("ativo", true),
     listarApostilasPublicadas(supabase),
     listarPostsVitrine(supabase),
     supabase.auth.getUser(),
@@ -29,7 +32,10 @@ export default async function BuscaPage({ searchParams }: { searchParams: Promis
 
   const apostilasAchadas = termos.length ? apostilas.filter((a) => casaComTermos(textoDaApostila(a), termos)) : [];
   const postsAchados = termos.length ? posts.filter((p) => casaComTermos(textoDoPost(p), termos)).slice(0, 24) : [];
-  const nada = termos.length > 0 && apostilasAchadas.length === 0 && postsAchados.length === 0;
+  const cursosAchados = termos.length
+    ? (cursos ?? []).filter((c) => casaFlexivel(textoDoCurso(c), termos)).sort((a, b) => pontuar(b.nome, termos) - pontuar(a.nome, termos))
+    : [];
+  const nada = termos.length > 0 && cursosAchados.length === 0 && apostilasAchadas.length === 0 && postsAchados.length === 0;
 
   return (
     <div className="flex min-h-screen flex-col bg-white font-body">
@@ -43,8 +49,8 @@ export default async function BuscaPage({ searchParams }: { searchParams: Promis
               name="q"
               defaultValue={busca}
               autoFocus={!busca}
-              placeholder="Ex.: apostila Curitiba, técnico de enfermagem, Santa Catarina"
-              aria-label="Buscar apostilas e notícias"
+              placeholder="Ex.: assistente administrativo, Excel, apostila Curitiba"
+              aria-label="Buscar cursos, apostilas e notícias"
               className="min-w-0 flex-1 rounded-lg border border-[#D7DEE6] bg-white px-4 py-3 text-[15px] text-[#14213A] focus:border-brand focus:outline-none"
             />
             <button type="submit" className="rounded-lg bg-brand px-5 py-3 text-[15px] font-bold text-white hover:brightness-125">
@@ -54,7 +60,7 @@ export default async function BuscaPage({ searchParams }: { searchParams: Promis
 
           {!termos.length && (
             <div className="mt-6">
-              <p className="text-[14px] text-[#516278]">Digite poucas palavras: o órgão, a cidade, o cargo ou o estado. Por exemplo:</p>
+              <p className="text-[14px] text-[#516278]">Digite poucas palavras: o nome do curso, a profissão, o órgão ou a cidade. Por exemplo:</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {SUGESTOES.map((s) => (
                   <Link
@@ -81,6 +87,34 @@ export default async function BuscaPage({ searchParams }: { searchParams: Promis
               </Link>
               .
             </p>
+          )}
+
+          {cursosAchados.length > 0 && (
+            <section className="mt-8" aria-label="Cursos encontrados">
+              <h2 className="font-display text-[1.3rem] font-extrabold text-[#14213A]">
+                Cursos <span className="font-data text-[14px] font-semibold text-[#516278]">({cursosAchados.length})</span>
+              </h2>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                {cursosAchados.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/cursos/${c.slug}`}
+                    className="group flex flex-col overflow-hidden border border-[#D7DEE6] bg-white transition-shadow hover:shadow-[0_20px_45px_-24px_rgba(11,42,74,0.35)]"
+                  >
+                    <span className="relative aspect-[4/3] w-full overflow-hidden">
+                      <Image src={FOTOS_POR_CURSO[c.slug] ?? FOTO_CURSO_PADRAO} alt="" fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+                    </span>
+                    <span className="flex flex-1 flex-col p-4">
+                      <span className="font-data text-[11px] font-semibold uppercase tracking-wide text-accent-2">
+                        {c.categoria ?? "Curso"} · {c.carga_horaria_horas} h
+                      </span>
+                      <span className="mt-1 font-display text-[17px] font-extrabold text-[#14213A]">{c.nome}</span>
+                      <span className="mt-auto pt-3 text-[14px] font-bold text-brand">Ver o curso →</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
           )}
 
           {apostilasAchadas.length > 0 && (

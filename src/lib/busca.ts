@@ -33,3 +33,78 @@ export function textoDaApostila(a: { titulo: string; orgao: string; cargo: strin
 export function textoDoPost(p: { titulo: string; resumo: string | null; categoria: string; uf: string | null; regiao?: string | null }): string {
   return `${p.titulo} ${p.resumo ?? ""} ${p.categoria} ${p.uf ?? ""} ${p.uf ? UF_NOMES[p.uf] ?? "" : ""} ${p.regiao ?? ""}`;
 }
+
+// ---- Busca instantânea (cabeçalho) e cursos na /busca (Wagner, 17/12/2026) ----
+// Tolera feminino/masculino e plural: "assistente administrativa" acha "Assistente Administrativo",
+// "cuidadora" acha "Cuidador", "eletricistas" acha "Eletricista". Também aceita a palavra pela metade
+// enquanto a pessoa digita ("admin" já acha).
+
+/** Raiz simples de uma palavra já normalizada (sem acento, minúscula). */
+export function raiz(p: string): string {
+  if (p.length <= 4) return p;
+  return p
+    .replace(/(oes|aes|ais|eis)$/, "")
+    .replace(/(as|os|es)$/, "")
+    .replace(/[aos]$/, "")
+    .replace(/(dora|dor)$/, "dor");
+}
+
+/** Verdadeiro se cada termo casa com o começo de alguma palavra do texto (comparando as raízes). */
+export function casaFlexivel(texto: string, termos: string[]): boolean {
+  if (!termos.length) return false;
+  const palavras = normalizar(texto).split(/[^a-z0-9]+/).filter(Boolean);
+  const raizes = palavras.map(raiz);
+  const casa = (t: string) => {
+    const r = raiz(t);
+    return palavras.some((p, i) => p.startsWith(t) || raizes[i].startsWith(r) || (r.length >= 4 && r.startsWith(raizes[i]) && raizes[i].length >= 4));
+  };
+  return termos.every((t) => casa(t) || (SINONIMOS[t] ?? []).some(casa));
+}
+
+// Como as pessoas procuram x como o curso se chama.
+const SINONIMOS: Record<string, string[]> = {
+  porteiro: ["portaria"], porteira: ["portaria"], vigia: ["portaria"], vigilante: ["portaria"], zelador: ["portaria", "condominios"],
+  autismo: ["autista", "tea"], autista: ["tea"],
+  jovem: ["aprendiz", "adolescentes"], aprendiz: ["aprendiz"],
+  adm: ["administrativo", "administracao"], administracao: ["administrativo"],
+  computador: ["informatica"], computacao: ["informatica"], ti: ["informatica"],
+  pedreiro: ["drywall", "construcao"], gesseiro: ["drywall"], encanador: ["hidraulico"],
+  secretaria: ["secretariado"], secretario: ["secretariado"],
+  rh: ["recursos", "humanos"], dp: ["departamento", "pessoal"],
+  manicure: ["unhas"], unhas: ["unhas"], cilios: ["cilios"], lash: ["cilios"],
+  camareiro: ["camareira"], caixa: ["caixa"], creche: ["creche"], baba: ["creche", "infantil"],
+};
+
+/** Pontuação para ordenar: casar no nome vale mais que na descrição; nome que começa com o termo, mais ainda. */
+export function pontuar(nome: string, termos: string[]): number {
+  const n = normalizar(nome);
+  let p = 0;
+  if (casaFlexivel(nome, termos)) p += 10;
+  if (termos[0] && n.startsWith(termos[0])) p += 5;
+  return p;
+}
+
+export type ItemBusca = {
+  tipo: "curso" | "apostila";
+  titulo: string;
+  sub: string; // linha de apoio (categoria e horas / órgão e UF)
+  href: string;
+  foto: string | null;
+  texto: string; // onde a busca procura (nome, categoria, descrição…)
+};
+
+export function textoDoCurso(c: { nome: string; categoria: string | null; descricao: string | null; carga_horaria_horas: number }): string {
+  return `${c.nome} ${c.categoria ?? ""} ${c.descricao ?? ""} curso ${c.carga_horaria_horas} horas`;
+}
+
+/** Filtra e ordena os itens do índice para o que foi digitado. */
+export function buscarNoIndice(itens: ItemBusca[], q: string, limite = 8): ItemBusca[] {
+  const termos = termosDaBusca(q);
+  if (!termos.length) return [];
+  return itens
+    .filter((i) => casaFlexivel(i.texto, termos))
+    .map((i) => ({ i, p: pontuar(i.titulo, termos) + (i.tipo === "curso" ? 1 : 0) }))
+    .sort((a, b) => b.p - a.p)
+    .slice(0, limite)
+    .map((x) => x.i);
+}

@@ -10,6 +10,7 @@ import { BotaoSair } from "@/components/botao-sair";
 import { LinkSoDeslogado } from "@/components/link-so-deslogado";
 import { IconesRedes } from "@/components/siga-redes";
 import { BarraAluno } from "@/components/barra-aluno";
+import { BuscaInstantanea } from "@/components/busca-instantanea";
 
 type PropsCabecalho = { logado?: boolean; next?: string; semLinks?: boolean; semBusca?: boolean };
 
@@ -26,27 +27,10 @@ export function CabecalhoSite({ semFaixaBlackFriday, aluno, ...props }: PropsCab
   );
 }
 
-const PLACEHOLDER_BUSCA = "Busque: PM SP, Excel, eletricista…";
+const PLACEHOLDER_BUSCA = "Busque um curso: assistente administrativo, Excel…";
 
 function FormBusca({ className = "" }: { className?: string }) {
-  return (
-    <form action="/busca" method="get" role="search" className={className}>
-      <label className="relative block">
-        <span className="sr-only">Buscar apostilas, cursos e notícias</span>
-        <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <input
-          type="search"
-          name="q"
-          placeholder={PLACEHOLDER_BUSCA}
-          enterKeyHint="search"
-          className="w-full rounded-full border border-[#D7DEE6] bg-[#F6F8FB] py-2.5 pl-10 pr-4 text-[14.5px] font-normal text-[#14213A] shadow-[inset_0_1px_2px_rgba(11,42,74,0.05)] transition-[border-color,box-shadow,background-color] placeholder:text-[#7A8A99] focus:border-brand focus:bg-white focus:shadow-[0_0_0_3px_rgba(1,73,175,0.12)] focus:outline-none md:py-2 md:text-[13px]"
-        />
-      </label>
-    </form>
-  );
+  return <BuscaInstantanea className={className} placeholder={PLACEHOLDER_BUSCA} />;
 }
 
 function CabecalhoBase({ logado, next, semLinks, semBusca }: PropsCabecalho) {
