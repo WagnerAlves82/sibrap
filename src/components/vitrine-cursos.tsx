@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FOTO_CURSO_PADRAO, FOTOS_POR_CURSO } from "@/lib/cursos-fotos";
 
 export type CursoVitrine = {
@@ -32,6 +32,16 @@ export const ORDEM_CATEGORIAS = [
 ];
 const OUTROS = "Outros cursos";
 
+// Âncora de cada categoria (/cursos#<ancora>): sem acento, minúsculas, hífens.
+export function ancoraCategoria(cat: string) {
+  return cat.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+// Atalhos curtos para links de divulgação (bio do Instagram, posts).
+const ATALHOS: Record<string, string> = {
+  "formacao-continuada": "Educação: formação inicial e continuada",
+  "formacao-inicial-e-continuada": "Educação: formação inicial e continuada",
+};
+
 export function VitrineCursos({ cursos }: { cursos: CursoVitrine[] }) {
   const [filtro, setFiltro] = useState("Todos");
 
@@ -48,6 +58,28 @@ export function VitrineCursos({ cursos }: { cursos: CursoVitrine[] }) {
     return [...mapa.entries()].sort((a, b) => ordem(a[0]) - ordem(b[0]));
   }, [cursos]);
 
+  // Link com âncora (/cursos#formacao-continuada) abre já filtrado na categoria e rola até ela.
+  const topo = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const aplicar = () => {
+      const h = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
+      if (!h) return;
+      const alvo = ATALHOS[h] ?? grupos.find(([cat]) => ancoraCategoria(cat) === h)?.[0];
+      if (!alvo) return;
+      setFiltro(alvo);
+      requestAnimationFrame(() => topo.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    aplicar();
+    window.addEventListener("hashchange", aplicar);
+    return () => window.removeEventListener("hashchange", aplicar);
+  }, [grupos]);
+
+  const escolher = (cat: string) => {
+    setFiltro(cat);
+    const url = cat === "Todos" ? window.location.pathname + window.location.search : `#${ancoraCategoria(cat)}`;
+    window.history.replaceState(null, "", url);
+  };
+
   const visiveis = filtro === "Todos" ? grupos : grupos.filter(([cat]) => cat === filtro);
 
   const botao = (ativo: boolean) =>
@@ -56,18 +88,18 @@ export function VitrineCursos({ cursos }: { cursos: CursoVitrine[] }) {
     }`;
 
   return (
-    <div className="mt-10">
+    <div className="mt-10 scroll-mt-24" ref={topo}>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar cursos por categoria">
         {["Todos", ...grupos.map(([cat]) => cat)].map((cat) => (
-          <button key={cat} type="button" onClick={() => setFiltro(cat)} className={botao(filtro === cat)} aria-pressed={filtro === cat}>
+          <button key={cat} type="button" onClick={() => escolher(cat)} className={botao(filtro === cat)} aria-pressed={filtro === cat}>
             {cat}
           </button>
         ))}
       </div>
 
       {visiveis.map(([cat, lista]) => (
-        <section key={cat} className="mt-10" aria-labelledby={`cat-${cat}`}>
-          <h2 id={`cat-${cat}`} className="flex items-baseline gap-3 border-b border-[#D7DEE6] pb-2 font-display text-xl font-extrabold text-[#14213A]">
+        <section key={cat} id={ancoraCategoria(cat)} className="mt-10 scroll-mt-24" aria-labelledby={`cat-${ancoraCategoria(cat)}`}>
+          <h2 id={`cat-${ancoraCategoria(cat)}`} className="flex items-baseline gap-3 border-b border-[#D7DEE6] pb-2 font-display text-xl font-extrabold text-[#14213A]">
             {cat}
             <span className="font-data text-xs font-semibold text-[#8B97A8]">
               {lista.length} {lista.length === 1 ? "curso" : "cursos"}
