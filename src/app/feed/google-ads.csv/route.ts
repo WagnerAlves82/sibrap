@@ -1,5 +1,5 @@
 import { criarClienteSupabaseAdmin } from "@/lib/supabase-admin";
-import { imagemDeVitrine, type ApostilaVitrine } from "@/lib/apostilas";
+import { imagemDeVitrine, provaVigente, type ApostilaVitrine } from "@/lib/apostilas";
 
 // Feed das apostilas publicadas para os anúncios dinâmicos do Google Ads
 // (Display/remarketing e Performance Max). Preço cheio em `price` e o preço
@@ -29,7 +29,7 @@ export async function GET() {
 
   const linhas = [COLUNAS.join(",")];
   for (const { produtos, ...resto } of data ?? []) {
-    if (!produtos) continue;
+    if (!produtos || !provaVigente(resto)) continue; // prova já realizada não é anunciada
     const a = { ...resto, preco_centavos: produtos.preco_centavos } as ApostilaVitrine;
     const imagem = imagemDeVitrine(a);
     if (!imagem) continue; // anúncio dinâmico exige imagem

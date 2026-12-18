@@ -1,5 +1,6 @@
 // Catálogo do Natan montado no servidor (cursos ativos, cursos pagos, Formação e apostilas publicadas), com cache de 1 hora.
 import { criarClienteSupabaseAdmin } from "@/lib/supabase-admin";
+import { provaVigente } from "@/lib/apostilas";
 import type { ItemCatalogo } from "@/lib/natan";
 
 const reais = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -13,7 +14,7 @@ export async function catalogoNatan(): Promise<ItemCatalogo[]> {
     admin.from("produtos").select("slug, preco_centavos").eq("ativo", true).or("slug.like.curso-%,slug.eq.formacao-eletricista"),
     admin
       .from("apostilas")
-      .select("slug, titulo, cargo, orgao, cidade, uf, inscricoes_ate, produtos(preco_centavos)")
+      .select("slug, titulo, cargo, orgao, cidade, uf, inscricoes_ate, data_prova, produtos(preco_centavos)")
       .eq("status", "publicada")
       .order("ordem"),
   ]);
@@ -46,6 +47,7 @@ export async function catalogoNatan(): Promise<ItemCatalogo[]> {
     });
   }
   for (const a of apostilas ?? []) {
+    if (!provaVigente(a)) continue; // prova já realizada: o assistente não oferece mais
     const prod = Array.isArray(a.produtos) ? a.produtos[0] : a.produtos;
     itens.push({
       id: a.slug,
