@@ -5,7 +5,7 @@ import { criarClienteSupabasePublico } from "@/lib/supabase-publico";
 import { CabecalhoSite, RodapeSite } from "@/components/site-chrome";
 import { VitrineApostilas } from "@/components/vitrine-apostilas";
 import { CardPost } from "@/components/card-post";
-import { formatarDataIso, listarApostilasPublicadas } from "@/lib/apostilas";
+import { formatarDataIso, listarApostilasPublicadas, provaVigente } from "@/lib/apostilas";
 import { listarPostsVitrine } from "@/lib/blog";
 import { bancasDasApostilas, slugDaBanca } from "@/lib/bancas";
 
@@ -22,10 +22,10 @@ type Props = { params: Promise<{ slug: string }> };
 
 async function carregar(slug: string) {
   const supabase = criarClienteSupabasePublico();
-  const apostilas = await listarApostilasPublicadas(supabase);
+  const apostilas = await listarApostilasPublicadas(supabase, { incluirEncerradas: true }); // a página da banca existe mesmo com todas as provas já feitas
   const banca = bancasDasApostilas(apostilas).find((b) => b.slug === slug);
   if (!banca) return null;
-  return { supabase, banca, apostilas: apostilas.filter((a) => a.banca && slugDaBanca(a.banca) === slug) };
+  return { supabase, banca, apostilas: apostilas.filter((a) => provaVigente(a) && a.banca && slugDaBanca(a.banca) === slug) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -33,10 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await carregar(slug);
   if (!d) return {};
   const titulo = `Apostilas de concursos da banca ${d.banca.nome}`;
-  const descricao = `Apostilas em PDF com simulado on-line para concursos organizados pela banca ${d.banca.nome}: ${d.apostilas
+  const exemplos = d.apostilas
     .map((a) => `${a.cargo} (${a.cidade ?? a.orgao})`)
     .slice(0, 3)
-    .join("; ")}.`;
+    .join("; ");
+  const descricao = `Apostilas em PDF com simulado on-line para concursos organizados pela banca ${d.banca.nome}${exemplos ? `: ${exemplos}` : ""}.`;
   return {
     title: titulo,
     description: descricao,
@@ -77,15 +78,28 @@ export default async function BancaPage({ params }: Props) {
             Apostilas para concursos da banca {banca.nome}
           </h1>
           <p className="mt-3 max-w-[70ch] text-[15.5px] leading-relaxed text-[#516278]">
-            {apostilas.length === 1 ? "A apostila" : `As ${apostilas.length} apostilas`} abaixo{" "}
-            {apostilas.length === 1 ? "foi montada" : "foram montadas"} a partir do edital de concursos organizados pela{" "}
-            {banca.nome}, com conteúdo na ordem do edital, questões comentadas e simulado on-line.
+            {apostilas.length === 0 ? (
+              <>
+                As provas da {banca.nome} com apostila nossa já foram realizadas.{" "}
+                <Link href="/apostilas" className="font-semibold text-brand underline underline-offset-4">
+                  Ver os concursos com prova marcada
+                </Link>
+              </>
+            ) : (
+              <>
+                {apostilas.length === 1 ? "A apostila" : `As ${apostilas.length} apostilas`} abaixo{" "}
+                {apostilas.length === 1 ? "foi montada" : "foram montadas"} a partir do edital de concursos organizados pela{" "}
+                {banca.nome}, com conteúdo na ordem do edital, questões comentadas e simulado on-line.
+              </>
+            )}
             {provas.length > 0 && <> Próximas provas: {provas.join(" · ")}.</>}
           </p>
 
-          <div className="mt-8">
-            <VitrineApostilas apostilas={apostilas} />
-          </div>
+          {apostilas.length > 0 && (
+            <div className="mt-8">
+              <VitrineApostilas apostilas={apostilas} />
+            </div>
+          )}
 
           {posts.length > 0 && (
             <section className="mt-12" aria-label="Notícias">

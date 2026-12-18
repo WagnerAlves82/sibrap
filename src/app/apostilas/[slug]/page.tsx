@@ -87,7 +87,7 @@ export default async function ApostilaPage({ params }: Props) {
   // quem já comprou vai pelo "Minha Área" do cabeçalho; aqui o botão é o mesmo para todos (página em cache)
   const jaTem = false;
 
-  const [todasApostilas, todosPosts] = await Promise.all([listarApostilasPublicadas(supabase), listarPostsVitrine(supabase)]);
+  const [todasApostilas, todosPosts] = await Promise.all([listarApostilasPublicadas(supabase, { incluirEncerradas: true }), listarPostsVitrine(supabase)]);
   const atual = todasApostilas.find((a) => a.slug === apostila.slug);
   const noticias = atual ? postsDaApostila(atual, todosPosts, 3) : [];
 

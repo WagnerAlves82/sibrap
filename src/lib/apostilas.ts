@@ -108,9 +108,18 @@ export function slugValido(slug: string): boolean {
 // Apostilas com ordem a partir deste valor ficam no fim da vitrine.
 export const FIM_DA_VITRINE = 100;
 
-// Apostilas publicadas (o RLS já esconde os rascunhos de quem não é admin)
+/** A prova ainda não passou (o dia da prova ainda conta; sem data cadastrada, continua à vista). */
+export function provaVigente(a: Pick<ApostilaRow, "data_prova">): boolean {
+  const hoje = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+  return !a.data_prova || a.data_prova.slice(0, 10) >= hoje;
+}
+
+// Apostilas publicadas (o RLS já esconde os rascunhos de quem não é admin).
+// Concurso com a prova já realizada sai da vitrine, da busca e das notícias no dia seguinte (Wagner,
+// 18/12/2026); a página da apostila e o acesso de quem comprou continuam. `incluirEncerradas` traz todas.
 export async function listarApostilasPublicadas(
-  supabase: SupabaseClient<Database>
+  supabase: SupabaseClient<Database>,
+  { incluirEncerradas = false }: { incluirEncerradas?: boolean } = {}
 ): Promise<ApostilaVitrine[]> {
   const { data } = await supabase
     .from("apostilas")
@@ -119,7 +128,7 @@ export async function listarApostilasPublicadas(
     .order("criado_em", { ascending: false });  // mais recentes primeiro
 
   return (data ?? [])
-    .filter((a) => a.produtos)
+    .filter((a) => a.produtos && (incluirEncerradas || provaVigente(a)))
     .map(({ produtos, ...resto }) => ({
       ...resto,
       preco_centavos: produtos!.preco_centavos,
