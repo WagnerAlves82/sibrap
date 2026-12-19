@@ -7,6 +7,8 @@
 //
 // Importância = peso da esfera (nacional > economia mista > estadual >
 // prefeituras) + destaque + ajuste manual do admin; empate = a mais nova.
+// A cada 3 matérias sai 1 CURSO sorteado, com foto 1:1 (19/12/2026; antes era apostila). O curso só
+// repete depois que todos os cursos ativos saíram (tabela facebook_cursos, coluna ciclo).
 // Exige "Authorization: Bearer <SOCIAL_SECRET>". Com ?dry=1 só mostra o que
 // seria publicado, sem postar nem gravar nada.
 
@@ -14,8 +16,8 @@ import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { criarClienteSupabaseAdmin } from "@/lib/supabase-admin";
 import { pontuacaoDivulgacao, resumoAutomatico, rotuloEsfera, type PostRow } from "@/lib/blog";
-import { imagemDeVitrine, listarApostilasPublicadas, urlCapa } from "@/lib/apostilas";
-import { montarTextoApostila } from "@/lib/facebook-apostila";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { montarTextoCurso, type CursoFacebook } from "@/lib/facebook-curso";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -23,10 +25,9 @@ export const maxDuration = 60;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sibrap.tec.br";
 const API = `https://graph.facebook.com/${process.env.FACEBOOK_GRAPH_VERSION ?? "v26.0"}`;
 const JANELA_DIAS = 7; // não divulga matéria velha
-const MATERIAS_POR_APOSTILA = 3; // a cada 3 matérias, 1 post de apostila
-const APOSTILAS_EM_FOCO = 6; // rodízio só entre as 6 apostilas mais recentes (prova ainda por vir)
-const APOSTILAS_SEM_MATERIA_POR_DIA = 2; // sem matéria nova, até 2 posts de apostila no dia
-const INTERVALO_APOSTILA_SEM_MATERIA_H = 4;
+const MATERIAS_POR_CURSO = 3; // a cada 3 matérias, 1 post de curso
+const CURSOS_SEM_MATERIA_POR_DIA = 2; // sem matéria nova, até 2 posts de curso no dia
+const INTERVALO_CURSO_SEM_MATERIA_H = 4;
 
 function autorizado(request: NextRequest): boolean {
   const recebido = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
@@ -70,85 +71,68 @@ ${tags}`;
 
 type Admin = ReturnType<typeof criarClienteSupabaseAdmin>;
 
-// Posta a apostila divulgada há mais tempo (ou nunca divulgada). Em ~2 de cada 3 vezes
-// leva também o link da matéria sobre o concurso, quando existir.
-async function postarApostila(
+// facebook_cursos ainda não está nos tipos gerados do banco
+const solto = (admin: Admin) => admin as unknown as SupabaseClient;
+
+// Sorteia um curso que ainda não saiu no ciclo atual e posta com a foto quadrada.
+async function postarCurso(
   admin: Admin,
   { dry, pageId, token, slug }: { dry: boolean; pageId?: string; token?: string; slug?: string }
 ): Promise<NextResponse | null> {
-  const todas = await listarApostilasPublicadas(admin as never);
-  if (todas.length === 0) return null;
-  // Foco nas apostilas mais recentes: entre as últimas publicadas cuja prova ainda não passou,
-  // posta a que ficou mais tempo sem divulgação (assim há rodízio, sem esquecer as novas).
-  const hoje = new Date().toISOString().slice(0, 10);
-  const vigentes = todas.filter((a) => !a.data_prova || a.data_prova >= hoje);
-  const base = (vigentes.length ? vigentes : todas)
-    .sort((a, b) => (b.criado_em ?? "").localeCompare(a.criado_em ?? ""))
-    .slice(0, APOSTILAS_EM_FOCO);
-  // `slug` (parâmetro ?apostila=) força uma apostila específica, fora do rodízio
-  const apostila = slug
-    ? todas.find((a) => a.slug === slug)
-    : [...base].sort((a, b) => (a.facebook_postado_em ?? "").localeCompare(b.facebook_postado_em ?? ""))[0];
-  if (!apostila) return NextResponse.json({ ok: false, erro: `apostila não encontrada: ${slug}` }, { status: 404 });
+  const db = solto(admin);
+  const [{ data: cursos, error: e1 }, { data: ultimos, error: e2 }] = await Promise.all([
+    db.from("cursos").select("id, slug, nome, subtitulo, carga_horaria_horas, categoria, certificado_gratuito").eq("ativo", true).returns<CursoFacebook[]>(),
+    db.from("facebook_cursos").select("curso_id, ciclo").order("ciclo", { ascending: false }).order("postado_em", { ascending: false }).limit(1),
+  ]);
+  if (e1 || e2) return NextResponse.json({ ok: false, erro: (e1 ?? e2)!.message }, { status: 500 });
+  if (!cursos?.length) return null;
 
-  const { count: jaPostadas } = await admin
-    .from("apostilas")
-    .select("id", { count: "exact", head: true })
-    .not("facebook_postado_em", "is", null);
-  const comMateria = (jaPostadas ?? 0) % 3 !== 2;
-
-  let linkMateria: string | null = null;
-  if (comMateria) {
-    const { data: materia } = await admin
-      .from("posts")
-      .select("slug")
-      .eq("status", "publicada")
-      .contains("apostilas_slugs", [apostila.slug])
-      .order("publicado_em", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (materia) linkMateria = `${siteUrl}/noticias/${materia.slug}?utm_source=facebook&utm_medium=organico&utm_campaign=apostila-${apostila.slug}`;
+  let ciclo = (ultimos?.[0]?.ciclo as number | undefined) ?? 1;
+  const { data: feitos, error: e3 } = await db.from("facebook_cursos").select("curso_id").eq("ciclo", ciclo);
+  if (e3) return NextResponse.json({ ok: false, erro: e3.message }, { status: 500 });
+  const jaSaiu = new Set((feitos ?? []).map((f) => f.curso_id as string));
+  let candidatos = cursos.filter((c) => !jaSaiu.has(c.id));
+  if (!candidatos.length) {
+    // todos saíram: começa outra volta, sem repetir em seguida o último postado
+    ciclo += 1;
+    candidatos = cursos.filter((c) => c.id !== ultimos?.[0]?.curso_id);
+    if (!candidatos.length) candidatos = cursos;
   }
+  // `slug` (parâmetro ?curso=) escolhe um curso em vez de sortear, mas só se ele ainda não saiu na volta atual
+  const curso = slug ? candidatos.find((c) => c.slug === slug) : candidatos[crypto.randomInt(candidatos.length)];
+  if (!curso) return NextResponse.json({ ok: false, erro: `curso não encontrado ou já postado neste ciclo: ${slug}` }, { status: 404 });
 
-  const linkApostila = `${siteUrl}/apostilas/${apostila.slug}?utm_source=facebook&utm_medium=organico&utm_campaign=apostila-${apostila.slug}`;
-  const message = montarTextoApostila(apostila, { apostila: linkApostila, materia: linkMateria });
-  // Foto do post: imagem com o mockup da apostila (jpg 1200x630 em facebook/<slug>.jpg no bucket de capas).
-  // O Facebook não aceita webp em foto; sem essa imagem, o post sai como link com a capa da página.
-  const candidata = urlCapa(`facebook/${apostila.slug}.jpg`);
-  const existe = candidata ? await fetch(candidata, { method: "HEAD", signal: AbortSignal.timeout(8000) }).then((r) => r.ok).catch(() => false) : false;
-  const imagem = existe ? candidata : (imagemDeVitrine(apostila)?.url ?? null);
-  const imagemFoto = imagem && /\.(png|jpe?g)$/i.test(imagem) ? imagem : null;
+  const { data: pago } = await admin.from("produtos").select("slug").eq("slug", `curso-${curso.slug}`).eq("ativo", true).maybeSingle();
+  const link = `${siteUrl}/cursos/${curso.slug}?utm_source=facebook&utm_medium=organico&utm_campaign=curso-${curso.slug}`;
+  const message = montarTextoCurso(curso, !!pago, link);
+  const foto = `https://www.sibrap.tec.br/og/curso-quadrado/${curso.slug}`;
+  const temFoto = await fetch(foto, { signal: AbortSignal.timeout(15000) })
+    .then((r) => r.ok && (r.headers.get("content-type") ?? "").startsWith("image/jpeg"))
+    .catch(() => false);
 
   if (dry) {
-    return NextResponse.json({ ok: true, dry: true, tipo: "apostila", apostila: apostila.slug, com_materia: !!linkMateria, foto: imagemFoto, message });
+    return NextResponse.json({ ok: true, dry: true, tipo: "curso", curso: curso.slug, ciclo, faltam_no_ciclo: candidatos.length, foto: temFoto ? foto : null, message });
   }
+  // o post de curso é sempre com a foto 1:1: sem ela, não posta
+  if (!temFoto) return NextResponse.json({ ok: false, erro: `sem foto quadrada: ${curso.slug}` }, { status: 502 });
 
-  // reserva antes de postar (evita duplicar se duas execuções se cruzarem)
-  const anterior = apostila.facebook_postado_em ?? null;
-  let reserva = admin.from("apostilas").update({ facebook_postado_em: new Date().toISOString() }).eq("id", apostila.id);
-  reserva = anterior ? reserva.eq("facebook_postado_em", anterior) : reserva.is("facebook_postado_em", null);
-  const reservada = await reserva.select("id");
-  if (!reservada.data?.length) return NextResponse.json({ ok: true, publicado: false, motivo: "apostila já reservada por outra execução" });
+  // reserva antes de postar (unique curso+ciclo evita duplicar se duas execuções se cruzarem)
+  const reserva = await db.from("facebook_cursos").insert({ curso_id: curso.id, ciclo }).select("id").single();
+  if (reserva.error) return NextResponse.json({ ok: true, publicado: false, motivo: "curso já reservado por outra execução" });
 
-  const enviar = async (alvo: "photos" | "feed") => {
-    const corpo =
-      alvo === "photos"
-        ? new URLSearchParams({ url: imagemFoto!, caption: message, access_token: token! })
-        : new URLSearchParams({ message, link: linkApostila, access_token: token! });
-    const resposta = await fetch(`${API}/${pageId}/${alvo}`, { method: "POST", body: corpo, signal: AbortSignal.timeout(30000) });
-    const json = (await resposta.json().catch(() => ({}))) as { id?: string; post_id?: string; error?: { message?: string } };
-    return { ok: resposta.ok && !!(json.post_id ?? json.id), id: json.post_id ?? json.id, erro: json.error?.message ?? `HTTP ${resposta.status}` };
-  };
-
-  let resultado = imagemFoto ? await enviar("photos") : await enviar("feed");
-  if (!resultado.ok && imagemFoto) resultado = await enviar("feed"); // plano B: post com link
-
-  if (!resultado.ok) {
-    await admin.from("apostilas").update({ facebook_postado_em: anterior }).eq("id", apostila.id);
-    return NextResponse.json({ ok: false, erro: resultado.erro }, { status: 502 });
+  const resposta = await fetch(`${API}/${pageId}/photos`, {
+    method: "POST",
+    body: new URLSearchParams({ url: foto, caption: message, access_token: token! }),
+    signal: AbortSignal.timeout(30000),
+  }).catch(() => null);
+  const json = ((await resposta?.json().catch(() => ({}))) ?? {}) as { id?: string; post_id?: string; error?: { message?: string } };
+  const id = json.post_id ?? json.id;
+  if (!resposta?.ok || !id) {
+    await db.from("facebook_cursos").delete().eq("id", reserva.data.id);
+    return NextResponse.json({ ok: false, erro: json.error?.message ?? `HTTP ${resposta?.status ?? "sem resposta"}` }, { status: 502 });
   }
-  await admin.from("apostilas").update({ facebook_post_id: resultado.id }).eq("id", apostila.id);
-  return NextResponse.json({ ok: true, publicado: true, tipo: "apostila", apostila: apostila.slug, facebook_id: resultado.id });
+  await db.from("facebook_cursos").update({ facebook_post_id: id }).eq("id", reserva.data.id);
+  return NextResponse.json({ ok: true, publicado: true, tipo: "curso", curso: curso.slug, ciclo, facebook_id: id });
 }
 
 export async function POST(request: NextRequest) {
@@ -165,37 +149,36 @@ export async function POST(request: NextRequest) {
   const admin = criarClienteSupabaseAdmin();
 
   const inicioDia = inicioDoDiaBrasilia().toISOString();
-  const [{ count: materiasHoje }, { count: apostilasHoje }] = await Promise.all([
+  const [{ count: materiasHoje }, { count: cursosHoje }] = await Promise.all([
     admin.from("posts").select("id", { count: "exact", head: true }).gte("facebook_postado_em", inicioDia),
-    admin.from("apostilas").select("id", { count: "exact", head: true }).gte("facebook_postado_em", inicioDia),
+    solto(admin).from("facebook_cursos").select("id", { count: "exact", head: true }).gte("postado_em", inicioDia),
   ]);
-  if ((materiasHoje ?? 0) + (apostilasHoje ?? 0) >= limiteDia) {
+  if ((materiasHoje ?? 0) + (cursosHoje ?? 0) >= limiteDia) {
     return NextResponse.json({ ok: true, publicado: false, motivo: `teto diário (${limiteDia}) atingido` });
   }
 
-  // ?apostila=<slug>: divulga essa apostila agora, sem esperar o rodízio
-  const forcada = request.nextUrl.searchParams.get("apostila");
-  if (forcada) {
-    const vez = await postarApostila(admin, { dry, pageId, token, slug: forcada });
+  // ?curso=<slug>: divulga esse curso agora, sem esperar a vez
+  const forcado = request.nextUrl.searchParams.get("curso");
+  if (forcado) {
+    const vez = await postarCurso(admin, { dry, pageId, token, slug: forcado });
     if (vez) return vez;
   }
 
-  // Rodízio: depois de MATERIAS_POR_APOSTILA matérias postadas desde o último post de apostila, é a vez de uma apostila.
-  const { data: ultimaApostila } = await admin
-    .from("apostilas")
-    .select("facebook_postado_em")
-    .not("facebook_postado_em", "is", null)
-    .order("facebook_postado_em", { ascending: false })
+  // Rodízio: depois de MATERIAS_POR_CURSO matérias postadas desde o último post de curso, é a vez de um curso.
+  const { data: ultimoCurso } = await solto(admin)
+    .from("facebook_cursos")
+    .select("postado_em")
+    .order("postado_em", { ascending: false })
     .limit(1)
-    .maybeSingle();
+    .maybeSingle<{ postado_em: string }>();
   let consultaMaterias = admin.from("posts").select("id", { count: "exact", head: true }).not("facebook_postado_em", "is", null);
-  if (ultimaApostila?.facebook_postado_em) consultaMaterias = consultaMaterias.gt("facebook_postado_em", ultimaApostila.facebook_postado_em);
-  const { count: materiasDesdeApostila } = await consultaMaterias;
+  if (ultimoCurso) consultaMaterias = consultaMaterias.gt("facebook_postado_em", ultimoCurso.postado_em);
+  const { count: materiasDesdeCurso } = await consultaMaterias;
 
-  if ((materiasDesdeApostila ?? 0) >= MATERIAS_POR_APOSTILA) {
-    const vez = await postarApostila(admin, { dry, pageId, token });
+  if ((materiasDesdeCurso ?? 0) >= MATERIAS_POR_CURSO) {
+    const vez = await postarCurso(admin, { dry, pageId, token });
     if (vez) return vez;
-    // sem apostila disponível: segue com matéria
+    // sem curso disponível: segue com matéria
   }
 
   const desde = new Date(Date.now() - JANELA_DIAS * 86400e3).toISOString();
@@ -213,12 +196,12 @@ export async function POST(request: NextRequest) {
     (a, b) => (b.publicado_em ?? "").localeCompare(a.publicado_em ?? "") || pontuacaoDivulgacao(b) - pontuacaoDivulgacao(a)
   )[0];
   if (!escolhido) {
-    // Sem matéria nova (fim de semana, blog sem publicar): o dia não fica sem post, entra uma apostila
+    // Sem matéria nova (fim de semana, blog sem publicar): o dia não fica sem post, entra um curso
     // — no máximo 2 por dia e com 4 h de intervalo, para não virar spam.
-    const ultima = ultimaApostila?.facebook_postado_em ? new Date(ultimaApostila.facebook_postado_em).getTime() : 0;
-    const passouIntervalo = Date.now() - ultima >= INTERVALO_APOSTILA_SEM_MATERIA_H * 3600e3;
-    if ((apostilasHoje ?? 0) < APOSTILAS_SEM_MATERIA_POR_DIA && passouIntervalo) {
-      const vez = await postarApostila(admin, { dry, pageId, token });
+    const ultima = ultimoCurso ? new Date(ultimoCurso.postado_em).getTime() : 0;
+    const passouIntervalo = Date.now() - ultima >= INTERVALO_CURSO_SEM_MATERIA_H * 3600e3;
+    if ((cursosHoje ?? 0) < CURSOS_SEM_MATERIA_POR_DIA && passouIntervalo) {
+      const vez = await postarCurso(admin, { dry, pageId, token });
       if (vez) return vez;
     }
     return NextResponse.json({ ok: true, publicado: false, motivo: "nada pendente" });

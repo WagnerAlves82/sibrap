@@ -1,4 +1,4 @@
-# Divulga no Facebook as matérias e apostilas mais recentes, até 6 por dia, TODAS DE MANHÃ.
+# Divulga no Facebook as matérias mais recentes e, a cada 3, um CURSO sorteado (foto 1:1), até 6 por dia, TODOS DE MANHÃ.
 # Cada execução publica no máximo 1 item; o site respeita o teto diário (FACEBOOK_MAX_POR_DIA, padrão 6).
 # Rajada às 07:00-07:35 (Brasília), de 5 em 5 minutos: são 8 disparos para 6 posts porque o GitHub atrasa ou pula
 # execuções, e quando um é pulado o seguinte cobre. Sem posts espalhados em manhã, tarde e noite.
