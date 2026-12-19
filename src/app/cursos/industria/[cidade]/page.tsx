@@ -27,6 +27,11 @@ const CURSOS: Record<string, Curso> = {
   reciclagem: { slug: "reciclagem-na-industria", nome: "Reciclagem na Indústria", horas: 10, texto: "Separação, coleta seletiva e reaproveitamento de materiais.", certGratis: true },
   saude: { slug: "saude-mental-no-ambiente-de-trabalho", nome: "Saúde Mental no Ambiente de Trabalho", horas: 20, texto: "Estresse, prevenção do adoecimento e convivência na equipe." },
   mecanica: { slug: "mecanica-basica-de-automoveis", nome: "Mecânica Básica de Automóveis", horas: 60, texto: "Motor, freios, suspensão, elétrica e manutenção preventiva." },
+  metrologia: { slug: "metrologia-industrial", nome: "Metrologia Industrial", horas: 20, texto: "Paquímetro, micrômetro, relógio comparador, tolerâncias e calibração." },
+  epi: { slug: "equipamentos-de-protecao-individual-epi", nome: "Equipamentos de Proteção Individual (EPI)", horas: 20, texto: "NR-6, CA, direitos, deveres e o uso certo de cada proteção." },
+  eletricidade: { slug: "eletricidade-basica", nome: "Eletricidade Básica", horas: 30, texto: "Lei de Ohm, circuitos, multímetro, motores e segurança." },
+  ginastica: { slug: "ginastica-laboral-e-qualidade-de-vida", nome: "Ginástica Laboral e Qualidade de Vida", horas: 20, texto: "Postura, pausas, LER/DORT e exercícios no trabalho." },
+  bombeiro: { slug: "bombeiro-civil-basico", nome: "Bombeiro Civil Básico", horas: 30, texto: "Capacitação inicial: fogo, extintores, abandono de área e primeiros socorros." },
 };
 
 type Cidade = {
@@ -58,7 +63,7 @@ const CIDADES: Record<string, Cidade> = {
   },
   // Página única da campanha de Manaus + Goiânia (sem nome de cidade: o anúncio aparece nas duas)
   gratuitos: {
-    nome: "Manaus, Goiânia e todo o Brasil",
+    nome: "todo o Brasil",
     titulo: "Cursos gratuitos para trabalhar na indústria",
     descricao: "Cursos online gratuitos para trabalhar na indústria: TBO, Inspetor da Qualidade, PCP, 5S, Desenho Técnico e mais. Certificado opcional.",
     heroSlug: "tbo-treinamento-basico-operacional",
@@ -70,7 +75,13 @@ const CIDADES: Record<string, Cidade> = {
       texto: "O Treinamento Básico Operacional é o que as fábricas esperam de quem vai começar como operador. Faça antes da entrevista e chegue sabendo.",
       itens: ["Segurança do trabalho e EPI", "Qualidade e inspeção na linha", "5S e organização do posto", "Rotina, metas e trabalho em equipe"],
     },
-    cursos: [CURSOS.inspetor, CURSOS.pcp, CURSOS.desenho, CURSOS.s5, CURSOS.estoque, CURSOS.comex, CURSOS.ecologia, CURSOS.saude],
+    // Lista completa (link do anúncio: #cursos), por isso repete o TBO do destaque
+    cursos: [
+      CURSOS.tbo, CURSOS.inspetor, CURSOS.estoque, CURSOS.pcp,
+      CURSOS.metrologia, CURSOS.desenho, CURSOS.s5, CURSOS.epi,
+      CURSOS.eletricidade, CURSOS.mecanica, CURSOS.bombeiro, CURSOS.comex,
+      CURSOS.saude, CURSOS.ginastica, CURSOS.ecologia, CURSOS.reciclagem,
+    ],
   },
   goiania: {
     nome: "Goiânia",
@@ -157,6 +168,9 @@ export default async function IndustriaCidadePage({ params }: { params: Promise<
               <a href={`/cursos/${primeiro.slug}`} className="btn-pulso brilho mt-7 inline-flex items-center gap-2 bg-accent px-7 py-4 text-[16px] font-extrabold text-accent-ink">
                 Começar o {c.destaque ? "TBO" : "curso"} grátis →
               </a>
+              <a href="#cursos" className="mt-4 block w-fit font-extrabold text-white underline underline-offset-4">
+                Ver todos os cursos ↓
+              </a>
             </Reveal>
             {hero && (
               <Reveal variante="direita" delay={150}>
@@ -196,10 +210,10 @@ export default async function IndustriaCidadePage({ params }: { params: Promise<
         )}
 
         {/* Cursos */}
-        <section className="mx-auto w-full max-w-[1180px] px-6 py-14">
+        <section id="cursos" className="mx-auto w-full max-w-[1180px] scroll-mt-16 px-6 py-14">
           <Reveal>
             <h2 className="font-display text-3xl font-extrabold text-[#14213A]">
-              {c.destaque ? "Depois do TBO, vá além" : "Escolha o seu curso gratuito"}
+              {c.destaque && !c.cursos.includes(c.destaque.curso) ? "Depois do TBO, vá além" : "Escolha o seu curso gratuito"}
             </h2>
             <p className="mt-3 max-w-[70ch] text-[16px] leading-relaxed text-[#516278]">
               Todos os cursos são gratuitos: aulas, exercícios e prova final. Quem quiser comprovar no currículo pode emitir o certificado, que é opcional.
