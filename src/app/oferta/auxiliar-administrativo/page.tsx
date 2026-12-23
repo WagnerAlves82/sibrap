@@ -10,7 +10,8 @@ import { OFERTA_AUXILIAR as O } from "@/lib/oferta-auxiliar";
 // opcional e quem se certifica ganha o certificado de Informática Básica com IA. O valor só aparece no fim do curso.
 export const revalidate = 3600;
 
-const ENTRAR = O.entrada;
+// cadastro primeiro (quem já tem conta é levado direto); depois a entrada marca a oferta e matricula
+const ENTRAR = `/cadastro?next=${encodeURIComponent(O.entrada)}`;
 const P = PAGINA_CURSO[O.cursoSlug];
 // a oferta é só a carga completa: tira o card das cargas 20/30/40 h da página normal
 const GANHOS = (P?.ganhos ?? []).filter((g) => !/certificado/i.test(g.titulo));
@@ -29,6 +30,13 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     type: "website",
     images: [{ url: "/auxiliar-administrativo-foto.jpg", width: 1200, height: 805, alt: "Auxiliar administrativo sorrindo no escritório" }],
+  },
+  // sem preço também na prévia de compartilhamento (o padrão do site cita "a partir de R$ ...")
+  twitter: {
+    card: "summary_large_image",
+    title: "Curso de Auxiliar Administrativo grátis + bônus de Informática",
+    description: "Gratuito e 100% online. Certificou? Ganhe Informática Básica com IA, com certificado incluso.",
+    images: ["/auxiliar-administrativo-foto.jpg"],
   },
 };
 
