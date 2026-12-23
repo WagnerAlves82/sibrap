@@ -10,6 +10,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { gerarPixParaPedido, type EstadoPix } from "@/lib/pix";
 import { cpfValido, normalizarCpf } from "@/lib/cpf";
 import { enviarAvisoCertificadoImpresso, enviarCertificadoEmitido } from "@/lib/resend";
+import { OFERTA_AUXILIAR } from "@/lib/oferta-auxiliar";
 
 const TAMANHO_MAXIMO = 3.5 * 1024 * 1024;
 
@@ -172,6 +173,8 @@ export async function criarPagamentoCertificadoAction(
     return { erro: error?.message ?? "Não deu pra criar o pedido agora. Tenta de novo." };
   }
 
+  // oferta Auxiliar + bônus: matricula no curso de Informática (gratuito), cujo certificado vem no combo
+  if (produtoSlug === OFERTA_AUXILIAR.produtoSlug) await supabase.rpc("matricular_curso", { p_curso_slug: OFERTA_AUXILIAR.bonusSlug });
   const { pedido_id, produto_nome, valor_centavos } = pedidoRows[0];
   return gerarPixParaPedido({
     supabase,

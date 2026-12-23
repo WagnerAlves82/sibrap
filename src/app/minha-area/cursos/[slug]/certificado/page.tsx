@@ -12,6 +12,8 @@ import { PopupParabens } from "./PopupParabens";
 import { PopupEtapa } from "./PopupEtapa";
 import { PesquisaSatisfacao } from "./PesquisaSatisfacao";
 import { dadosCartaoCompra } from "@/lib/cartao-transparente";
+import { OFERTA_AUXILIAR } from "@/lib/oferta-auxiliar";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const metadata: Metadata = {
   title: "Certificado",
@@ -111,6 +113,20 @@ export default async function CertificadoAreaPage({
   ]);
 
   if (!matricula) redirect(cursoHref);
+
+  // oferta da campanha (página do anúncio): certificação de 40 h com o bônus de Informática, só para quem entrou por lá
+  const { data: ofertaRow } =
+    slug === OFERTA_AUXILIAR.cursoSlug
+      ? await (supabase as unknown as SupabaseClient)
+          .from("ofertas_alunos")
+          .select("oferta")
+          .eq("oferta", OFERTA_AUXILIAR.chave)
+          .maybeSingle()
+      : { data: null };
+  const { data: produtoOferta } = ofertaRow
+    ? await supabase.from("produtos").select("preco_centavos").eq("slug", OFERTA_AUXILIAR.produtoSlug).eq("ativo", true).maybeSingle()
+    : { data: null };
+  const naOferta = Boolean(produtoOferta);
 
   const concluidas = new Set(
     (progresso ?? []).filter((p) => p.concluida_em).map((p) => p.aula_id)
@@ -252,7 +268,7 @@ export default async function CertificadoAreaPage({
           <div className="mt-6 flex flex-col gap-5">
             {aulasOk && provaOk && !pesquisaRespondida && <PesquisaSatisfacao cursoId={curso.id} cursoNome={curso.nome} />}
             {aulasOk && provaOk && !elegivel && (
-              <PopupParabens precoOnline={precoAPartir ?? precoOnline} precoImpresso={precoImpresso} permiteCadunico={permiteCadunico} />
+              <PopupParabens precoOnline={naOferta ? reais(produtoOferta!.preco_centavos) : (precoAPartir ?? precoOnline)} precoImpresso={precoImpresso} permiteCadunico={permiteCadunico} />
             )}
             {porEtapas && horasLiberadas > 0 && !elegivel && (
               <PopupEtapa
@@ -387,7 +403,27 @@ export default async function CertificadoAreaPage({
                     <p className="font-data text-xs font-semibold uppercase tracking-wide text-[#516278]">
                       Certificado online (PDF)
                     </p>
-                    {temCargas ? (
+                    {naOferta ? (
+                      <>
+                        <p className="mt-2 font-display text-[16px] font-extrabold text-[#14213A]">
+                          Certificado de {curso.carga_horaria_horas} horas + bônus
+                        </p>
+                        <p className="mt-1 font-data text-3xl font-semibold text-[#14213A]">{reais(produtoOferta!.preco_centavos)}</p>
+                        <p className="text-[13px] text-[#516278]">PIX ou cartão</p>
+                        <p className="mb-4 mt-2 border-l-4 border-accent bg-[#FFF8E1] p-3 text-[13px] leading-relaxed text-[#14213A]">
+                          <IconeEmoji emoji="bi:gift-fill" cor="#B9862A" /> <strong>De presente:</strong> o curso{" "}
+                          {OFERTA_AUXILIAR.bonusNome} com o certificado de {OFERTA_AUXILIAR.bonusHoras} horas já pago. Ele
+                          entra na sua área; é só concluir as aulas e a prova.
+                        </p>
+                        <PagamentoCertificado
+                          cursoSlug={slug}
+                          formato="online"
+                          produtoSlug={OFERTA_AUXILIAR.produtoSlug}
+                          valorCentavos={produtoOferta!.preco_centavos}
+                          cartao={dadosCartaoCompra(OFERTA_AUXILIAR.produtoSlug, userData.user)}
+                        />
+                      </>
+                    ) : temCargas ? (
                       <>
                         <p className="mb-4 mt-2 text-[12.5px] leading-relaxed text-accent-2">
                           O curso é o mesmo para todos; você escolhe só a carga horária que sai no certificado. Dá

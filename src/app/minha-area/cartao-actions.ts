@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { criarClienteSupabaseServer } from "@/lib/supabase-server";
 import { criarClienteSupabaseAdmin } from "@/lib/supabase-admin";
 import { pagarPedidoComCartao, type DadosCartao, type EstadoCartao } from "@/lib/cartao-transparente";
+import { OFERTA_AUXILIAR } from "@/lib/oferta-auxiliar";
 
 // Pagamento no cartão de qualquer produto (apostila, combo, certificado, curso, Premium).
 // O pedido é criado pela mesma RPC do PIX: ela confere login, produto ativo e preço no banco.
@@ -34,6 +35,8 @@ export async function pagarComCartaoAction(produtoSlug: string, dados: DadosCart
   if (error || !pedidoRows?.[0]) {
     return { erro: error?.message ?? "Não deu pra criar o pedido agora. Tenta de novo." };
   }
+  // oferta Auxiliar + bônus: o curso de Informática é gratuito; já deixa a pessoa matriculada nele (idempotente)
+  if (produtoSlug === OFERTA_AUXILIAR.produtoSlug) await supabase.rpc("matricular_curso", { p_curso_slug: OFERTA_AUXILIAR.bonusSlug });
   const { pedido_id, valor_centavos } = pedidoRows[0];
   return pagarPedidoComCartao({ pedidoId: pedido_id, valorCentavos: valor_centavos, email: user.email, dados });
 }
