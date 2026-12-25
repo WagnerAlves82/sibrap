@@ -61,7 +61,7 @@ export async function enviarEmail({
     return { ok: false, erro: "RESEND_API_KEY não configurada" };
   }
 
-  const resposta = await fetch("https://api.resend.com/emails", {
+  const enviar = () => fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -78,8 +78,17 @@ export async function enviarEmail({
     }),
   });
 
+  // limite de envio (429) ou instabilidade (5xx): espera e tenta de novo, até 3 vezes
+  let resposta = await enviar();
+  for (let tentativa = 1; tentativa <= 3 && (resposta.status === 429 || resposta.status >= 500); tentativa++) {
+    await new Promise((r) => setTimeout(r, 1500 * tentativa));
+    resposta = await enviar();
+  }
+
   if (!resposta.ok) {
     const detalhe = await resposta.text();
+    // fica registrado nos logs da Vercel (antes a falha era silenciosa)
+    console.error(`E-mail não enviado (${assunto}) — Resend ${resposta.status}: ${detalhe}`);
     return { ok: false, erro: `Resend respondeu ${resposta.status}: ${detalhe}` };
   }
 
